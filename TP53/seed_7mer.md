@@ -2,8 +2,6 @@ Human miRNAs: 2606
 
 Human miRNA families: 2064
 
-Human miRNA families with at least one 7-mer match in the 3' UTR: 203
-
 | miRNA | offset |
 | --- | --- |
 | hsa-let-7a-5p | 410 |

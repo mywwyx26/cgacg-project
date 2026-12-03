@@ -78,33 +78,31 @@ def kmer_of(site, k):
         return site + 'A'
     raise ValueError(f'k must be 6, 7 or 8, got {k}')
 
-def analyze_kmers(p, t, k, gene):
+def analyze_kmers(p, t, k):
     # p: {name: (site, mature)}, site = reverse complement of Seed+m8
-    # gene: folder (made in read_inputs) that the output files are written to
-    # writes {gene}/seed_{k}mer.md, plot_{k}mer.svg, histogram_{k}mer.svg, coverage_{k}mer.svg
     index = build_index(t, k)
-    rows = []          # (miRNA, 1-based offset)
-    counts = {}        # miRNA -> number of matches
-    matched = set()    # sites (= families) with at least one match
-    coverage = [0] * len(t)   # position -> number of miRNAs whose match starts there
+    matches = {}              # miRNA -> list of 1-based offsets
+    coverage = [0] * len(t)   # position -> number of matching miRNAs
     for name, (site, mature) in p.items():
         positions = index.get(kmer_of(site, k), [])
-        counts[name] = len(positions)
-        if positions:
-            matched.add(site)
+        matches[name] = [pos + 1 for pos in positions]
         for pos in positions:
-            rows.append((name, pos + 1))
             coverage[pos] += 1
-    offsets = [offset for name, offset in rows]
+    return matches, coverage
 
+def output(p, t, k, gene):
+    # gene: folder (made in read_inputs) that the output files are written to
+    # writes {gene}/seed_{k}mer.md, plot_{k}mer.svg, histogram_{k}mer.svg, coverage_{k}mer.svg
+    matches, coverage = analyze_kmers(p, t, k)
     with open(os.path.join(gene, f'seed_{k}mer.md'), 'w') as file:
         file.write(f'Human miRNAs: {len(p)}\n\n')
         file.write(f'Human miRNA families: {len({site for site, mature in p.values()})}\n\n')
-        file.write(f'Human miRNA families with at least one {k}-mer match in the 3\' UTR: {len(matched)}\n\n')
         file.write('| miRNA | offset |\n')
         file.write('| --- | --- |\n')
-        for name, offset in rows:
-            file.write(f'| {name} | {offset} |\n')
+        for name, offsets in matches.items():
+            for offset in offsets:
+                file.write(f'| {name} | {offset} |\n')
+    offsets = [offset for positions in matches.values() for offset in positions]
 
     # matches along the 3' UTR
     fig, ax = plt.subplots(figsize=(14, 2.5))
@@ -119,9 +117,10 @@ def analyze_kmers(p, t, k, gene):
     plt.close(fig)
 
     # number of miRNAs with 0, 1, 2, ... matches
-    most = max(counts.values())
+    num_matches = [len(positions) for positions in matches.values()]
+    most = max(num_matches, default=0)
     num_mirnas = [0] * (most + 1)
-    for c in counts.values():
+    for c in num_matches:
         num_mirnas[c] += 1
     fig, ax = plt.subplots(figsize=(8, 5))
     bars = ax.bar(range(most + 1), num_mirnas, color='tab:blue')
@@ -153,19 +152,22 @@ if __name__ == '__main__':
         sys.exit(f'max edit distance must be an integer, got {sys.argv[1]!r}')
     
     try:
-        max_ed, p, t, gene = read_files(sys.argv[2], sys.argv[3], max_ed)
+        max_ed, p, t = read_files(sys.argv[2], sys.argv[3], max_ed)
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    analyze_kmers(p, t, 6, gene)
-    analyze_kmers(p, t, 7, gene)
-    analyze_kmers(p, t, 8, gene)
+    gene = os.path.splitext(os.path.basename(sys.argv[3]))[0] # gene name = sequence file name without .gb
+    os.makedirs(gene, exist_ok=True)
 
-    indexes = {}
+    output(p, t, 6, gene)
+    output(p, t, 7, gene)
+    output(p, t, 8, gene)
+
+    '''indexes = {}
     for name, (site, mature) in p.items():
         hits = seed_and_extend(max_ed, site, t, indexes)
         for end, dist in hits.items():
-            print(f'{name}\tmatch ending at t[{end}] (exclusive)\tedit distance {dist}')
+            print(f'{name}\tmatch ending at t[{end}] (exclusive)\tedit distance {dist}')'''
 
     print(len(p), 'length p')
     print(len(t), 'length t')
