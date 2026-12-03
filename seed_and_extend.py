@@ -1,3 +1,4 @@
+import os
 import sys
 import matplotlib.pyplot as plt
 from read_inputs import read_files
@@ -64,16 +65,30 @@ def seed_and_extend(max_ed, p, t, indexes=None):
                     hits[pos] = dist
     return dict(sorted(hits.items()))
 
-def analyze_6mers(p, t, output, plot_output, histogram_output, coverage_output):
+def kmer_of(site, k):
+    # what to look for in t for one miRNA, site = reverse complement of Seed+m8 (miRNA positions 2-8)
+    # 6mer: positions 2-7 -> site[1:]
+    # 7mer: positions 2-8 (the full seed) -> site
+    # 8mer: the 7mer plus an A opposite miRNA position 1, which sits right after the 7mer in t -> site + 'A'
+    if k == 6:
+        return site[1:]
+    if k == 7:
+        return site
+    if k == 8:
+        return site + 'A'
+    raise ValueError(f'k must be 6, 7 or 8, got {k}')
+
+def analyze_kmers(p, t, k, gene):
     # p: {name: (site, mature)}, site = reverse complement of Seed+m8
-    # first 6 of the seed (miRNA positions 2-7) pair with site[1:]
-    index = build_index(t, 6)
+    # gene: folder (made in read_inputs) that the output files are written to
+    # writes {gene}/seed_{k}mer.md, plot_{k}mer.svg, histogram_{k}mer.svg, coverage_{k}mer.svg
+    index = build_index(t, k)
     rows = []          # (miRNA, 1-based offset)
     counts = {}        # miRNA -> number of matches
     matched = set()    # sites (= families) with at least one match
-    coverage = [0] * len(t)   # position -> number of miRNAs whose 6-mer starts there
+    coverage = [0] * len(t)   # position -> number of miRNAs whose match starts there
     for name, (site, mature) in p.items():
-        positions = index.get(site[1:], [])
+        positions = index.get(kmer_of(site, k), [])
         counts[name] = len(positions)
         if positions:
             matched.add(site)
@@ -82,10 +97,10 @@ def analyze_6mers(p, t, output, plot_output, histogram_output, coverage_output):
             coverage[pos] += 1
     offsets = [offset for name, offset in rows]
 
-    with open(output, 'w') as file:
+    with open(os.path.join(gene, f'seed_{k}mer.md'), 'w') as file:
         file.write(f'Human miRNAs: {len(p)}\n\n')
         file.write(f'Human miRNA families: {len({site for site, mature in p.values()})}\n\n')
-        file.write(f'Human miRNA families with a 6-mer match in the 3\' UTR: {len(matched)}\n\n')
+        file.write(f'Human miRNA families with at least one {k}-mer match in the 3\' UTR: {len(matched)}\n\n')
         file.write('| miRNA | offset |\n')
         file.write('| --- | --- |\n')
         for name, offset in rows:
@@ -100,7 +115,7 @@ def analyze_6mers(p, t, output, plot_output, histogram_output, coverage_output):
     ax.set_yticks([])
     ax.set_xlabel('position in 3\' UTR (nt)')
     fig.tight_layout()
-    fig.savefig(plot_output, dpi=150)
+    fig.savefig(os.path.join(gene, f'plot_{k}mer.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs with 0, 1, 2, ... matches
@@ -112,10 +127,10 @@ def analyze_6mers(p, t, output, plot_output, histogram_output, coverage_output):
     bars = ax.bar(range(most + 1), num_mirnas, color='tab:blue')
     ax.bar_label(bars)
     ax.set_xticks(range(most + 1))
-    ax.set_xlabel('number of matches in 3\' UTR')
+    ax.set_xlabel(f'number of {k}-mer matches in 3\' UTR')
     ax.set_ylabel('number of miRNAs')
     fig.tight_layout()
-    fig.savefig(histogram_output, dpi=150)
+    fig.savefig(os.path.join(gene, f'histogram_{k}mer.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs matching at each position
@@ -123,9 +138,9 @@ def analyze_6mers(p, t, output, plot_output, histogram_output, coverage_output):
     ax.bar(range(1, len(t) + 1), coverage, width=1, color='tab:blue')
     ax.set_xlim(1, len(t))
     ax.set_xlabel('position in 3\' UTR (nt)')
-    ax.set_ylabel('number of miRNAs with a 6-mer match')
+    ax.set_ylabel(f'number of miRNAs with {k}-mer matches')
     fig.tight_layout()
-    fig.savefig(coverage_output, dpi=150)
+    fig.savefig(os.path.join(gene, f'coverage_{k}mer.svg'), dpi=150)
     plt.close(fig)
 
 if __name__ == '__main__':
@@ -138,11 +153,13 @@ if __name__ == '__main__':
         sys.exit(f'max edit distance must be an integer, got {sys.argv[1]!r}')
     
     try:
-        max_ed, p, t = read_files(sys.argv[2], sys.argv[3], max_ed)
+        max_ed, p, t, gene = read_files(sys.argv[2], sys.argv[3], max_ed)
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    analyze_6mers(p, t, 'seed.md', 'plot.svg', 'histogram.svg', 'coverage.svg')
+    analyze_kmers(p, t, 6, gene)
+    analyze_kmers(p, t, 7, gene)
+    analyze_kmers(p, t, 8, gene)
 
     indexes = {}
     for name, (site, mature) in p.items():
@@ -152,3 +169,14 @@ if __name__ == '__main__':
 
     print(len(p), 'length p')
     print(len(t), 'length t')
+
+'''
+currently has 6mer, also do 7mer and 8mer which is starts with A
+then do the extend part
+do 5 genes in total, could compare bar charts of how many mirnas matched total, length of 3' utr
+extend and hamming distance, have at least one match, histogram of 0-15 matches, count consecutive (longest in a row)
+consecutive: separate histogram of longest match, like if 2 then 4 only put it in the 4 bin
+mirna might bend and attach at a later place (mirna 15 at gene 5 ish), skip 2-5 on mirna and on gene (consider later)
+point mutation and insertion and deletion: introduce random mutations at some rate, each will be 1 at a time
+tldr: 7mer, 8mer, extend, hamming
+'''

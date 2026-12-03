@@ -1,0 +1,76 @@
+Human miRNAs: 2606
+
+Human miRNA families: 2064
+
+Human miRNA families with at least one 8-mer match in the 3' UTR: 42
+
+| miRNA | offset |
+| --- | --- |
+| hsa-let-7a-5p | 410 |
+| hsa-let-7b-5p | 410 |
+| hsa-let-7c-5p | 410 |
+| hsa-let-7d-5p | 410 |
+| hsa-let-7e-5p | 410 |
+| hsa-let-7f-5p | 410 |
+| hsa-let-7g-5p | 410 |
+| hsa-let-7i-5p | 410 |
+| hsa-miR-4458 | 410 |
+| hsa-miR-4500 | 410 |
+| hsa-miR-98-5p | 410 |
+| hsa-miR-1207-5p | 54 |
+| hsa-miR-4763-3p | 54 |
+| hsa-miR-1283 | 940 |
+| hsa-miR-1294 | 412 |
+| hsa-miR-1324 | 614 |
+| hsa-miR-150-5p | 249 |
+| hsa-miR-1827 | 872 |
+| hsa-miR-194-3p | 20 |
+| hsa-miR-296-5p | 313 |
+| hsa-miR-3126-5p | 346 |
+| hsa-miR-6875-5p | 346 |
+| hsa-miR-3165 | 711 |
+| hsa-miR-3192-5p | 1017 |
+| hsa-miR-320e | 212 |
+| hsa-miR-300 | 692 |
+| hsa-miR-381-3p | 692 |
+| hsa-miR-3922-5p | 457 |
+| hsa-miR-421 | 354 |
+| hsa-miR-4284 | 1042 |
+| hsa-miR-4327 | 1087 |
+| hsa-miR-433-5p | 323 |
+| hsa-miR-4505 | 602 |
+| hsa-miR-5787 | 602 |
+| hsa-miR-4524a-3p | 1007 |
+| hsa-miR-4640-5p | 598 |
+| hsa-miR-4726-5p | 598 |
+| hsa-miR-4654 | 666 |
+| hsa-miR-4769-5p | 666 |
+| hsa-miR-4670-3p | 369 |
+| hsa-miR-4677-3p | 414 |
+| hsa-miR-4697-3p | 22 |
+| hsa-miR-4709-5p | 353 |
+| hsa-miR-4725-5p | 735 |
+| hsa-miR-4786-5p | 975 |
+| hsa-miR-4795-5p | 318 |
+| hsa-miR-508-3p | 290 |
+| hsa-miR-5193 | 188 |
+| hsa-miR-548ac | 228 |
+| hsa-miR-548bb-3p | 228 |
+| hsa-miR-548d-3p | 228 |
+| hsa-miR-548h-3p | 228 |
+| hsa-miR-548z | 228 |
+| hsa-miR-548aj-5p | 929 |
+| hsa-miR-548f-5p | 929 |
+| hsa-miR-548g-5p | 929 |
+| hsa-miR-548x-5p | 929 |
+| hsa-miR-549a | 582 |
+| hsa-miR-6078 | 994 |
+| hsa-miR-636 | 1089 |
+| hsa-miR-6509-5p | 643 |
+| hsa-miR-6742-3p | 115 |
+| hsa-miR-6752-5p | 36 |
+| hsa-miR-6842-5p | 36 |
+| hsa-miR-7110-5p | 36 |
+| hsa-miR-6842-3p | 603 |
+| hsa-miR-6842-3p | 921 |
+| hsa-miR-6849-3p | 808 |
