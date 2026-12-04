@@ -33,26 +33,35 @@ def analyze_kmers(p, t, k):
     coverage = [0] * len(t)   # position = number of matching miRNAs
     for name, (site, mature) in p.items():
         positions = index.get(kmer_of(site, k), [])
-        matches[name] = dict.fromkeys(positions, [])
+        matches[name] = {pos: [] for pos in positions}   # a new list for every offset
         for pos in positions:
             coverage[pos] += 1
     print(len(matches), "len matches")
     return matches, coverage
 
 def seed_and_extend(p, t, k):
-    # adding the list of offsets to matches
+    # adding the list of matched miRNA positions to matches, outside of the seed, substitutions only
+    # a position is 1-based from the 5' end of the miRNA (1 = first nucleotide), sorted
+    # positions that hang off the end of t are not matches
     matches = analyze_kmers(p, t, k)[0]
     for name, offsets in matches.items():
         if not offsets:
             continue
         p_cur = p[name][1].translate(COMP)[::-1]   # mature sequence in t
-        n = len(p_cur) - k # check if this works for 6 and 7 and 8 i forgot which way they go
+        n = len(p_cur)
+        # the seed starts at p_cur[s]: the 6mer is p_cur[n-7:n-1], the 7mer is p_cur[n-8:n-1],
+        # the 8mer is p_cur[n-8:n] (the 7mer plus the A), so the seed is p_cur[s:s + k] for 6, 7 and 8
+        s = n - 7 if k == 6 else n - 8
 
         for offset, locs in offsets.items():
-            t_cur = t[offset:offset + n]
+            start = offset - s                     # where the whole miRNA starts in t
             for i in range(n):
-                if p_cur[i] == t_cur[i]:
-                    locs.append(i)
+                if s <= i < s + k:                 # the seed always matches
+                    continue
+                j = start + i
+                if 0 <= j < len(t) and p_cur[i] == t[j]:
+                    locs.append(n - i)             # p_cur[i] is miRNA position n - i
+            locs.sort()
     return matches
 
 def output_seed(p, t, k, gene):
@@ -107,6 +116,58 @@ def output_seed(p, t, k, gene):
     fig.savefig(os.path.join(gene, f'coverage_{k}mer.svg'), dpi=150)
     plt.close(fig)
 
+def longest_run(locs):
+    # longest stretch of consecutive miRNA positions in a sorted list, 0 if the list is empty
+    best = cur = 0
+    prev = None
+    for x in locs:
+        cur = cur + 1 if prev is not None and x == prev + 1 else 1
+        best = max(best, cur)
+        prev = x
+    return best
+
+def output_seed_and_extend(p, t, k, gene):
+    # one count per seed match (a miRNA at one offset), only the nucleotides outside the seed are counted
+    # writes {gene}/matches_{k}mer.svg and consecutive_{k}mer.svg
+    results = seed_and_extend(p, t, k)
+    num_matches = []   # number of nucleotides that matched outside the seed
+    longest = []       # longest run of consecutive matched nucleotides outside the seed
+    for name, offsets in results.items():
+        for offset, locs in offsets.items():
+            num_matches.append(len(locs))
+            longest.append(longest_run(locs))
+
+    # number of seed matches with 0, 1, 2, ... matching nucleotides in the extension
+    most = max(num_matches, default=0)
+    counts = [0] * (most + 1)
+    for c in num_matches:
+        counts[c] += 1
+    fig, ax = plt.subplots(figsize=(10, 5))
+    bars = ax.bar(range(most + 1), counts, color='tab:blue')
+    ax.bar_label(bars)
+    ax.set_xticks(range(most + 1))
+    ax.set_xlabel(f'number of nucleotides that matched outside the {k}-mer seed')
+    ax.set_ylabel('number of seed matches')
+    fig.tight_layout()
+    fig.savefig(os.path.join(gene, f'matches_{k}mer.svg'), dpi=150)
+    plt.close(fig)
+
+    # number of seed matches by their longest run of consecutive matching nucleotides
+    # a match with runs of 2 and 4 only goes in the 4 bin
+    most = max(longest, default=0)
+    counts = [0] * (most + 1)
+    for c in longest:
+        counts[c] += 1
+    fig, ax = plt.subplots(figsize=(10, 5))
+    bars = ax.bar(range(most + 1), counts, color='tab:blue')
+    ax.bar_label(bars)
+    ax.set_xticks(range(most + 1))
+    ax.set_xlabel(f'longest run of consecutive matching nucleotides outside the {k}-mer seed')
+    ax.set_ylabel('number of seed matches')
+    fig.tight_layout()
+    fig.savefig(os.path.join(gene, f'consecutive_{k}mer.svg'), dpi=150)
+    plt.close(fig)
+
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file]')
@@ -123,10 +184,15 @@ if __name__ == '__main__':
     output_seed(p, t, 7, gene)
     output_seed(p, t, 8, gene)
 
+    output_seed_and_extend(p, t, 6, gene)
+    output_seed_and_extend(p, t, 7, gene)
+    output_seed_and_extend(p, t, 8, gene)
+
     results = seed_and_extend(p, t, 6)
-    for name, hits in results.items():
-        for end, (num_matches, dist) in hits.items():
-            print(f'{name}\tmatch ending at t[{end}] (exclusive)\tmatches {num_matches}\tedit distance {dist}')
+    for name, offsets in results.items():
+        n = len(p[name][1]) - 6                    # positions outside the 6mer seed
+        for offset, locs in offsets.items():
+            print(f'{name}\tseed at t[{offset + 1}]\tmatches {len(locs)}\thamming distance {n - len(locs)}\tmiRNA positions {locs}')
 
     print(len(p), 'length p')
     print(len(t), 'length t')
