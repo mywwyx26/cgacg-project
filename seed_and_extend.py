@@ -1,17 +1,7 @@
 import os
 import sys
 import matplotlib.pyplot as plt
-from read_inputs import read_files
-
-def seed_boundaries(n, parts):
-    # split range(n) into contiguous pieces whose lengths differ by at most 1
-    base, extra = divmod(n, parts)
-    bounds, start = [], 0
-    for i in range(parts):
-        length = base + (1 if i < extra else 0)
-        bounds.append((start, start + length))
-        start += length
-    return bounds
+from read_inputs import read_files, COMP
 
 def build_index(t, k):
     index = {}
@@ -22,48 +12,6 @@ def build_index(t, k):
         else:
             index[kmer].append(i)
     return index
-
-def best_match(p, window, max_ed):
-    # semi-global alignment: all of p must align, but it may start/end anywhere in window
-    n, m = len(p), len(window)
-    prev = [0] * (m + 1)
-    for i in range(1, n + 1):
-        curr = [i] + [0] * m
-        row_min = i
-        for j in range(1, m + 1):
-            cost = 0 if p[i - 1] == window[j - 1] else 1
-            curr[j] = min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost)
-            if curr[j] < row_min:
-                row_min = curr[j]
-        if row_min > max_ed:
-            return None
-        prev = curr
-    dist = min(prev)
-    if dist > max_ed:
-        return None
-    return dist, prev.index(dist)
-
-def seed_and_extend(max_ed, p, t, indexes=None):
-    # indexes: optional dict {k: k-mer index of t}, pass for every miRNA on the same UTR so each index is only made once
-    if indexes is None:
-        indexes = {}
-    hits = {}
-
-    for off, end in seed_boundaries(len(p), max_ed + 1):
-        k = end - off
-        if k not in indexes:
-            indexes[k] = build_index(t, k)
-        seed = p[off:end]
-        for idx in indexes[k].get(seed, []):
-            lo = max(0, idx - off - max_ed)
-            hi = min(len(t), idx - off + len(p) + max_ed)
-            result = best_match(p, t[lo:hi], max_ed)
-            if result:
-                dist, e = result
-                pos = lo + e
-                if pos not in hits or dist < hits[pos]:
-                    hits[pos] = dist
-    return dict(sorted(hits.items()))
 
 def kmer_of(site, k):
     # what to look for in t for one miRNA, site = reverse complement of Seed+m8 (miRNA positions 2-8)
@@ -81,17 +29,33 @@ def kmer_of(site, k):
 def analyze_kmers(p, t, k):
     # p: {name: (site, mature)}, site = reverse complement of Seed+m8
     index = build_index(t, k)
-    matches = {}              # miRNA -> list of 1-based offsets
-    coverage = [0] * len(t)   # position -> number of matching miRNAs
+    matches = {}              # {name: {offsets: [list of matched locations]}}
+    coverage = [0] * len(t)   # position = number of matching miRNAs
     for name, (site, mature) in p.items():
         positions = index.get(kmer_of(site, k), [])
-        matches[name] = [pos + 1 for pos in positions]
+        matches[name] = dict.fromkeys(positions, [])
         for pos in positions:
             coverage[pos] += 1
+    print(len(matches), "len matches")
     return matches, coverage
 
-def output(p, t, k, gene):
-    # gene: folder (made in read_inputs) that the output files are written to
+def seed_and_extend(p, t, k):
+    # adding the list of offsets to matches
+    matches = analyze_kmers(p, t, k)[0]
+    for name, offsets in matches.items():
+        if not offsets:
+            continue
+        p_cur = p[name][1].translate(COMP)[::-1]   # mature sequence in t
+        n = len(p_cur) - k # check if this works for 6 and 7 and 8 i forgot which way they go
+
+        for offset, locs in offsets.items():
+            t_cur = t[offset:offset + n]
+            for i in range(n):
+                if p_cur[i] == t_cur[i]:
+                    locs.append(i)
+    return matches
+
+def output_seed(p, t, k, gene):
     # writes {gene}/seed_{k}mer.md, plot_{k}mer.svg, histogram_{k}mer.svg, coverage_{k}mer.svg
     matches, coverage = analyze_kmers(p, t, k)
     with open(os.path.join(gene, f'seed_{k}mer.md'), 'w') as file:
@@ -100,9 +64,10 @@ def output(p, t, k, gene):
         file.write('| miRNA | offset |\n')
         file.write('| --- | --- |\n')
         for name, offsets in matches.items():
-            for offset in offsets:
-                file.write(f'| {name} | {offset} |\n')
-    offsets = [offset for positions in matches.values() for offset in positions]
+            for offset in list(offsets):
+                # add 1 to offsets bc python is 0 indexed but genes are 1 indexed
+                file.write(f'| {name} | {offset + 1} |\n')
+    offsets = [offset + 1 for positions in matches.values() for offset in positions]
 
     # matches along the 3' UTR
     fig, ax = plt.subplots(figsize=(14, 2.5))
@@ -117,7 +82,7 @@ def output(p, t, k, gene):
     plt.close(fig)
 
     # number of miRNAs with 0, 1, 2, ... matches
-    num_matches = [len(positions) for positions in matches.values()]
+    num_matches = [len(positions) for positions in list(matches.values())]
     most = max(num_matches, default=0)
     num_mirnas = [0] * (most + 1)
     for c in num_matches:
@@ -143,31 +108,25 @@ def output(p, t, k, gene):
     plt.close(fig)
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
-        sys.exit('usage: python seed_and_extend.py [max edit distance] [miRNAs file] [sequence file]')
+    if len(sys.argv) != 3:
+        sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file]')
 
     try:
-        max_ed = int(sys.argv[1])
-    except ValueError:
-        sys.exit(f'max edit distance must be an integer, got {sys.argv[1]!r}')
-    
-    try:
-        max_ed, p, t = read_files(sys.argv[2], sys.argv[3], max_ed)
+        p, t = read_files(sys.argv[1], sys.argv[2])
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    gene = os.path.splitext(os.path.basename(sys.argv[3]))[0] # gene name = sequence file name without .gb
+    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] # gene name = sequence file name without .gb
     os.makedirs(gene, exist_ok=True)
 
-    output(p, t, 6, gene)
-    output(p, t, 7, gene)
-    output(p, t, 8, gene)
+    output_seed(p, t, 6, gene)
+    output_seed(p, t, 7, gene)
+    output_seed(p, t, 8, gene)
 
-    '''indexes = {}
-    for name, (site, mature) in p.items():
-        hits = seed_and_extend(max_ed, site, t, indexes)
-        for end, dist in hits.items():
-            print(f'{name}\tmatch ending at t[{end}] (exclusive)\tedit distance {dist}')'''
+    results = seed_and_extend(p, t, 6)
+    for name, hits in results.items():
+        for end, (num_matches, dist) in hits.items():
+            print(f'{name}\tmatch ending at t[{end}] (exclusive)\tmatches {num_matches}\tedit distance {dist}')
 
     print(len(p), 'length p')
     print(len(t), 'length t')
