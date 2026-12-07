@@ -13,50 +13,55 @@ def build_index(t, k):
             index[kmer].append(i)
     return index
 
-def kmer_of(site, k):
-    # what to look for in t for one miRNA, site = reverse complement of Seed+m8 (miRNA positions 2-8)
-    # 6mer: positions 2-7 -> site[1:]
-    # 7mer: positions 2-8 (the full seed) -> site
-    # 8mer: the 7mer plus an A opposite miRNA position 1, which sits right after the 7mer in t -> site + 'A'
-    if k == 6:
-        return site[1:]
-    if k == 7:
-        return site
-    if k == 8:
-        return site + 'A'
-    raise ValueError(f'k must be 6, 7 or 8, got {k}')
+SEED_TYPES = ('7mer-A1', '7mer-m8', '8mer')
 
-def analyze_kmers(p, t, k):
+def seed_len(kind):
+    # number of nucleotides in t that have to match exactly
+    return 8 if kind == '8mer' else 7
+
+def kmer_of(site, kind):
+    # what to look for in t for one miRNA, site = reverse complement of Seed+m8 (miRNA positions 2-8)
+    # 7mer-A1: positions 2-7 plus an A opposite miRNA position 1, which sits right after them in t -> site[1:] + 'A'
+    # 7mer-m8: positions 2-8 (the full seed) -> site
+    # 8mer: the 7mer-m8 plus an A opposite miRNA position 1, which sits right after it in t -> site + 'A'
+    if kind == '7mer-A1':
+        return site[1:] + 'A'
+    if kind == '7mer-m8':
+        return site
+    if kind == '8mer':
+        return site + 'A'
+    raise ValueError(f'seed type must be one of {SEED_TYPES}, got {kind!r}')
+
+def analyze_kmers(p, t, kind):
     # p: {name: (site, mature)}, site = reverse complement of Seed+m8
-    index = build_index(t, k)
+    index = build_index(t, seed_len(kind))
     matches = {}              # {name: {offsets: [list of matched locations]}}
     coverage = [0] * len(t)   # position = number of matching miRNAs
     for name, (site, mature) in p.items():
-        positions = index.get(kmer_of(site, k), [])
+        positions = index.get(kmer_of(site, kind), [])
         matches[name] = {pos: [] for pos in positions}   # a new list for every offset
         for pos in positions:
             coverage[pos] += 1
-    print(len(matches), "len matches")
     return matches, coverage
 
-def seed_and_extend(p, t, k):
+def seed_and_extend(p, t, kind):
     # adding the list of matched miRNA positions to matches, outside of the seed, substitutions only
     # a position is 1-based from the 5' end of the miRNA (1 = first nucleotide), sorted
     # positions that hang off the end of t are not matches
-    matches = analyze_kmers(p, t, k)[0]
+    matches = analyze_kmers(p, t, kind)[0]
     for name, offsets in matches.items():
         if not offsets:
             continue
         p_cur = p[name][1].translate(COMP)[::-1]   # mature sequence in t
         n = len(p_cur)
-        # the seed starts at p_cur[s]: the 6mer is p_cur[n-7:n-1], the 7mer is p_cur[n-8:n-1],
-        # the 8mer is p_cur[n-8:n] (the 7mer plus the A), so the seed is p_cur[s:s + k] for 6, 7 and 8
-        s = n - 7 if k == 6 else n - 8
+        # the seed starts at p_cur[s]: the 7mer-A1 is p_cur[n-7:n] (positions 2-7 plus the A at position 1),
+        # the 7mer-m8 is p_cur[n-8:n-1], the 8mer is p_cur[n-8:n], so the seed is p_cur[s:s + seed_len(kind)]
+        s = n - 7 if kind == '7mer-A1' else n - 8
 
         for offset, locs in offsets.items():
             start = offset - s                     # where the whole miRNA starts in t
             for i in range(n):
-                if s <= i < s + k:                 # the seed always matches
+                if s <= i < s + seed_len(kind):    # the seed always matches
                     continue
                 j = start + i
                 if 0 <= j < len(t) and p_cur[i] == t[j]:
@@ -64,18 +69,9 @@ def seed_and_extend(p, t, k):
             locs.sort()
     return matches
 
-def output_seed(p, t, k, gene):
-    # writes {gene}/seed_{k}mer.md, plot_{k}mer.svg, histogram_{k}mer.svg, coverage_{k}mer.svg
-    matches, coverage = analyze_kmers(p, t, k)
-    with open(os.path.join(gene, f'seed_{k}mer.md'), 'w') as file:
-        file.write(f'Human miRNAs: {len(p)}\n\n')
-        file.write(f'Human miRNA families: {len({site for site, mature in p.values()})}\n\n')
-        file.write('| miRNA | offset |\n')
-        file.write('| --- | --- |\n')
-        for name, offsets in matches.items():
-            for offset in list(offsets):
-                # add 1 to offsets bc python is 0 indexed but genes are 1 indexed
-                file.write(f'| {name} | {offset + 1} |\n')
+def output_seed(p, t, kind, gene):
+    # writes {gene}/seed_{kind}.md, plot_{kind}.svg, histogram_{kind}.svg, coverage_{kind}.svg
+    matches, coverage = analyze_kmers(p, t, kind)
     offsets = [offset + 1 for positions in matches.values() for offset in positions]
 
     # matches along the 3' UTR
@@ -87,7 +83,7 @@ def output_seed(p, t, k, gene):
     ax.set_yticks([])
     ax.set_xlabel('position in 3\' UTR (nt)')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'plot_{k}mer.svg'), dpi=150)
+    fig.savefig(os.path.join(gene, f'plot_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs with 0, 1, 2, ... matches
@@ -100,10 +96,10 @@ def output_seed(p, t, k, gene):
     bars = ax.bar(range(most + 1), num_mirnas, color='tab:blue')
     ax.bar_label(bars)
     ax.set_xticks(range(most + 1))
-    ax.set_xlabel(f'number of {k}-mer matches in 3\' UTR')
+    ax.set_xlabel(f'number of {kind} matches in 3\' UTR')
     ax.set_ylabel('number of miRNAs')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'histogram_{k}mer.svg'), dpi=150)
+    fig.savefig(os.path.join(gene, f'histogram_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs matching at each position
@@ -111,9 +107,9 @@ def output_seed(p, t, k, gene):
     ax.bar(range(1, len(t) + 1), coverage, width=1, color='tab:blue')
     ax.set_xlim(1, len(t))
     ax.set_xlabel('position in 3\' UTR (nt)')
-    ax.set_ylabel(f'number of miRNAs with {k}-mer matches')
+    ax.set_ylabel(f'number of miRNAs with {kind} matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'coverage_{k}mer.svg'), dpi=150)
+    fig.savefig(os.path.join(gene, f'coverage_{kind}.svg'), dpi=150)
     plt.close(fig)
 
 def longest_run(locs):
@@ -126,10 +122,10 @@ def longest_run(locs):
         prev = x
     return best
 
-def output_seed_and_extend(p, t, k, gene):
+def output_seed_and_extend(p, t, kind, gene):
     # one count per seed match (a miRNA at one offset), only the nucleotides outside the seed are counted
-    # writes {gene}/matches_{k}mer.svg and consecutive_{k}mer.svg
-    results = seed_and_extend(p, t, k)
+    # writes {gene}/matches_{kind}.svg and consecutive_{kind}.svg
+    results = seed_and_extend(p, t, kind)
     num_matches = []   # number of nucleotides that matched outside the seed
     longest = []       # longest run of consecutive matched nucleotides outside the seed
     for name, offsets in results.items():
@@ -146,10 +142,10 @@ def output_seed_and_extend(p, t, k, gene):
     bars = ax.bar(range(most + 1), counts, color='tab:blue')
     ax.bar_label(bars)
     ax.set_xticks(range(most + 1))
-    ax.set_xlabel(f'number of nucleotides that matched outside the {k}-mer seed')
+    ax.set_xlabel(f'number of nucleotides that matched outside the {kind} seed')
     ax.set_ylabel('number of seed matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'matches_{k}mer.svg'), dpi=150)
+    fig.savefig(os.path.join(gene, f'matches_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of seed matches by their longest run of consecutive matching nucleotides
@@ -162,11 +158,55 @@ def output_seed_and_extend(p, t, k, gene):
     bars = ax.bar(range(most + 1), counts, color='tab:blue')
     ax.bar_label(bars)
     ax.set_xticks(range(most + 1))
-    ax.set_xlabel(f'longest run of consecutive matching nucleotides outside the {k}-mer seed')
+    ax.set_xlabel(f'longest run of consecutive matching nucleotides outside the {kind} seed')
     ax.set_ylabel('number of seed matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'consecutive_{k}mer.svg'), dpi=150)
+    fig.savefig(os.path.join(gene, f'consecutive_{kind}.svg'), dpi=150)
     plt.close(fig)
+
+def output_venn(p, t, gene):
+    # counts seed matches by which seed types they are, nothing is drawn, only the numbers
+    # a match is a miRNA at one position in t, so a miRNA that matches twice is counted twice
+    # the same match found as 7mer-A1 and as 7mer-m8 is one match (it is the 8mer), so every match is counted once
+    # writes {gene}/venndiagram.txt
+    a1_matches = analyze_kmers(p, t, '7mer-A1')[0]
+    m8_matches = analyze_kmers(p, t, '7mer-m8')[0]
+    e8_matches = analyze_kmers(p, t, '8mer')[0]
+    eight = both = only_a1 = only_m8 = 0     # both = 7mer-A1 and 7mer-m8 but not 8mer
+    mirnas_a1 = mirnas_m8 = mirnas_8 = mirnas_none = 0
+    for name in p:
+        # a match is where it starts as a 7mer-m8, the 7mer-A1 starts one later in t
+        a1 = {offset - 1 for offset in a1_matches[name]}
+        m8 = set(m8_matches[name])
+        e8 = set(e8_matches[name])
+        eight += len(e8)
+        both += len((a1 & m8) - e8)
+        only_a1 += len(a1 - m8)
+        only_m8 += len(m8 - a1)
+        mirnas_a1 += bool(a1)
+        mirnas_m8 += bool(m8)
+        mirnas_8 += bool(e8)
+        mirnas_none += not (a1 or m8)
+    total = eight + both + only_a1 + only_m8
+
+    with open(os.path.join(gene, 'venndiagram.txt'), 'w') as file:
+        file.write(f'{gene} seed matches, counted per match (a miRNA at one position in the 3\' UTR)\n')
+        file.write('a miRNA that matches in more than one place is counted more than once\n\n')
+        file.write('Venn diagram regions, every match is in exactly one\n')
+        file.write(f'8mer (also has 7mer-A1 and 7mer-m8): {eight}\n')
+        file.write(f'7mer-A1 and 7mer-m8 but not 8mer: {both}\n')
+        file.write(f'only 7mer-A1: {only_a1}\n')
+        file.write(f'only 7mer-m8: {only_m8}\n')
+        file.write(f'total matches: {total}\n\n')
+        file.write('Venn diagram circles\n')
+        file.write(f'has 7mer-A1 match (includes 8mer): {eight + both + only_a1}\n')
+        file.write(f'has 7mer-m8 match (includes 8mer): {eight + both + only_m8}\n')
+        file.write(f'has 8mer match: {eight}\n\n')
+        file.write(f'miRNAs, out of {len(p)} human miRNAs (these do not add up to {len(p)} because a miRNA can have several types)\n')
+        file.write(f'with at least one 7mer-A1 match: {mirnas_a1}\n')
+        file.write(f'with at least one 7mer-m8 match: {mirnas_m8}\n')
+        file.write(f'with at least one 8mer match: {mirnas_8}\n')
+        file.write(f'with no seed match: {mirnas_none}\n')
 
 if __name__ == '__main__':
     if len(sys.argv) != 3:
@@ -180,17 +220,15 @@ if __name__ == '__main__':
     gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] # gene name = sequence file name without .gb
     os.makedirs(gene, exist_ok=True)
 
-    output_seed(p, t, 6, gene)
-    output_seed(p, t, 7, gene)
-    output_seed(p, t, 8, gene)
+    for kind in SEED_TYPES:
+        output_seed(p, t, kind, gene)
+        output_seed_and_extend(p, t, kind, gene)
 
-    output_seed_and_extend(p, t, 6, gene)
-    output_seed_and_extend(p, t, 7, gene)
-    output_seed_and_extend(p, t, 8, gene)
+    output_venn(p, t, gene)
 
-    results = seed_and_extend(p, t, 6)
+    results = seed_and_extend(p, t, '7mer-A1')
     for name, offsets in results.items():
-        n = len(p[name][1]) - 6                    # positions outside the 6mer seed
+        n = len(p[name][1]) - seed_len('7mer-A1')   # positions outside the seed
         for offset, locs in offsets.items():
             print(f'{name}\tseed at t[{offset + 1}]\tmatches {len(locs)}\thamming distance {n - len(locs)}\tmiRNA positions {locs}')
 
@@ -198,12 +236,20 @@ if __name__ == '__main__':
     print(len(t), 'length t')
 
 '''
-currently has 6mer, also do 7mer and 8mer which is starts with A
-then do the extend part
-do 5 genes in total, could compare bar charts of how many mirnas matched total, length of 3' utr
-extend and hamming distance, have at least one match, histogram of 0-15 matches, count consecutive (longest in a row)
-consecutive: separate histogram of longest match, like if 2 then 4 only put it in the 4 bin
-mirna might bend and attach at a later place (mirna 15 at gene 5 ish), skip 2-5 on mirna and on gene (consider later)
+get rid of 6mer (separate folder), do 6+A instead
+venn diagram of 6+A, 7, 8, counts of how many, and count of how many didn't match (seed only)
+print one that has some match to demonstrate on the slides
+data slide: how many human mirnas, check size of all of them (22 mostly), size of 3' utr
+dynamic programming: 3' utr can be 2 deletions - 7 insertions consecutively max 2x outside of seed
+draw matrix for one example (just brute force one)
+maybe try local alignment?
+this means 3' utr can be 2 shorter - 7 longer
+simulate point mutations at 1% in 3' utr, count mirnas that bind including extend, names of ones we lost vs ones we gained vs same
 point mutation and insertion and deletion: introduce random mutations at some rate, each will be 1 at a time
-tldr: 7mer, 8mer, extend, hamming
+just do this 1% thing once
+find the ones that are in both, compare the edit distance on scatterplot of variant vs reference
+print to file the 8mer with extend names with number of binding
+do all of this except dynamic programming by sunday
+
+7mer-A1, 7mer-m8, 8mer
 '''
