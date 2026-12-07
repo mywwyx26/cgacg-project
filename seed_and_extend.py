@@ -208,6 +208,67 @@ def output_venn(p, t, gene):
         file.write(f'with at least one 8mer match: {mirnas_8}\n')
         file.write(f'with no seed match: {mirnas_none}\n')
 
+def output_example(p, t, gene, kind='7mer-m8', min_run=1):
+    # picks one seed match to show on the slides, it needs at least min_run consecutive matching nucleotides
+    # outside the seed and the whole miRNA has to be inside t, of those it takes the one with the longest run
+    # writes {gene}/example.txt
+    results = seed_and_extend(p, t, kind)
+    best = None
+    for name, offsets in results.items():
+        n = len(p[name][1])
+        s = n - 7 if kind == '7mer-A1' else n - 8   # where the seed starts in the miRNA as it appears in t
+        for offset, locs in offsets.items():
+            start = offset - s                        # where the whole miRNA starts in t
+            run = longest_run(locs)
+            if run < min_run or start < 0 or start + n > len(t):
+                continue
+            if best is None or (run, len(locs)) > best[0]:
+                best = ((run, len(locs)), name, offset, locs, start)
+
+    with open(os.path.join(gene, 'example.txt'), 'w') as file:
+        if best is None:
+            file.write(f'no {kind} match with at least {min_run} consecutive matching nucleotides outside the seed\n')
+            return
+        (run, num), name, offset, locs, start = best
+        site, mature = p[name]
+        n = len(mature)
+        s = n - 7 if kind == '7mer-A1' else n - 8
+        seed = site.translate(COMP)[::-1]             # Seed+m8 as it is in the miRNA, 5' to 3'
+        rc = mature.translate(COMP)[::-1]             # reverse complement, what the miRNA pairs with in t
+        seg = t[start:start + n]                      # the part of the 3' UTR it matches with
+        # = is the seed, | is a nucleotide outside the seed that matched, a space is a mismatch
+        marks = ''.join('=' if s <= i < s + seed_len(kind) else ('|' if rc[i] == seg[i] else ' ') for i in range(n))
+        rest = n - seed_len(kind)
+        file.write(f'miRNA: {name}\n')
+        file.write(f'Seed+m8 (miRNA positions 2-8, 5\' to 3\'): {seed}\n')
+        file.write(f'seed type: {kind}\n')
+        file.write(f'mature sequence (5\' to 3\'): {mature}\n')
+        file.write(f'reverse complement of the mature sequence (5\' to 3\'): {rc}\n\n')
+        file.write(f'3\' UTR positions {start + 1} to {start + n} (1 is the first nucleotide of the 3\' UTR)\n')
+        file.write(f'seed matches at positions {offset + 1} to {offset + seed_len(kind)}\n\n')
+        label_rc = 'reverse complement'.ljust(20) + '5\' '
+        label_utr = '3\' UTR'.ljust(20) + '5\' '
+        file.write(f'{label_rc}{rc} 3\'\n')
+        file.write(f'{" " * len(label_rc)}{marks}\n')
+        file.write(f'{label_utr}{seg} 3\'\n\n')
+        file.write(f'= seed, | matched outside the seed, space = mismatch\n')
+        file.write(f'matched miRNA positions outside the seed: {locs}\n')
+        file.write(f'matches outside the seed: {num} of {rest}, hamming distance {rest - num}\n')
+        file.write(f'longest run of consecutive matches: {run}\n')
+
+def output_8mer_extend(p, t, gene):
+    # writes {gene}/8mer_extend.txt, one line per 8mer match, most matches outside the seed first
+    results = seed_and_extend(p, t, '8mer')
+    rows = [(name, len(locs), offset + 1)
+            for name, offsets in results.items()
+            for offset, locs in offsets.items()]
+    rows.sort(key=lambda r: (-r[1], r[0], r[2]))   # most matches, then name, then position
+
+    with open(os.path.join(gene, '8mer_extend.txt'), 'w') as file:
+        file.write('miRNA\tmatches outside 8mer seed\t3\' UTR position\n')
+        for name, num, pos in rows:
+            file.write(f'{name}\t{num}\t{pos}\n')
+
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file]')
@@ -225,21 +286,14 @@ if __name__ == '__main__':
         output_seed_and_extend(p, t, kind, gene)
 
     output_venn(p, t, gene)
-
-    results = seed_and_extend(p, t, '7mer-A1')
-    for name, offsets in results.items():
-        n = len(p[name][1]) - seed_len('7mer-A1')   # positions outside the seed
-        for offset, locs in offsets.items():
-            print(f'{name}\tseed at t[{offset + 1}]\tmatches {len(locs)}\thamming distance {n - len(locs)}\tmiRNA positions {locs}')
-
-    print(len(p), 'length p')
-    print(len(t), 'length t')
+    output_example(p, t, gene)
+    output_8mer_extend(p, t, gene)
 
 '''
 get rid of 6mer (separate folder), do 6+A instead
 venn diagram of 6+A, 7, 8, counts of how many, and count of how many didn't match (seed only)
 print one that has some match to demonstrate on the slides
-data slide: how many human mirnas, check size of all of them (22 mostly), size of 3' utr
+data slide: how many human mirnas, check size of all of them (22 mostly), size of 3' utr (1188)
 dynamic programming: 3' utr can be 2 deletions - 7 insertions consecutively max 2x outside of seed
 draw matrix for one example (just brute force one)
 maybe try local alignment?
