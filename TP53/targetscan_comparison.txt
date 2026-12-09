@@ -1,0 +1,8 @@
+TP53 seed only matches compared with the conserved sites from TargetScan
+conserved sites: 4, matched: 4
+
+miRNA family	site type	TargetScan conserved sites	my seed only matches	matched
+let-7-5p/miR-98-5p	8mer	1	1	yes
+miR-22-3p	7mer-m8	1	1	yes
+miR-150-5p	8mer	1	1	yes
+miR-325-3p	7mer-A1	1	1	yes

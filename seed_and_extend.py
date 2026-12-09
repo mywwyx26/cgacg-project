@@ -1,7 +1,7 @@
 import os
 import sys
 import matplotlib.pyplot as plt
-from read_inputs import read_files, COMP
+from read_inputs import read_files, read_families, read_targetscan, family_key, COMP
 
 def build_index(t, k):
     index = {}
@@ -269,12 +269,54 @@ def output_8mer_extend(p, t, gene):
         for name, num, pos in rows:
             file.write(f'{name}\t{num}\t{pos}\n')
 
+def output_targetscan(p, t, gene, families, targetscan):
+    # compares my seed only matches with the conserved sites that TargetScan found in the same 3' UTR
+    # TargetScan puts every site in one type, so mine are split the same way: 8mer, 7mer-m8 without the A (7mer-m8),
+    # 7mer-A1 without the 7mer-m8 (7mer-A1), the same as the regions in output_venn
+    # miRNAs in a family have the same seed, so each family is counted once like TargetScan does
+    # a conserved site is matched when I found at least as many sites of that type for the family, TargetScan only
+    # lists the conserved ones and mine also has the poorly conserved ones
+    # families: {miRNA name: family} from read_families, targetscan: {family: {type: conserved sites}} from read_targetscan
+    # the names are made the same with family_key because TargetScan writes them a little differently
+    # writes {gene}/targetscan_comparison.txt
+    a1_matches = analyze_kmers(p, t, '7mer-A1')[0]
+    m8_matches = analyze_kmers(p, t, '7mer-m8')[0]
+    e8_matches = analyze_kmers(p, t, '8mer')[0]
+    mine = {}                                  # {family: {type: number of seed only matches}}
+    for name in p:
+        family = families[name]
+        if family in mine:
+            continue
+        a1 = {offset - 1 for offset in a1_matches[name]}   # starts one later in t than the 7mer-m8
+        m8 = set(m8_matches[name])
+        e8 = set(e8_matches[name])
+        mine[family] = {'8mer': len(e8), '7mer-m8': len(m8 - a1), '7mer-A1': len(a1 - m8)}
+
+    rows = []                                  # (family, type, TargetScan sites, my matches or None, matched)
+    for family, types in targetscan.items():
+        for kind in SEED_TYPES:
+            if types[kind] == 0:
+                continue
+            key = family_key(family)
+            found = mine[key][kind] if key in mine else None   # None = the family is not in the miRNA file
+            rows.append((family, kind, types[kind], found, found is not None and found >= types[kind]))
+
+    with open(os.path.join(gene, 'targetscan_comparison.txt'), 'w') as file:
+        file.write(f'{gene} seed only matches compared with the conserved sites from TargetScan\n')
+        file.write(f'conserved sites: {len(rows)}, matched: {sum(row[4] for row in rows)}\n\n')
+        file.write('miRNA family\tsite type\tTargetScan conserved sites\tmy seed only matches\tmatched\n')
+        for family, kind, sites, found, matched in rows:
+            file.write(f'{family}\t{kind}\t{sites}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
+
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file]')
+    if len(sys.argv) not in (3, 4):
+        sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file] [TargetScan results file (optional)]')
 
     try:
         p, t = read_files(sys.argv[1], sys.argv[2])
+        if len(sys.argv) == 4:
+            families = read_families(sys.argv[1])
+            targetscan = read_targetscan(sys.argv[3])
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
@@ -288,6 +330,9 @@ if __name__ == '__main__':
     output_venn(p, t, gene)
     output_example(p, t, gene)
     output_8mer_extend(p, t, gene)
+
+    if len(sys.argv) == 4:
+        output_targetscan(p, t, gene, families, targetscan)
 
 '''
 get rid of 6mer (separate folder), do 6+A instead

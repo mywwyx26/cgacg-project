@@ -54,6 +54,44 @@ def read_sequence(sequence):
                 start = int(line.split('..')[1])
     return ''.join(seq)[start:]
 
+def family_key(family):
+    # TargetScan writes let-7-5p/miR-98-5p where the miRNA file has let-7-5p/98-5p, so leave out miR- everywhere
+    return '/'.join(part[4:] if part.startswith('miR-') else part for part in family.strip().split('/'))
+
+def read_families(mirna):
+    # {miRNA name: family}, human only like read_mirnas
+    families = {}
+    with open(mirna, 'r') as file:
+        next(file) # skip header line
+        for line in file:
+            line = line.split()
+            if line[2] != '9606': # human only
+                continue
+            families[line[3]] = family_key(line[0])
+    return families
+
+def read_targetscan(targetscan):
+    # TargetScan results for one gene, only the conserved sites are read
+    # returns {family as TargetScan writes it: {'8mer': number, '7mer-m8': number, '7mer-A1': number}} for families with a conserved site
+    sites = {}
+    with open(targetscan, 'r') as file:
+        next(file) # skip header line
+        for line_num, line in enumerate(file, start=2):
+            fields = line.rstrip('\n').split('\t')
+            if len(fields) < 5:
+                raise ValueError(f'{targetscan} line {line_num}: expected at least 5 tab-separated fields, got {len(fields)}')
+            try:
+                total, eight, m8, a1 = (int(x) for x in fields[1:5])
+            except ValueError:
+                raise ValueError(f'{targetscan} line {line_num}: the conserved site counts must be integers, got {fields[1:5]}')
+            if total == 0: # only conserved sites
+                continue
+            family = fields[0].strip()
+            if family in sites:
+                raise ValueError(f'{targetscan} line {line_num}: duplicate family {family!r}')
+            sites[family] = {'8mer': eight, '7mer-m8': m8, '7mer-A1': a1}
+    return sites
+
 def read_files(mirna, sequence):
     p = read_mirnas(mirna)
     t = read_sequence(sequence)
