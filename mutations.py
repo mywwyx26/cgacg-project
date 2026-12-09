@@ -9,17 +9,18 @@ from seed_and_extend import SEED_TYPES, seed_len, seed_and_extend, output_seed, 
 def mutate(t, rate=0.01):
     mutated = list(t)
     bases = 'ACGT'
-    choices = ['S', 'I', 'D']  # substitute, insert, delete
+    #choices = ['S', 'I', 'D']  # substitute, insert, delete
 
     for i in range(len(mutated)):
         if random.random() < rate:
-            choice = random.choice(choices)
+            '''choice = random.choice(choices)
             if choice == 'S':
                 mutated[i] = random.choice([b for b in bases if b != mutated[i]])
             elif choice == 'I':
                 mutated[i] += random.choice(bases)
             else:
-                mutated[i] = ''
+                mutated[i] = '''''
+            mutated[i] = random.choice([b for b in bases if b != mutated[i]])
     return ''.join(mutated)
 
 def best_distances(p, t, kind):
@@ -64,7 +65,7 @@ if __name__ == '__main__':
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] + '_mutated'  # gene name + _mutated
+    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] + '_mutated_SNP'  # gene name + _mutated
     os.makedirs(gene, exist_ok=True)
 
     random.seed(42)

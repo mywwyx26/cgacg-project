@@ -1,0 +1,66 @@
+miRNA family	Conserved sites total	Conserved 8mer sites	Conserved 7mer-m8 sites	Conserved 7mer-1A sites	Poorly conserved sites total	Poorly conserved 8mer sites	Poorly conserved 7mer-m8 sites	Poorly conserved 7mer-1A sites	6mers	Cumulative weighted context++ score	Total context++ score	Aggregate Pct	miRNA family is conserved in:
+let-7-5p/miR-98-5p	1	1	0	0	0	0	0	0	0	-0.51	-0.51	0.88	Vertebrates
+miR-22-3p	1	0	1	0	0	0	0	0	0	-0.27	-0.28	0.43	Vertebrates
+miR-218-5p	0	0	0	0	1	0	1	0	0	-0.18	-0.19	0.19	Vertebrates
+miR-338-3p	0	0	0	0	1	0	1	0	2	-0.22	-0.22	0.16	Vertebrates
+miR-148-3p/152-3p	0	0	0	0	1	0	1	0	0	-0.15	-0.15	0.15	Vertebrates
+miR-125-5p	0	0	0	0	1	0	1	0	0	-0.29	-0.30	< 0.1	Vertebrates
+miR-219-5p	0	0	0	0	1	0	0	1	0	-0.12	-0.12	< 0.1	Vertebrates
+miR-133a-3p.1	0	0	0	0	1	0	1	0	0	-0.20	-0.20	< 0.1	Vertebrates
+miR-143-3p	0	0	0	0	1	0	1	0	1	-0.17	-0.17	< 0.1	Vertebrates
+miR-223-3p	0	0	0	0	1	0	0	1	0	-0.12	-0.12	< 0.1	Vertebrates
+miR-24-3p	0	0	0	0	1	0	0	1	0	-0.08	-0.08	< 0.1	Vertebrates
+miR-128-3p	0	0	0	0	1	0	0	1	0	-0.13	-0.13	< 0.1	Vertebrates
+miR-30-5p	0	0	0	0	1	0	0	1	0	-0.16	-0.16	< 0.1	Vertebrates
+miR-141-3p/200a-3p	0	0	0	0	1	0	1	0	0	-0.02	-0.02	< 0.1	Vertebrates
+miR-19-3p	0	0	0	0	1	0	1	0	0	-0.14	-0.14	< 0.1	Vertebrates
+miR-25-3p/32-5p/92-3p/363-3p/367-3p	0	0	0	0	1	0	0	1	0	-0.11	-0.11	< 0.1	Vertebrates
+miR-150-5p	1	1	0	0	0	0	0	0	0	-0.36	-0.36	< 0.1	Vertebrates
+miR-27-3p	0	0	0	0	2	0	1	1	0	-0.26	-0.26	< 0.1	Vertebrates
+miR-296-5p	0	0	0	0	1	1	0	0	0	-0.59	-0.59	N/A	Mammals
+miR-491-5p	0	0	0	0	1	0	1	0	1	-0.36	-0.36	N/A	Mammals
+miR-485-5p	0	0	0	0	3	0	3	0	0	-0.34	-0.34	N/A	Mammals
+miR-421	0	0	0	0	1	1	0	0	0	-0.27	-0.27	N/A	Mammals
+miR-493-5p	0	0	0	0	1	0	1	0	0	-0.21	-0.21	N/A	Mammals
+miR-185-5p	0	0	0	0	1	0	1	0	1	-0.18	-0.18	N/A	Mammals
+miR-532-3p	0	0	0	0	1	0	0	1	0	-0.14	-0.14	N/A	Mammals
+miR-381-3p	0	0	0	0	1	1	0	0	0	-0.12	-0.12	N/A	Mammals
+miR-326	0	0	0	0	1	0	1	0	0	-0.12	-0.12	N/A	Mammals
+miR-325-3p	1	0	0	1	0	0	0	0	0	-0.09	-0.09	N/A	Mammals
+miR-665	0	0	0	0	2	0	1	0	0	-0.09	-0.09	N/A	Mammals
+miR-323-3p	0	0	0	0	1	0	0	1	0	-0.06	-0.06	N/A	Mammals
+miR-330-3p	0	0	0	0	1	0	1	0	1	-0.05	-0.05	N/A	Mammals
+miR-505-3p.2	0	0	0	0	1	0	0	1	0	-0.01	-0.01	N/A	Mammals
+miR-371-5p	0	0	0	0	1	0	0	1	0	-0.01	-0.01	N/A	Mammals
+miR-3126-5p	0	0	0	0	1	1	0	0	2	-0.46	-0.46	N/A	Poorly conserved family
+miR-1294	0	0	0	0	1	1	0	0	1	-0.40	-0.40	N/A	Poorly conserved family
+miR-4677-3p	0	0	0	0	2	1	1	0	0	-0.39	-0.39	N/A	Poorly conserved family
+miR-508-3p	0	0	0	0	1	1	0	0	0	-0.34	-0.34	N/A	Poorly conserved family
+miR-3612	0	0	0	0	1	0	1	0	3	-0.27	-0.28	N/A	Poorly conserved family
+miR-545-3p	0	0	0	0	1	0	1	0	0	-0.26	-0.26	N/A	Poorly conserved family
+miR-4640-5p	0	0	0	0	1	1	0	0	0	-0.25	-0.25	N/A	Poorly conserved family
+miR-552-3p	0	0	0	0	2	0	2	0	0	-0.05	-0.23	N/A	Poorly conserved family
+miR-6509-5p	0	0	0	0	1	1	0	0	0	-0.21	-0.21	N/A	Poorly conserved family
+miR-2116-3p	0	0	0	0	1	0	0	1	0	-0.19	-0.19	N/A	Poorly conserved family
+miR-1286	0	0	0	0	1	0	1	0	0	-0.17	-0.18	N/A	Poorly conserved family
+miR-769-5p	0	0	0	0	2	0	0	2	1	-0.17	-0.17	N/A	Poorly conserved family
+miR-561-5p	0	0	0	0	1	0	0	1	1	-0.16	-0.16	N/A	Poorly conserved family
+miR-676-3p	0	0	0	0	1	0	1	0	0	-0.14	-0.14	N/A	Poorly conserved family
+miR-3194-5p	0	0	0	0	1	0	0	1	1	-0.14	-0.14	N/A	Poorly conserved family
+miR-545-5p	0	0	0	0	1	0	1	0	1	-0.14	-0.14	N/A	Poorly conserved family
+miR-513a-5p	0	0	0	0	1	0	0	1	1	-0.13	-0.13	N/A	Poorly conserved family
+miR-6720-5p	0	0	0	0	2	0	1	1	0	-0.12	-0.12	N/A	Poorly conserved family
+miR-1343-3p	0	0	0	0	1	0	1	0	0	-0.12	-0.12	N/A	Poorly conserved family
+miR-3622b-5p	0	0	0	0	1	0	0	1	0	-0.10	-0.10	N/A	Poorly conserved family
+miR-642a-5p	0	0	0	0	1	0	1	0	1	-0.10	-0.10	N/A	Poorly conserved family
+miR-514a-5p	0	0	0	0	1	0	1	0	1	-0.09	-0.09	N/A	Poorly conserved family
+miR-670-5p	0	0	0	0	1	0	0	1	0	-0.09	-0.09	N/A	Poorly conserved family
+miR-105-5p	0	0	0	0	1	0	1	0	1	-0.08	-0.08	N/A	Poorly conserved family
+miR-3187-3p	0	0	0	0	1	0	1	0	0	-0.05	-0.05	N/A	Poorly conserved family
+miR-380-3p	0	0	0	0	1	0	1	0	1	-0.04	-0.04	N/A	Poorly conserved family
+miR-197-3p	0	0	0	0	1	0	0	1	0	-0.02	-0.02	N/A	Poorly conserved family
+miR-3163	0	0	0	0	2	0	0	2	2	-0.02	-0.02	N/A	Poorly conserved family
+miR-498	0	0	0	0	1	0	0	1	0	-0.01	-0.01	N/A	Poorly conserved family
+miR-518d-5p/519-5p	0	0	0	0	1	0	0	1	0	-0.01	-0.01	N/A	Poorly conserved family
+miR-144-5p	0	0	0	0	1	0	0	0	0	N/A	N/A	N/A	Poorly conserved family
+miR-6746-5p	0	0	0	0	1	0	0	0	0	N/A	N/A	N/A	Poorly conserved family
