@@ -8,21 +8,27 @@ from seed_and_extend import SEED_TYPES, seed_len, seed_and_extend, output_seed, 
 from indels import analyze_indels, output_indels
 
 MODES = ('SNP', 'indels')
+# human ratios: substitutions to indels 5:1, deletions to insertions 3:1
+# so out of 24 mutations: 20 substitutions, 3 deletions, 1 insertion
+KINDS, WEIGHTS = ('S', 'D', 'I'), (20, 3, 1)
 
 def mutate(t, mode, rate=0.01):
-    # SNP: substitutions only. indels: each mutation is a substitution, insertion or deletion
+    # SNP: substitutions only. indels: each mutation is a substitution, deletion or insertion, picked by WEIGHTS
+    # rate is the total for all of them. returns the mutated sequence and how many of each happened
     mutated = list(t)
+    made = Counter()
     bases = 'ACGU'   # read_files turns T into U
     for i in range(len(mutated)):
         if random.random() < rate:
-            choice = 'S' if mode == 'SNP' else random.choice('SID')
+            choice = 'S' if mode == 'SNP' else random.choices(KINDS, weights=WEIGHTS)[0]
+            made[choice] += 1
             if choice == 'S':
                 mutated[i] = random.choice([b for b in bases if b != mutated[i]])
             elif choice == 'I':
                 mutated[i] += random.choice(bases)   # insert after this nucleotide
             else:
                 mutated[i] = ''                      # delete
-    return ''.join(mutated)
+    return ''.join(mutated), made
 
 def best_distances(p, results, kind):
     # results: (name, matched positions outside the seed) for every seed match
@@ -76,7 +82,8 @@ if __name__ == '__main__':
     os.makedirs(folder, exist_ok=True)
 
     random.seed(42)
-    mutated = mutate(t, mode)
+    mutated, made = mutate(t, mode)
+    print(f'{made["S"]} substitutions, {made["D"]} deletions, {made["I"]} insertions in {len(t)} nt')
 
     for kind in SEED_TYPES:
         output_seed(p, mutated, kind, folder)
