@@ -15,3 +15,5 @@ reverse complement  5' AGGUCUCACUUUGUUGCCCAGA 3'
 matched miRNA positions outside the seed: [9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
 matches outside the seed: 11 of 15, hamming distance 4
 longest run of consecutive matches: 8
+
+ACGU = [233, 310, 269, 376]

@@ -254,7 +254,20 @@ def output_example(p, t, gene, kind='7mer-m8', min_run=1):
         file.write(f'= seed, | matched outside the seed, space = mismatch\n')
         file.write(f'matched miRNA positions outside the seed: {locs}\n')
         file.write(f'matches outside the seed: {num} of {rest}, hamming distance {rest - num}\n')
-        file.write(f'longest run of consecutive matches: {run}\n')
+        file.write(f'longest run of consecutive matches: {run}\n\n')
+
+        # count how many of each nucleotide are in t
+        counts = [0, 0, 0, 0]
+        for i in t:
+            if i == 'A':
+                counts[0] += 1
+            if i == 'C':
+                counts[1] += 1
+            if i == 'G':
+                counts[2] += 1
+            if i == 'U':
+                counts[3] += 1
+        file.write(f'ACGU = {counts}\n')
 
 def output_8mer_extend(p, t, gene):
     # writes {gene}/8mer_extend.txt, one line per 8mer match, most matches outside the seed first
@@ -334,22 +347,3 @@ if __name__ == '__main__':
 
     if len(sys.argv) == 4:
         output_targetscan(p, t, gene, families, targetscan)
-
-'''
-get rid of 6mer (separate folder), do 6+A instead
-venn diagram of 6+A, 7, 8, counts of how many, and count of how many didn't match (seed only)
-print one that has some match to demonstrate on the slides
-data slide: how many human mirnas, check size of all of them (22 mostly), size of 3' utr (1188)
-dynamic programming: 3' utr can be 2 deletions - 7 insertions consecutively max 2x outside of seed
-draw matrix for one example (just brute force one)
-maybe try local alignment?
-this means 3' utr can be 2 shorter - 7 longer
-simulate point mutations at 1% in 3' utr, count mirnas that bind including extend, names of ones we lost vs ones we gained vs same
-point mutation and insertion and deletion: introduce random mutations at some rate, each will be 1 at a time
-just do this 1% thing once
-find the ones that are in both, compare the edit distance on scatterplot of variant vs reference
-print to file the 8mer with extend names with number of binding
-do all of this except dynamic programming by sunday
-
-7mer-A1, 7mer-m8, 8mer
-'''
