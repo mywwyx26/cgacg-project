@@ -26,4 +26,5 @@ reverse complement  5' CCUUCUCA-----AC---CCAGCUUU 3'
 
 = seed, | matched outside the seed, space = mismatch or skipped
 matches outside the seed: 4 (without bulges: 2)
+edit distance outside the seed: 14
 skipped miRNA nt: 0, skipped UTR nt: 8
