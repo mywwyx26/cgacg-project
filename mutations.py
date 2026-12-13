@@ -5,38 +5,44 @@ from collections import Counter
 import matplotlib.pyplot as plt
 from read_inputs import read_files
 from seed_and_extend import SEED_TYPES, seed_len, seed_and_extend, output_seed, output_seed_and_extend
+from indels import analyze_indels, output_indels
 
-def mutate(t, rate=0.01):
+MODES = ('SNP', 'indels')
+
+def mutate(t, mode, rate=0.01):
+    # SNP: substitutions only. indels: each mutation is a substitution, insertion or deletion
     mutated = list(t)
-    bases = 'ACGT'
-    #choices = ['S', 'I', 'D']  # substitute, insert, delete
-
+    bases = 'ACGU'   # read_files turns T into U
     for i in range(len(mutated)):
         if random.random() < rate:
-            '''choice = random.choice(choices)
+            choice = 'S' if mode == 'SNP' else random.choice('SID')
             if choice == 'S':
                 mutated[i] = random.choice([b for b in bases if b != mutated[i]])
             elif choice == 'I':
-                mutated[i] += random.choice(bases)
+                mutated[i] += random.choice(bases)   # insert after this nucleotide
             else:
-                mutated[i] = '''''
-            mutated[i] = random.choice([b for b in bases if b != mutated[i]])
+                mutated[i] = ''                      # delete
     return ''.join(mutated)
 
-def best_distances(p, t, kind):
-    # {name: hamming distance outside the seed at that miRNA's best site}, only miRNAs with a seed match
+def best_distances(p, results, kind):
+    # results: (name, matched positions outside the seed) for every seed match
+    # {name: number of nucleotides outside the seed that did not match at that miRNA's best site}
     best = {}
-    for name, offsets in seed_and_extend(p, t, kind).items():
-        if offsets:
-            most = max(len(locs) for locs in offsets.values())
-            best[name] = len(p[name][1]) - seed_len(kind) - most
+    for name, locs in results:
+        distance = len(p[name][1]) - seed_len(kind) - len(locs)
+        best[name] = min(distance, best.get(name, distance))
     return best
 
-def output_scatter(p, ref, var, kind, gene):
-    ref_d = best_distances(p, ref, kind)
-    var_d = best_distances(p, var, kind)
+def ungapped_results(p, t, kind):
+    return [(name, locs) for name, offsets in seed_and_extend(p, t, kind).items() for locs in offsets.values()]
+
+def gapped_results(rows):
+    return [(r['name'], r['locs']) for r in rows]
+
+def output_scatter(ref_d, var_d, mode, kind, folder):
     # many miRNAs land on the same point, so size and label each point by how many there are
     counts = Counter((ref_d[name], var_d[name]) for name in ref_d.keys() & var_d.keys())
+    what = 'hamming distance' if mode == 'SNP' else 'unmatched nucleotides (bulges allowed)'
 
     fig, ax = plt.subplots(figsize=(8, 8))
     if counts:
@@ -49,29 +55,38 @@ def output_scatter(p, ref, var, kind, gene):
         ax.plot(lims, lims, '--', color='gray', linewidth=1)   # on this line = unchanged
         ax.set_xlim(lims)
         ax.set_ylim(lims)
-    ax.set_xlabel('hamming distance, reference')
-    ax.set_ylabel('hamming distance, mutated')
+    ax.set_xlabel(f'{what}, reference')
+    ax.set_ylabel(f'{what}, mutated')
     ax.set_title(f'{kind}: miRNAs found in both (n = {sum(counts.values())})')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'scatter_{kind}.svg'))
+    fig.savefig(os.path.join(folder, f'scatter_{kind}.svg'))
     plt.close(fig)
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        sys.exit('usage: python mutations.py [miRNAs file] [sequence file]')
+    if len(sys.argv) != 4 or sys.argv[3] not in MODES:
+        sys.exit('usage: python mutations.py [miRNAs file] [sequence file] [SNP or indels]')
 
     try:
         p, t = read_files(sys.argv[1], sys.argv[2])
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] + '_mutated_SNP'  # gene name + _mutated
-    os.makedirs(gene, exist_ok=True)
+    mode = sys.argv[3]
+    folder = os.path.splitext(os.path.basename(sys.argv[2]))[0] + f'_mutated_{mode}'
+    os.makedirs(folder, exist_ok=True)
 
     random.seed(42)
-    mutated = mutate(t)
+    mutated = mutate(t, mode)
 
     for kind in SEED_TYPES:
-        output_seed(p, mutated, kind, gene)
-        output_seed_and_extend(p, mutated, kind, gene)
-        output_scatter(p, t, mutated, kind, gene)
+        output_seed(p, mutated, kind, folder)
+        if mode == 'SNP':
+            output_seed_and_extend(p, mutated, kind, folder)
+            ref_results = ungapped_results(p, t, kind)
+            var_results = ungapped_results(p, mutated, kind)
+        else:
+            rows = analyze_indels(p, mutated, kind)
+            output_indels(rows, kind, folder)
+            ref_results = gapped_results(analyze_indels(p, t, kind))
+            var_results = gapped_results(rows)
+        output_scatter(best_distances(p, ref_results, kind), best_distances(p, var_results, kind), mode, kind, folder)
