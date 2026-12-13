@@ -3,7 +3,7 @@ import sys
 import random
 import matplotlib.pyplot as plt
 from read_inputs import read_files, COMP
-from seed_and_extend import SEED_TYPES, seed_len, analyze_kmers, seed_and_extend, longest_run
+from seed_and_extend import SEED_TYPES, seed_len, analyze_kmers, seed_and_extend
 
 MAX_DEL = 2    # miRNA bulge: up to 2 miRNA nucleotides in a row are skipped
 MAX_INS = 7    # 3' UTR bulge: up to 7 UTR nucleotides in a row are skipped
@@ -76,14 +76,10 @@ def align_match(mature, t, offset, kind):
     cells = extend_gaps(q, x)
     path = traceback(cells)
 
-    locs, run, longest, bulged_mirna, bulged_utr = [], 0, 0, 0, 0
+    locs, bulged_mirna, bulged_utr = [], 0, 0
     for move, i, j in path:
         if move == 'M' and q[i] == x[j]:
             locs.append(n - (s - 1 - i))             # miRNA position, 1 = 5' end
-            run += 1
-            longest = max(longest, run)
-        else:
-            run = 0                                  # a mismatch or a bulge ends the run
         bulged_mirna += move == 'D'
         bulged_utr += move == 'I'
 
@@ -91,10 +87,13 @@ def align_match(mature, t, offset, kind):
     after = offset + seed_len(kind)
     if kind == '7mer-m8' and after < len(t) and rc[-1] == t[after]:
         locs.append(1)
-        longest = max(longest, 1)
+
+    # edit distance outside the seed for this alignment: 1 for each mismatch and each skipped nucleotide
+    # every miRNA nt outside the seed that did not match is a mismatch or skipped, skipped UTR nt are added on top
+    distance = n - seed_len(kind) - len(locs) + bulged_utr
 
     return {'rc': rc, 's': s, 'q': q, 'x': x, 'cells': cells, 'path': path, 'locs': sorted(locs),
-            'longest': longest, 'bulged_mirna': bulged_mirna, 'bulged_utr': bulged_utr}
+            'distance': distance, 'bulged_mirna': bulged_mirna, 'bulged_utr': bulged_utr}
 
 def analyze_indels(p, t, kind):
     # one row per seed match (a miRNA at one position)
@@ -124,17 +123,17 @@ def histogram(values, xlabel, path):
 def output_indels(rows, kind, folder):
     with open(os.path.join(folder, f'indels_{kind}.txt'), 'w') as file:
         file.write('miRNA\t3\' UTR seed position\tmatches outside seed (no bulges)\tmatches outside seed (bulges)\t'
-                   'longest run\tskipped miRNA nt\tskipped UTR nt\tmatched miRNA positions\n')
+                   'edit distance\tskipped miRNA nt\tskipped UTR nt\tmatched miRNA positions\n')
         for r in rows:
-            file.write(f'{r["name"]}\t{r["offset"] + 1}\t{r["ungapped"]}\t{len(r["locs"])}\t{r["longest"]}\t'
+            file.write(f'{r["name"]}\t{r["offset"] + 1}\t{r["ungapped"]}\t{len(r["locs"])}\t{r["distance"]}\t'
                        f'{r["bulged_mirna"]}\t{r["bulged_utr"]}\t{r["locs"]}\n')
 
     histogram([len(r['locs']) for r in rows],
               f'number of nucleotides that matched outside the {kind} seed (bulges allowed)',
               os.path.join(folder, f'matches_{kind}.svg'))
-    histogram([r['longest'] for r in rows],
-              f'longest run of consecutive matching nucleotides outside the {kind} seed (bulges allowed)',
-              os.path.join(folder, f'consecutive_{kind}.svg'))
+    histogram([r['distance'] for r in rows],
+              f'edit distance outside the {kind} seed (mismatches + skipped nucleotides)',
+              os.path.join(folder, f'edit_distance_{kind}.svg'))
 
 def matrix_text(r):
     # rows = miRNA outside the seed, columns = 3' UTR, both read going away from the seed
@@ -213,6 +212,7 @@ def output_matrix(rows_by_kind, p, t, folder, random_seed=None):
         file.write(alignment_text(r, t, kind))
         file.write('\n= seed, | matched outside the seed, space = mismatch or skipped\n')
         file.write(f'matches outside the seed: {len(r["locs"])} (without bulges: {r["ungapped"]})\n')
+        file.write(f'edit distance outside the seed: {r["distance"]}\n')
         file.write(f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n')
 
 if __name__ == '__main__':
