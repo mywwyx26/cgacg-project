@@ -1,0 +1,29 @@
+miRNA: hsa-miR-320e
+mature sequence (5' to 3'): AAAGCUGGGUUGAGAAGG
+seed type: 8mer, seed starts at 3' UTR position 212
+rules outside the seed: at most 2 miRNA bulges and 2 UTR bulges, up to 2 miRNA nt or 7 UTR nt skipped in each
+
+rows: miRNA (reverse complement) with miRNA position, columns: 3' UTR, both go away from the seed
+number = most matches possible at that cell, * = chosen path, . = not allowed
+down and right = compare two nucleotides, down = skip miRNA, right = skip UTR
+
+           -   A   U   A   C   A   G   G   A   U   G   A   G   G   G   G   U   A   G   G   A   G   G   A   G
+-         0*  0*  0*  0*   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+C  9       0   0   0   0  1*   1   1   1   1   1   1   1   0   0   0   0   .   .   .   .   .   .   .   .   .
+A 10       0   1   1   1   1  2*  2*  2*  2*  2*  2*   2   2   1   1   1   0   .   .   .   .   .   .   .   .
+A 11       .   1   1   2   2   2   2   2   3   2   2  3*   2   2   2   2   1   1   .   .   .   .   .   .   .
+C 12       .   1   1   2   3   3   3   3   3   3   3   3  3*   2   2   2   2   1   1   .   .   .   .   .   .
+U 13       .   1   2   2   3   3   3   3   3   4   3   3   3  3*   3   3   3   2   2   2   .   .   .   .   .
+C 14       .   .   1   2   3   3   3   3   3   4   4   3   3   3  3*   3   3   3   2   2   2   .   .   .   .
+U 15       .   .   .   1   2   3   3   3   3   4   4   4   3   3   3  3*   4   3   3   2   2   2   .   .   .
+U 16       .   .   .   .   2   2   3   3   3   4   4   4   4   3   3   3  4*   4   3   3   2   2   2   .   .
+C 17       .   .   .   .   .   2   2   3   3   4   4   4   4   4   3   3   4  4*   4   3   3   2   2   2   .
+C 18       .   .   .   .   .   .   2   2   3   4   4   4   4   4   4   3   4   4  4*   4   3   3   2   2   2
+
+reverse complement  5' CCUUCUCA-----AC---CCAGCUUU 3'
+                         |    |     ||   ========
+3' UTR              5' GAUGGGGAGUAGGACAUACCAGCUUA 3'
+
+= seed, | matched outside the seed, space = mismatch or skipped
+matches outside the seed: 4 (without bulges: 2)
+skipped miRNA nt: 0, skipped UTR nt: 8

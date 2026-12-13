@@ -71,25 +71,25 @@ def read_families(mirna):
     return families
 
 def read_targetscan(targetscan):
-    # TargetScan results for one gene, only the conserved sites are read
-    # returns {family as TargetScan writes it: {'8mer': number, '7mer-m8': number, '7mer-A1': number}} for families with a conserved site
+    # TargetScan results for one gene, both the conserved and the poorly conserved sites
+    # returns {family as TargetScan writes it: {type: (conserved sites, poorly conserved sites)}} with the types
+    # '8mer', '7mer-m8' and '7mer-A1' (TargetScan calls it 7mer-1A), the 6mers are not read
     sites = {}
     with open(targetscan, 'r') as file:
         next(file) # skip header line
         for line_num, line in enumerate(file, start=2):
             fields = line.rstrip('\n').split('\t')
-            if len(fields) < 5:
-                raise ValueError(f'{targetscan} line {line_num}: expected at least 5 tab-separated fields, got {len(fields)}')
+            if len(fields) < 9:
+                raise ValueError(f'{targetscan} line {line_num}: expected at least 9 tab-separated fields, got {len(fields)}')
             try:
-                total, eight, m8, a1 = (int(x) for x in fields[1:5])
+                # the columns are the total, 8mer, 7mer-m8 and 7mer-1A sites, first for the conserved then for the poorly conserved
+                c_total, c_8mer, c_m8, c_a1, p_total, p_8mer, p_m8, p_a1 = (int(x) for x in fields[1:9])
             except ValueError:
-                raise ValueError(f'{targetscan} line {line_num}: the conserved site counts must be integers, got {fields[1:5]}')
-            if total == 0: # only conserved sites
-                continue
+                raise ValueError(f'{targetscan} line {line_num}: the site counts must be integers, got {fields[1:9]}')
             family = fields[0].strip()
             if family in sites:
                 raise ValueError(f'{targetscan} line {line_num}: duplicate family {family!r}')
-            sites[family] = {'8mer': eight, '7mer-m8': m8, '7mer-A1': a1}
+            sites[family] = {'8mer': (c_8mer, p_8mer), '7mer-m8': (c_m8, p_m8), '7mer-A1': (c_a1, p_a1)}
     return sites
 
 def read_files(mirna, sequence):

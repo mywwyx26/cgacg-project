@@ -270,13 +270,13 @@ def output_8mer_extend(p, t, gene):
             file.write(f'{name}\t{num}\t{pos}\n')
 
 def output_targetscan(p, t, gene, families, targetscan):
-    # compares my seed only matches with the conserved sites that TargetScan found in the same 3' UTR
+    # compares my seed only matches with all the sites that TargetScan found in the same 3' UTR,
+    # the conserved and the poorly conserved ones, TargetScan 6mers are not compared
     # TargetScan puts every site in one type, so mine are split the same way: 8mer, 7mer-m8 without the A (7mer-m8),
     # 7mer-A1 without the 7mer-m8 (7mer-A1), the same as the regions in output_venn
     # miRNAs in a family have the same seed, so each family is counted once like TargetScan does
-    # a conserved site is matched when I found at least as many sites of that type for the family, TargetScan only
-    # lists the conserved ones and mine also has the poorly conserved ones
-    # families: {miRNA name: family} from read_families, targetscan: {family: {type: conserved sites}} from read_targetscan
+    # a type is matched when I found exactly as many sites as TargetScan has, conserved plus poorly conserved
+    # families: {miRNA name: family} from read_families, targetscan: {family: {type: (conserved, poorly conserved)}} from read_targetscan
     # the names are made the same with family_key because TargetScan writes them a little differently
     # writes {gene}/targetscan_comparison.txt
     a1_matches = analyze_kmers(p, t, '7mer-A1')[0]
@@ -292,21 +292,22 @@ def output_targetscan(p, t, gene, families, targetscan):
         e8 = set(e8_matches[name])
         mine[family] = {'8mer': len(e8), '7mer-m8': len(m8 - a1), '7mer-A1': len(a1 - m8)}
 
-    rows = []                                  # (family, type, TargetScan sites, my matches or None, matched)
+    rows = []                                  # (family, type, conserved, poorly conserved, my matches or None, matched)
     for family, types in targetscan.items():
         for kind in SEED_TYPES:
-            if types[kind] == 0:
+            conserved, poorly = types[kind]
+            if conserved + poorly == 0:
                 continue
             key = family_key(family)
             found = mine[key][kind] if key in mine else None   # None = the family is not in the miRNA file
-            rows.append((family, kind, types[kind], found, found is not None and found >= types[kind]))
+            rows.append((family, kind, conserved, poorly, found, found == conserved + poorly))
 
     with open(os.path.join(gene, 'targetscan_comparison.txt'), 'w') as file:
-        file.write(f'{gene} seed only matches compared with the conserved sites from TargetScan\n')
-        file.write(f'conserved sites: {len(rows)}, matched: {sum(row[4] for row in rows)}\n\n')
-        file.write('miRNA family\tsite type\tTargetScan conserved sites\tmy seed only matches\tmatched\n')
-        for family, kind, sites, found, matched in rows:
-            file.write(f'{family}\t{kind}\t{sites}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
+        file.write(f'{gene} seed only matches compared with all the sites from TargetScan (conserved and poorly conserved)\n')
+        file.write(f'families and site types: {len(rows)}, matched: {sum(row[5] for row in rows)}\n\n')
+        file.write('miRNA family\tsite type\tTargetScan conserved\tTargetScan poorly conserved\tTargetScan total\tmy seed only matches\tmatched\n')
+        for family, kind, conserved, poorly, found, matched in rows:
+            file.write(f'{family}\t{kind}\t{conserved}\t{poorly}\t{conserved + poorly}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3, 4):
