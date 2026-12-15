@@ -1,0 +1,228 @@
+LOCUS       NM_001083124            4223 bp    mRNA    linear   PRI 20-JUN-2025
+DEFINITION  Homo sapiens SPATA31 subfamily A member 3 (SPATA31A3), mRNA.
+ACCESSION   NM_001083124
+VERSION     NM_001083124.1
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 4223)
+  AUTHORS   Bombaci,M., Pesce,E., Torri,A., Carpi,D., Crosti,M., Lanzafame,M.,
+            Cordiglieri,C., Sinisi,A., Moro,M., Bernuzzi,F., Gerussi,A.,
+            Geginat,J., Muratori,L., Terracciano,L.M., Invernizzi,P.,
+            Abrignani,S. and Grifantini,R.
+  TITLE     Novel biomarkers for primary biliary cholangitis to improve
+            diagnosis and understand underlying regulatory mechanisms
+  JOURNAL   Liver Int 39 (11), 2124-2135 (2019)
+   PUBMED   31033124
+  REMARK    GeneRIF: Novel biomarkers for primary biliary cholangitis to improve
+            diagnosis and understand underlying regulatory mechanisms.
+REFERENCE   2  (bases 1 to 4223)
+  AUTHORS   Zuo,Y., Gao,J., Yeung,W.S. and Lee,K.F.
+  TITLE     The testis-specific VAD1.3/AEP1 interacts with beta-actin and
+            syntaxin 1 and directs peri-nuclear/Golgi expression with bipartite
+            nucleus localization (BNL) sequence
+  JOURNAL   Biochem Biophys Res Commun 401 (2), 275-280 (2010)
+   PUBMED   20850414
+COMMENT     ##Evidence-Data-START##
+            RNAseq introns :: single sample supports all introns SAMEA1968968
+            [ECO:0000348]
+            ##Evidence-Data-END##
+            ##RefSeq-Attributes-START##
+            inferred exon combination :: based on alignments, homology
+            MANE Ensembl match        :: ENST00000428649.5/ ENSP00000485118.1
+            RefSeq Select criteria :: based on manual assertion, expression,
+            longest protein
+            ##RefSeq-Attributes-END##
+            VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            AL353770.18.
+            On Mar 22, 2007 this sequence version replaced XM_001125908.1.
+            Sequence Note: The RefSeq transcript and protein were derived from
+            genomic sequence to make the sequence consistent with the reference
+            genome assembly. The genomic coordinates used for the transcript
+            record were based on alignments.
+FEATURES             Location/Qualifiers
+     source          1..4223
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="9"
+                     /map="9q21.11"
+     gene            1..4223
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="SPATA31 subfamily A member 3"
+                     /db_xref="GeneID:727830"
+                     /db_xref="HGNC:HGNC:32003"
+     exon            1..218
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             30..4073
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="protein FAM75A3; family with sequence similarity 75,
+                     member A3"
+                     /codon_start=1
+                     /product="spermatogenesis-associated protein 31A3"
+                     /protein_id="NP_001076593.1"
+                     /db_xref="CCDS:CCDS78400.1"
+                     /db_xref="GeneID:727830"
+                     /db_xref="HGNC:HGNC:32003"
+                     /translation="MENLPFPLKLLSASSLNAPSSTPWVLDIFLTLVFALGFFFLLLPY
+                     LSYFRCDDPPSPSPGKRKCPVGRRRRPRGRMKNHSLRAGRECRRGLEETSDLLSQLQSL
+                     LGPHLDKGDFGQLSGPDPPGEVGERAPDGASQSSHEPMEDAAPILSLLASPDPQAKHPQ
+                     DLASTPSPGPMTTSVSSLSASQPPEPSLPLEHPSPEPPALFPHPPHTPDPLACSLPPPK
+                     GFTAPPLRDSTLITPSHCDSVALPLGTVPQSLSPHEDLVASVPAISGLGGSNSHVSASS
+                     RWQETARTSCAFNSSVQQDHLSRHPPETCQMEAGSLFLLSSDGQNVVGIQVTETAKVNI
+                     WEEKENVGSFTNRMTPEKHLNSLRNLAKSLDAEQDTTNPKPFWNMGENSKQLPGPQKLS
+                     DPRLWQESFWKNYSQLFWGLPSLHSESLVANAWVTDRSYTLQSPPFLFNEMSNVCPIQR
+                     ETTMSPLLFQAQPLSHLGPECQPFISSTPQFRPTPMAQAEAQAHLQSSFPVLSPAFPSL
+                     IQNTGVACPASQNKVQALSLPETQHPEWPLLRRQLEGRLALPSRVQKSQDVFSVSTPNL
+                     PQESLTSILPENFPVSPELRRQLEQHIKKWIIQHWGNLGRIQESLDLMQLQDESPGTSQ
+                     AKGKPSPWQSSMSTGESSKEAQKVKFQLERDPCPHLGQILGETPQNLSRDMKSFPRKVL
+                     GVTSEELERNLRKPLRSDSGSDLLRCTERTHIENILKAHMGRNLGQTNEGLIPVRVRRS
+                     WLAVNQALPVSNTHVKTSNLAAPKSGKACVNTAQVLSFLEPCTQQGLGAHIVRFWAKHR
+                     WGLPLRVLKPIQCFKLEKVSSLSLTQLAGPSSATCESGAGSEVEVDMFLRKPPMASLRK
+                     QVLTKASDHMPESLLASSPAWKQFQRAPRGIPSWNDHEPLKPPPAGQEGRWPSKPLTYS
+                     LTGSTQQSRSLGAQSSKAGETREAVPQCRVPLETCMLANLQATSEDVHGFEAPGTSKSS
+                     LHPRVSVSQDPRKLCLMEEVVSEFEPGMATKSETQPQVCAAVVLLPDGQASVVPHASEN
+                     LVSQVPQGHLQSMPTGNMRASQELHDLMAARRSKLVHEEPRKPNCQGSCKSQRPMFPPI
+                     HKSEKFRKPNLEKHEERLEGLRTPQLTPVRKTEDTHQDEGVQLLPSKKQPPSVSPFGEN
+                     IKQIFQWIFSKKKSKPAPVTAESQKTVKNRSCVYSSSAEAQGLMTAVGQMLDEKMSLCH
+                     ARHASKVNQHKQKFQAPVCGFPCNHRHLFYSEHGRILSYAASSQQATLKSQGCPNRDRQ
+                     IRNQQPLKSVRCNNEQWGLRHPQILHPKKAVSPVSPPQHWPKTSGASSHHHHCPRHCLL
+                     WEGI"
+     misc_feature    96..158
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     transmembrane region"
+     misc_feature    192..290
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    351..455
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    489..734
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    1146..1220
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    1908..2003
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    2727..2894
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    3279..3512
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    3966..4034
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q5VYP0.1);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     exon            219..276
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /inference="alignment:Splign:2.1.0"
+     exon            277..337
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /inference="alignment:Splign:2.1.0"
+     exon            338..4223
+                     /gene="SPATA31A3"
+                     /gene_synonym="FAM75A3"
+                     /inference="alignment:Splign:2.1.0"
+ORIGIN
+        1 agttgcttga aagcaacgcg cctattcaca tggagaatct tccctttcct ttaaaattac
+       61 ttagtgcctc atcgctaaac gcccccagtt ccacaccatg ggtgttggat atcttcctca
+      121 ctttggtgtt tgccctgggg ttcttcttcc tattactccc ctacttatct tacttccgtt
+      181 gtgatgaccc accctcacca tcgcctggga agagaaagtg tccagtaggg cggaggcgga
+      241 ggcccagagg caggatgaaa aaccacagtc tgagagctgg tagagagtgc cggagaggcc
+      301 tggaggagac ttcggacctg ctttcacaac tgcagagcct cctggggcca caccttgaca
+      361 aaggtgactt tggtcagctc tccggtccag accccccagg tgaggtgggc gaaagagcac
+      421 ctgatggagc ctcccagtcc tctcatgagc ctatggaaga tgctgctccc attctctccc
+      481 tgttagcttc cccggatcct caagccaagc atcctcagga tctggcctcc accccatcac
+      541 caggcccaat gaccacctca gtctcctccc taagtgcctc ccagccacca gaaccttccc
+      601 ttcccctaga acacccctca cccgagccac ctgcactttt ccctcaccca ccacacaccc
+      661 ctgatcctct ggcctgctct ctgcctcctc caaaaggctt cactgctcct cccctgcggg
+      721 actccacact gataactcca tctcactgtg actcagtggc acttccactg ggcaccgtcc
+      781 ctcaaagctt gtctccacat gaggatttgg tggcttctgt cccagccatc tcaggccttg
+      841 gtggctcaaa cagtcatgtt tctgcctcct cccggtggca ggagactgcc agaacctcgt
+      901 gcgcctttaa ctcatcagtc cagcaagatc atctttcccg ccacccacca gagacctgtc
+      961 agatggaagc tggtagcctg tttttgctca gctctgatgg ccagaatgtc gtggggatac
+     1021 aagtcacaga aacagccaag gtcaacattt gggaagaaaa agaaaatgtt ggatcattta
+     1081 caaatcgaat gaccccagaa aagcacttaa attctttgcg gaatttggct aaatcattgg
+     1141 atgctgagca ggacaccaca aacccaaaac ccttctggaa catgggagag aactcgaaac
+     1201 agctgcccgg acctcagaag ctctcagatc ctaggctctg gcaggaaagt ttttggaaga
+     1261 attatagcca gcttttctgg ggcctcccct ctctgcacag cgagtccctg gtggctaacg
+     1321 cctgggtaac tgacaggtct tatactttac agtctcctcc tttcttgttc aatgaaatgt
+     1381 ccaatgtctg cccaattcaa agggagacta caatgtcccc actgcttttc caggcccagc
+     1441 ccctgtccca tctggggccc gagtgccaac cctttatttc atccacaccc caattccggc
+     1501 ccacacctat ggctcaggcc gaggctcagg cccatcttca atcttctttc ccagtcctat
+     1561 ctcctgcttt tccatccctg attcagaaca ctggagtagc ttgccctgca tcgcagaata
+     1621 aagtgcaagc tctctcccta cctgaaactc agcaccctga atggcctttg ttgaggagac
+     1681 aactagaagg taggttggct ttaccctcta gggtccaaaa atctcaggac gtctttagtg
+     1741 tctccactcc taaccttccc caggaaagtt tgacatccat tctgcctgag aactttccag
+     1801 tcagtcctga actccggaga caactggagc aacacataaa aaagtggatc atccaacact
+     1861 ggggcaacct gggaaggatc caagagtctc tggatctgat gcagcttcag gacgaatcac
+     1921 cagggacaag tcaggccaag ggcaaaccca gtccctggca gtcctccatg tccacaggtg
+     1981 aaagcagcaa ggaggcacag aaggtgaagt tccagctaga gagggacccg tgcccacatc
+     2041 tggggcaaat tctgggtgag accccacaaa atctatccag ggatatgaaa agcttcccac
+     2101 ggaaggttct gggggtgact tctgaggagt tggaaaggaa cttgaggaag cccttgagga
+     2161 gtgactcggg aagtgattta ttaagatgca cagagaggac tcatatagaa aacatcctga
+     2221 aagcccacat gggcaggaac ttgggccaga ccaacgaggg cttgatcccc gtgcgtgtgc
+     2281 gtcgatcctg gcttgctgtc aaccaggctc ttcccgtgtc caacacccat gtgaaaacca
+     2341 gcaatctagc agccccgaaa agtgggaaag cctgtgtgaa cacagcccag gtgctttcct
+     2401 tcctcgagcc gtgtactcag caggggttgg gagcccatat tgtgaggttt tgggccaaac
+     2461 acaggtgggg tctacccctc agggtcctca agcccattca gtgctttaaa ctggaaaagg
+     2521 tttcatcctt gtcccttaca cagcttgctg gtccctcctc agccacctgt gaatctgggg
+     2581 ctggctcaga agttgaggtg gacatgttcc ttagaaagcc accaatggca agtctgagaa
+     2641 agcaggtgct gaccaaagca tctgatcaca tgccagagag tcttctggcc tcctcacctg
+     2701 catggaagca gttccagagg gcaccgcgag gaatcccatc ttggaatgat catgaaccct
+     2761 tgaagcctcc tccagctgga caggagggca ggtggccatc taagcccctc acgtacagcc
+     2821 tcacaggcag cacccagcag agcaggagct taggagccca atcttcaaag gctggagaga
+     2881 caagggaggc agtgccacaa tgcagagtcc ccttggaaac ctgtatgctg gcaaacctcc
+     2941 aagccacaag tgaggatgtg catggtttcg aggctccagg gaccagcaaa agctctctac
+     3001 accctagagt gtctgtctcc caagatccaa gaaagctgtg tcttatggag gaggttgtta
+     3061 gtgaatttga gcctggaatg gccacaaagt cagagaccca gcctcaagtt tgtgccgctg
+     3121 ttgtgctcct tccagatggg caagcatctg ttgtgcccca cgcttcagag aatttggttt
+     3181 ctcaagtgcc ccagggccat ctccagagca tgcctactgg gaacatgcgg gcttcccagg
+     3241 agctacatga cctcatggca gccagaagga gcaaactggt gcacgaggag cccagaaaac
+     3301 caaactgtca aggctcatgc aagagccaaa ggccaatgtt tccccctatt cacaagagtg
+     3361 agaagtttag gaagcccaac ttagaaaaac atgaagaaag gcttgaagga ttgaggactc
+     3421 ctcaacttac cccagtcagg aaaacagaag acacccatca ggatgaaggc gtccagctac
+     3481 tgccatcaaa gaaacagcct ccttcagtaa gcccctttgg agaaaacatc aagcaaattt
+     3541 ttcagtggat tttttcaaag aaaaaaagca agccagcacc agtcactgct gagagccaaa
+     3601 aaacagtaaa aaacagatca tgtgtgtaca gcagcagtgc tgaagctcag ggtctcatga
+     3661 cggcagttgg acaaatgctg gacgagaaaa tgtcactttg ccatgcgcgc catgcctcga
+     3721 aggtaaatca gcacaaacag aagtttcaag ccccagtctg tgggtttccc tgcaaccaca
+     3781 ggcacctctt ctactcagaa cacggcagaa tactgagcta tgcagccagc agtcaacaag
+     3841 ccactctcaa gagccagggt tgtcccaaca gagacagaca aatcagaaat caacagccct
+     3901 tgaaaagtgt gcggtgcaac aatgagcaat ggggcctgcg acatccccaa atcttgcacc
+     3961 ccaagaaagc tgtatcccca gtcagtcccc ctcagcactg gccgaagaca tccggtgcct
+     4021 ctagccacca tcaccactgt ccaaggcact gtcttctttg ggaaggtatc tgatttggtc
+     4081 agtcacaaat tcttttttag ccttccctgg agaaaaacaa gtccccaaga aaaaattcac
+     4141 tctatgtaga gaaaaaatat tttctctcat gttagtacat gcagaacatt taatattcca
+     4201 caatatatat ggttttttat tca
+//

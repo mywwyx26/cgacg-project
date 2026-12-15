@@ -1,8 +1,10 @@
+import os
 import re
 import sys
 
 VALID = set('ACGU')
 COMP = str.maketrans('ACGU', 'UGCA')
+GENES_DIR = 'genes'   # the sequence files are genes/{gene}.gb, for example genes/TP53.gb
 
 def prepare_inputs(p, t):
     # p: {name: (seed, mature)}, t: 3' UTR. Normalizes, validates, and reverse complements each seed
@@ -92,14 +94,15 @@ def read_targetscan(targetscan):
             sites[family] = {'8mer': (c_8mer, p_8mer), '7mer-m8': (c_m8, p_m8), '7mer-A1': (c_a1, p_a1)}
     return sites
 
-def read_files(mirna, sequence):
+def read_files(mirna, gene):
+    # gene is the gene name, the sequence is read from genes/{gene}.gb
     p = read_mirnas(mirna)
-    t = read_sequence(sequence)
+    t = read_sequence(os.path.join(GENES_DIR, f'{gene}.gb'))
     return prepare_inputs(p, t)
 
 if __name__ == '__main__':
     if len(sys.argv) != 3:
-        sys.exit('usage: python read_inputs.py [miRNAs file] [sequence file]')
+        sys.exit('usage: python read_inputs.py [miRNAs file] [gene name, reads genes/{gene}.gb]')
 
     try:
         p, t = read_files(sys.argv[1], sys.argv[2])

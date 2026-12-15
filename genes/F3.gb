@@ -1,0 +1,295 @@
+LOCUS       NM_001993               2298 bp    mRNA    linear   PRI 27-APR-2025
+DEFINITION  Homo sapiens coagulation factor III, tissue factor (F3), transcript
+            variant 1, mRNA.
+ACCESSION   NM_001993
+VERSION     NM_001993.5
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 2298)
+  AUTHORS   Zhang,Y., Liu,L., Pei,J., Ren,Z., Deng,Y. and Yu,K.
+  TITLE     Tissue factor overexpression promotes resistance to KRAS-G12C
+            inhibition in non-small cell lung cancer
+  JOURNAL   Oncogene 43 (9), 668-681 (2024)
+   PUBMED   38191673
+  REMARK    GeneRIF: Tissue factor overexpression promotes resistance to
+            KRAS-G12C inhibition in non-small cell lung cancer.
+REFERENCE   2  (bases 1 to 2298)
+  AUTHORS   Eichhorn,T., Weiss,R., Huber,S., Ebeyer-Masotta,M., Mostageer,M.,
+            Emprechtinger,R., Knabl,L. Sr., Knabl,L., Wurzner,R. and Weber,V.
+  TITLE     Expression of Tissue Factor and Platelet/Leukocyte Markers on
+            Extracellular Vesicles Reflect Platelet-Leukocyte Interaction in
+            Severe COVID-19
+  JOURNAL   Int J Mol Sci 24 (23), 16886 (2023)
+   PUBMED   38069209
+  REMARK    GeneRIF: Expression of Tissue Factor and Platelet/Leukocyte Markers
+            on Extracellular Vesicles Reflect Platelet-Leukocyte Interaction in
+            Severe COVID-19.
+REFERENCE   3  (bases 1 to 2298)
+  AUTHORS   Brambilla,M., Becchetti,A., Rovati,G.E., Cosentino,N., Conti,M.,
+            Canzano,P., Giesen,P.L.A., Loffreda,A., Bonomi,A., Cattaneo,M., De
+            Candia,E., Podda,G.M., Trabattoni,D., Werba,P.J., Campodonico,J.,
+            Pinna,C., Marenzi,G., Tremoli,E. and Camera,M.
+  TITLE     Cell Surface Platelet Tissue Factor Expression: Regulation by P2Y12
+            and Link to Residual Platelet Reactivity
+  JOURNAL   Arterioscler Thromb Vasc Biol 43 (10), 2042-2057 (2023)
+   PUBMED   37589138
+  REMARK    GeneRIF: Cell Surface Platelet Tissue Factor Expression: Regulation
+            by P2Y12 and Link to Residual Platelet Reactivity.
+REFERENCE   4  (bases 1 to 2298)
+  AUTHORS   Zioncheck,T.F., Roy,S. and Vehar,G.A.
+  TITLE     The cytoplasmic domain of tissue factor is phosphorylated by a
+            protein kinase C-dependent mechanism
+  JOURNAL   J Biol Chem 267 (6), 3561-3564 (1992)
+   PUBMED   1740409
+REFERENCE   5  (bases 1 to 2298)
+  AUTHORS   Broze,G.J. Jr., Girard,T.J. and Novotny,W.F.
+  TITLE     Regulation of coagulation by a multivalent Kunitz-type inhibitor
+  JOURNAL   Biochemistry 29 (33), 7539-7546 (1990)
+   PUBMED   2271516
+  REMARK    Review article
+REFERENCE   6  (bases 1 to 2298)
+  AUTHORS   Mackman,N., Morrissey,J.H., Fowler,B. and Edgington,T.S.
+  TITLE     Complete sequence of the human tissue factor gene, a highly
+            regulated cellular receptor that initiates the coagulation protease
+            cascade
+  JOURNAL   Biochemistry 28 (4), 1755-1762 (1989)
+   PUBMED   2719931
+REFERENCE   7  (bases 1 to 2298)
+  AUTHORS   Kao,F.T., Hartz,J., Horton,R., Nemerson,Y. and Carson,S.D.
+  TITLE     Regional assignment of human tissue factor gene (F3) to chromosome
+            1p21-p22
+  JOURNAL   Somat Cell Mol Genet 14 (4), 407-410 (1988)
+   PUBMED   3399965
+REFERENCE   8  (bases 1 to 2298)
+  AUTHORS   Scarpati,E.M., Wen,D., Broze,G.J. Jr., Miletich,J.P.,
+            Flandermeyer,R.R., Siegel,N.R. and Sadler,J.E.
+  TITLE     Human tissue factor: cDNA sequence and chromosome localization of
+            the gene
+  JOURNAL   Biochemistry 26 (17), 5234-5238 (1987)
+   PUBMED   2823875
+REFERENCE   9  (bases 1 to 2298)
+  AUTHORS   Spicer,E.K., Horton,R., Bloem,L., Bach,R., Williams,K.R., Guha,A.,
+            Kraus,J., Lin,T.C., Nemerson,Y. and Konigsberg,W.H.
+  TITLE     Isolation of cDNA clones coding for human tissue factor: primary
+            structure of the protein and cDNA
+  JOURNAL   Proc Natl Acad Sci U S A 84 (15), 5148-5152 (1987)
+   PUBMED   3037536
+REFERENCE   10  (bases 1 to 2298)
+  AUTHORS   Gouault-Helimann,M. and Josso,F.
+  TITLE     [Initiation in vivo of blood coagulation. The role of white blood
+            cells and tissue factor (author's transl)]
+  JOURNAL   Nouv Presse Med 8 (40), 3249-3253 (1979)
+   PUBMED   392457
+  REMARK    Review article
+COMMENT     ##Evidence-Data-START##
+            Transcript exon combination :: SRR1803616.213497.1,
+            SRR3476690.491922.1 [ECO:0000332]
+            RNAseq introns :: single sample supports all introns SAMEA2153427
+            [ECO:0000348]
+            ##Evidence-Data-END##
+            ##RefSeq-Attributes-START##
+            coronavirus related         :: relevant for disease process
+            MANE Ensembl match          :: ENST00000334047.12/ ENSP00000334145.7
+            RefSeq Select criteria :: based on conservation, expression, longest
+            protein
+            ##RefSeq-Attributes-END##
+            REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from DB499288.1, M27436.1 and
+            AC093117.2.
+            This sequence is a reference standard in the RefSeqGene project.
+            On Nov 22, 2018 this sequence version replaced NM_001993.4.
+            Summary: This gene encodes coagulation factor III which is a cell
+            surface glycoprotein. This factor enables cells to initiate the
+            blood coagulation cascades, and it functions as the high-affinity
+            receptor for the coagulation factor VII. The resulting complex
+            provides a catalytic event that is responsible for initiation of
+            the coagulation protease cascades by specific limited proteolysis.
+            Unlike the other cofactors of these protease cascades, which
+            circulate as nonfunctional precursors, this factor is a potent
+            initiator that is fully functional when expressed on cell surfaces,
+            for example, on monocytes. There are 3 distinct domains of this
+            factor: extracellular, transmembrane, and cytoplasmic. Platelets
+            and monocytes have been shown to express this coagulation factor
+            under procoagulatory and proinflammatory stimuli, and a major role
+            in HIV-associated coagulopathy has been described.
+            Platelet-dependent monocyte expression of coagulation factor III
+            has been described to be associated with Coronavirus Disease 2019
+            (COVID-19) severity and mortality. This protein is the only one in
+            the coagulation pathway for which a congenital deficiency has not
+            been described. Alternate splicing results in multiple transcript
+            variants.[provided by RefSeq, Aug 2020].
+            Transcript Variant: This variant (1) represents the longer
+            transcript and encodes the longer isoform (1).
+            Sequence Note: This RefSeq record was created from transcript and
+            genomic sequence data to make the sequence consistent with the
+            reference genome assembly. The genomic coordinates used for the
+            transcript record were based on transcript alignments.
+            Publication Note:  This RefSeq record includes a subset of the
+            publications that are available for this gene. Please see the Gene
+            record to access additional publications.
+            COMPLETENESS: full length.
+FEATURES             Location/Qualifiers
+     source          1..2298
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="1"
+                     /map="1p21.3"
+     gene            1..2298
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="coagulation factor III, tissue factor"
+                     /db_xref="GeneID:2152"
+                     /db_xref="HGNC:HGNC:3541"
+                     /db_xref="MIM:134390"
+     exon            1..223
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             124..1011
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="isoform 1 precursor is encoded by transcript variant
+                     1; coagulation factor III (thromboplastin, tissue factor)"
+                     /codon_start=1
+                     /product="tissue factor isoform 1 precursor"
+                     /protein_id="NP_001984.1"
+                     /db_xref="CCDS:CCDS750.1"
+                     /db_xref="GeneID:2152"
+                     /db_xref="HGNC:HGNC:3541"
+                     /db_xref="MIM:134390"
+                     /translation="METPAWPRVPRPETAVARTLLLGWVFAQVAGASGTTNTVAAYNLT
+                     WKSTNFKTILEWEPKPVNQVYTVQISTKSGDWKSKCFYTTDTECDLTDEIVKDVKQTYL
+                     ARVFSYPAGNVESTGSAGEPLYENSPEFTPYLETNLGQPTIQSFEQVGTKVNVTVEDER
+                     TLVRRNNTFLSLRDVFGKDLIYTLYYWKSSSSGKKTAKTNTNEFLIDVDKGENYCFSVQ
+                     AVIPSRTVNRKSTDSPVECMGQEKGEFREIFYIIGAVVFVVIILVIILAISLHKCRKAG
+                     VGQSWKENSPLNVS"
+     sig_peptide     124..219
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+     mat_peptide     220..1008
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /product="tissue factor isoform 1"
+     misc_feature    259..267
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="propagated from UniProtKB/Swiss-Prot (P13726.1);
+                     Region: WKS motif"
+     misc_feature    352..360
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="propagated from UniProtKB/Swiss-Prot (P13726.1);
+                     Region: WKS motif"
+     misc_feature    589..591
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="N-linked (GlcNAc...) asparagine.
+                     /evidence=ECO:0000255; propagated from UniProtKB/Swiss-Prot
+                     (P13726.1); glycosylation site"
+     misc_feature    628..630
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="N-linked (GlcNAc...) asparagine.
+                     /evidence=ECO:0000255; propagated from UniProtKB/Swiss-Prot
+                     (P13726.1); glycosylation site"
+     misc_feature    691..699
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="propagated from UniProtKB/Swiss-Prot (P13726.1);
+                     Region: WKS motif"
+     misc_feature    877..945
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="propagated from UniProtKB/Swiss-Prot (P13726.1);
+                     transmembrane region"
+     exon            224..335
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     exon            336..535
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     exon            536..714
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     exon            715..874
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     exon            875..2298
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /inference="alignment:Splign:2.1.0"
+     regulatory      2132..2137
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="hexamer: AATAAA"
+     polyA_site      2155
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="major polyA site"
+     regulatory      2224..2229
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="hexamer: AGTAAA"
+     polyA_site      2246
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+     regulatory      2279..2284
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+                     /note="hexamer: AATACA"
+     polyA_site      2298
+                     /gene="F3"
+                     /gene_synonym="CD142; TF; TFA"
+ORIGIN
+        1 aagactgcga gctccccgca ccccctcgca ctccctctgg ccggcccagg gcgccttcag
+       61 cccaacctcc ccagccccac gggcgccacg gaacccgctc gatctcgccg ccaactggta
+      121 gacatggaga cccctgcctg gccccgggtc ccgcgccccg agaccgccgt cgctcggacg
+      181 ctcctgctcg gctgggtctt cgcccaggtg gccggcgctt caggcactac aaatactgtg
+      241 gcagcatata atttaacttg gaaatcaact aatttcaaga caattttgga gtgggaaccc
+      301 aaacccgtca atcaagtcta cactgttcaa ataagcacta agtcaggaga ttggaaaagc
+      361 aaatgctttt acacaacaga cacagagtgt gacctcaccg acgagattgt gaaggatgtg
+      421 aagcagacgt acttggcacg ggtcttctcc tacccggcag ggaatgtgga gagcaccggt
+      481 tctgctgggg agcctctgta tgagaactcc ccagagttca caccttacct ggagacaaac
+      541 ctcggacagc caacaattca gagttttgaa caggtgggaa caaaagtgaa tgtgaccgta
+      601 gaagatgaac ggactttagt cagaaggaac aacactttcc taagcctccg ggatgttttt
+      661 ggcaaggact taatttatac actttattat tggaaatctt caagttcagg aaagaaaaca
+      721 gccaaaacaa acactaatga gtttttgatt gatgtggata aaggagaaaa ctactgtttc
+      781 agtgttcaag cagtgattcc ctcccgaaca gttaaccgga agagtacaga cagcccggta
+      841 gagtgtatgg gccaggagaa aggggaattc agagaaatat tctacatcat tggagctgtg
+      901 gtatttgtgg tcatcatcct tgtcatcatc ctggctatat ctctacacaa gtgtagaaag
+      961 gcaggagtgg ggcagagctg gaaggagaac tccccactga atgtttcata aaggaagcac
+     1021 tgttggagct actgcaaatg ctatattgca ctgtgaccga gaacttttaa gaggatagaa
+     1081 tacatggaaa cgcaaatgag tatttcggag catgaagacc ctggagttca aaaaactctt
+     1141 gatatgacct gttattacca ttagcattct ggttttgaca tcagcattag tcactttgaa
+     1201 atgtaacgaa tggtactaca accaattcca agttttaatt tttaacacca tggcaccttt
+     1261 tgcacataac atgctttaga ttatatattc cgcactcaag gagtaaccag gtcgtccaag
+     1321 caaaaacaaa tgggaaaatg tcttaaaaaa tcctgggtgg acttttgaaa agcttttttt
+     1381 tttttttttt tttttttgag acggagtctt gctctgttgc ccaggctgga gtgcagtagc
+     1441 acgatctcgg ctcactgcac cctccgtctc tcgggttcaa gcaattgtct gcctcagcct
+     1501 cccgagtagc tgggattaca ggtgcgcact accacgccaa gctaattttt gtatttttta
+     1561 gtagagatgg ggtttcacca tcttggccag gctggtcttg aattcctgac ctcaggtgat
+     1621 ccacccacct tggcctccca aagtgctagt attatgggcg tgaaccacca tgcccagccg
+     1681 aaaagctttt gaggggctga cttcaatcca tgtaggaaag taaaatggaa ggaaattggg
+     1741 tgcatttcta ggacttttct aacatatgtc tataatatag tgtttaggtt cttttttttt
+     1801 tcaggaatac atttggaaat tcaaaacaat tggcaaactt tgtattaatg tgttaagtgc
+     1861 aggagacatt ggtattctgg gcaccttcct aatatgcttt acaatctgca ctttaactga
+     1921 cttaagtggc attaaacatt tgagagctaa ctatattttt ataagactac tatacaaact
+     1981 acagagttta tgatttaagg tacttaaagc ttctatggtt gacattgtat atataatttt
+     2041 ttaaaaaggt tttctatatg gggattttct atttatgtag gtaatattgt tctatttgta
+     2101 tatattgaga taatttattt aatatacttt aaataaaggt gactgggaat tgttactgtt
+     2161 gtacttattc tatcttccat ttattattta tgtacaattt ggtgtttgta ttagctctac
+     2221 tacagtaaat gactgtaaaa ttgtcagtgg cttacaacaa cgtatctttt tcgcttataa
+     2281 tacattttgg tgactgta
+//

@@ -1,0 +1,838 @@
+LOCUS       NM_015409              12289 bp    mRNA    linear   PRI 20-NOV-2025
+DEFINITION  Homo sapiens E1A binding protein p400 (EP400), mRNA.
+ACCESSION   NM_015409
+VERSION     NM_015409.5
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 12289)
+  AUTHORS   Schaffer,L.V., Hu,M., Qian,G., Moon,K.M., Pal,A., Soni,N.,
+            Latham,A.P., Pontano Vaites,L., Tsai,D., Mattson,N.M., Licon,K.,
+            Bachelder,R., Cesnik,A., Gaur,I., Le,T., Leineweber,W., Palar,A.,
+            Pulido,E., Qin,Y., Zhao,X., Churas,C., Lenkiewicz,J., Chen,J.,
+            Ono,K., Pratt,D., Zage,P., Echeverria,I., Sali,A., Harper,J.W.,
+            Gygi,S.P., Foster,L.J., Huttlin,E.L., Lundberg,E. and Ideker,T.
+  TITLE     Multimodal cell maps as a foundation for structural and functional
+            genomics
+  JOURNAL   Nature 642 (8066), 222-231 (2025)
+   PUBMED   40205054
+  REMARK    Erratum:[Nature. 2025 Oct;646(8086):E16. doi:
+            10.1038/s41586-025-09648-x. PMID: 41039152]
+REFERENCE   2  (bases 1 to 12289)
+  AUTHORS   Luo,S., Wang,P.Y., Zhou,P., Zhang,W.J., Gu,Y.J., Liang,X.Y.,
+            Zhang,J.W., Luo,J.X., Zhang,H.W., Lan,S., Zhang,T.T., Yang,J.H.,
+            Sun,S.Z., Guo,X.Y., Wang,J.L., Deng,L.F., Xu,Z.H., Jin,L., He,Y.Y.,
+            Ye,Z.L., Gu,W.Y., Li,B.M., Shi,Y.W., Liu,X.R., Yan,H.J., Yi,Y.H.,
+            Jiang,Y.W., Mao,X., Li,W.L., Meng,H. and Liao,W.P.
+  TITLE     Variants in EP400, encoding a chromatin remodeler, cause epilepsy
+            with neurodevelopmental disorders
+  JOURNAL   Am J Hum Genet 112 (1), 87-105 (2025)
+   PUBMED   39708813
+REFERENCE   3  (bases 1 to 12289)
+  AUTHORS   Cho,N.H., Cheveralls,K.C., Brunner,A.D., Kim,K., Michaelis,A.C.,
+            Raghavan,P., Kobayashi,H., Savy,L., Li,J.Y., Canaj,H., Kim,J.Y.S.,
+            Stewart,E.M., Gnann,C., McCarthy,F., Cabrera,J.P., Brunetti,R.M.,
+            Chhun,B.B., Dingle,G., Hein,M.Y., Huang,B., Mehta,S.B.,
+            Weissman,J.S., Gomez-Sjoberg,R., Itzhak,D.N., Royer,L.A., Mann,M.
+            and Leonetti,M.D.
+  TITLE     OpenCell: Endogenous tagging for the cartography of human cellular
+            organization
+  JOURNAL   Science 375 (6585), eabi6983 (2022)
+   PUBMED   35271311
+REFERENCE   4  (bases 1 to 12289)
+  AUTHORS   Goos,H., Kinnunen,M., Salokas,K., Tan,Z., Liu,X., Yadav,L.,
+            Zhang,Q., Wei,G.H. and Varjosalo,M.
+  TITLE     Human transcription factor protein interaction networks
+  JOURNAL   Nat Commun 13 (1), 766 (2022)
+   PUBMED   35140242
+REFERENCE   5  (bases 1 to 12289)
+  AUTHORS   Benz,C., Ali,M., Krystkowiak,I., Simonetti,L., Sayadi,A.,
+            Mihalic,F., Kliche,J., Andersson,E., Jemth,P., Davey,N.E. and
+            Ivarsson,Y.
+  TITLE     Proteome-scale mapping of binding sites in the unstructured regions
+            of the human proteome
+  JOURNAL   Mol Syst Biol 18 (1), e10584 (2022)
+   PUBMED   35044719
+REFERENCE   6  (bases 1 to 12289)
+  AUTHORS   Chan,H.M., Narita,M., Lowe,S.W. and Livingston,D.M.
+  TITLE     The p400 E1A-associated protein is a novel component of the p53 -->
+            p21 senescence pathway
+  JOURNAL   Genes Dev 19 (2), 196-201 (2005)
+   PUBMED   15655109
+  REMARK    GeneRIF: p400 is a component of the p53-p21(WAF1/CIP1/sid1) pathway,
+            regulating the p21 transcription and cell senescence induction
+            program.
+REFERENCE   7  (bases 1 to 12289)
+  AUTHORS   Doyon,Y. and Cote,J.
+  TITLE     The highly conserved and multifunctional NuA4 HAT complex
+  JOURNAL   Curr Opin Genet Dev 14 (2), 147-154 (2004)
+   PUBMED   15196461
+  REMARK    Review article
+REFERENCE   8  (bases 1 to 12289)
+  AUTHORS   Doyon,Y., Selleck,W., Lane,W.S., Tan,S. and Cote,J.
+  TITLE     Structural and functional conservation of the NuA4 histone
+            acetyltransferase complex from yeast to humans
+  JOURNAL   Mol Cell Biol 24 (5), 1884-1896 (2004)
+   PUBMED   14966270
+REFERENCE   9  (bases 1 to 12289)
+  AUTHORS   Cai,Y., Jin,J., Tomomori-Sato,C., Sato,S., Sorokina,I.,
+            Parmely,T.J., Conaway,R.C. and Conaway,J.W.
+  TITLE     Identification of new subunits of the multiprotein mammalian
+            TRRAP/TIP60-containing histone acetyltransferase complex
+  JOURNAL   J Biol Chem 278 (44), 42733-42736 (2003)
+   PUBMED   12963728
+REFERENCE   10  (bases 1 to 12289)
+  AUTHORS   Fuchs,M., Gerber,J., Drapkin,R., Sif,S., Ikura,T., Ogryzko,V.,
+            Lane,W.S., Nakatani,Y. and Livingston,D.M.
+  TITLE     The p400 complex is an essential E1A transformation target
+  JOURNAL   Cell 106 (3), 297-307 (2001)
+   PUBMED   11509179
+COMMENT     ##Evidence-Data-START##
+            RNAseq introns :: single sample supports all introns SAMEA1968540,
+            SAMEA1968832 [ECO:0000348]
+            ##Evidence-Data-END##
+            ##RefSeq-Attributes-START##
+            MANE Ensembl match     :: ENST00000389561.7/ ENSP00000374212.2
+            RefSeq Select criteria :: based on single protein-coding transcript
+            ##RefSeq-Attributes-END##
+            VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            AC131009.7, AC137632.7 and AC137590.2.
+            On Jan 9, 2019 this sequence version replaced NM_015409.4.
+            Publication Note:  This RefSeq record includes a subset of the
+            publications that are available for this gene. Please see the Gene
+            record to access additional publications.
+            COMPLETENESS: full length.
+FEATURES             Location/Qualifiers
+     source          1..12289
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="12"
+                     /map="12q24.33"
+     gene            1..12289
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="E1A binding protein p400"
+                     /db_xref="GeneID:57634"
+                     /db_xref="HGNC:HGNC:11958"
+                     /db_xref="MIM:606265"
+     exon            1..95
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            96..1465
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             131..9502
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="trinucleotide repeat containing 12; p400
+                     SWI2/SNF2-related protein; CAG repeat protein 32; p400 kDa
+                     SWI2/SNF2-related protein; trinucleotide repeat-containing
+                     gene 12 protein; hDomino; domino homolog; hDomino(p400)"
+                     /codon_start=1
+                     /product="E1A-binding protein p400"
+                     /protein_id="NP_056224.3"
+                     /db_xref="CCDS:CCDS31929.2"
+                     /db_xref="GeneID:57634"
+                     /db_xref="HGNC:HGNC:11958"
+                     /db_xref="MIM:606265"
+                     /translation="MHHGTGPQNVQHQLQRSRACPGSEGEEQPAHPNPPPSPAAPFAPS
+                     ASPSAPQSPSYQIQQLMNRSPATGQNVNITLQSVGPVVGGNQQITLAPLPLPSPTSPGF
+                     QFSAQPRRFEHGSPSYIQVTSPLSQQVQTQSPTQPSPGPGQALQNVRAGAPGPGLGLCS
+                     SSPTGGFVDASVLVRQISLSPSSGGHFVFQDGSGLTQIAQGAQVQLQHPGTPITVRERR
+                     PSQPHTQSGGTIHHLGPQSPAAAGGAGLQPLASPSHITTANLPPQISSIIQGQLVQQQQ
+                     VLQGPPLPRPLGFERTPGVLLPGAGGAAGFGMTSPPPPTSPSRTAVPPGLSSLPLTSVG
+                     NTGMKKVPKKLEEIPPASPEMAQMRKQCLDYHYQEMQALKEVFKEYLIELFFLQHFQGN
+                     MMDFLAFKKKHYAPLQAYLRQNDLDIEEEEEEEEEEEEKSEVINDEQQALAGSLVAGAG
+                     STVETDLFKRQQAMPSTGMAEQSKRPRLEVGHQGVVFQHPGADAGVPLQQLMPTAQGGM
+                     PPTPQAAQLAGQRQSQQQYDPSTGPPVQNAASLHTPLPQLPGRLPPAGVPTAALSSALQ
+                     FAQQPQVVEAQTQLQIPVKTQQPNVPIPAPPSSQLPIPPSQPAQLALHVPTPGKVQVQA
+                     SQLSSLPQMVASTRLPVDPAPPCPRPLPTSSTSSLAPVSGSGPGPSPARSSPVNRPSSA
+                     TNKALSPVTSRTPGVVASAPTKPQSPAQNATSSQDSSQDTLTEQITLENQVHQRIAELR
+                     KAGLWSQRRLPKLQEAPRPKSHWDYLLEEMQWMATDFAQERRWKVAAAKKLVRTVVRHH
+                     EEKQLREERGKKEEQSRLRRIAASTAREIECFWSNIEQVVEIKLRVELEEKRKKALNLQ
+                     KVSRRGKELRPKGFDALQESSLDSGMSGRKRKASISLTDDEVDDEEETIEEEEANEGVV
+                     DHQTELSNLAKEAELPLLDLMKLYEGAFLPSSQWPRPKPDGEDTSGEEDADDCPGDRES
+                     RKDLVLIDSLFIMDQFKAAERMNIGKPNAKDIADVTAVAEAILPKGSARVTTSVKFNAP
+                     SLLYGALRDYQKIGLDWLAKLYRKNLNGILADEAGLGKTVQIIAFFAHLACNEGNWGPH
+                     LVVVRSCNILKWELELKRWCPGLKILSYIGSHRELKAKRQEWAEPNSFHVCITSYTQFF
+                     RGLTAFTRVRWKCLVIDEMQRVKGMTERHWEAVFTLQSQQRLLLIDSPLHNTFLELWTM
+                     VHFLVPGISRPYLSSPLRAPSEESQDYYHKVVIRLHRVTQPFILRRTKRDVEKQLTKKY
+                     EHVLKCRLSNRQKALYEDVILQPGTQEALKSGHFVNVLSILVRLQRICNHPGLVEPRHP
+                     GSSYVAGPLEYPSASLILKALERDFWKEADLSMFDLIGLENKITRHEAELLSKKKIPRK
+                     LMEEISTSAAPAARPAAAKLKASRLFQPVQYGQKPEGRTVAFPSTHPPRTAAPTTASAA
+                     PQGPLRGRPPIATFSANPEAKAAAAPFQTSQASASAPRHQPASASSTAASPAHPAKLRA
+                     QTTAQASTPGQPPPQPQAPSHAAGQSALPQRLVLPSQAQARLPSGEVVKIAQLASITGP
+                     QSRVAQPETPVTLQFQGSKFTLSHSQLRQLTAGQPLQLQGSVLQIVSAPGQPYLRAPGP
+                     VVMQTVSQAGAVHGALGSKPPAGGPSPAPLTPQVGVPGRVAVNALAVGEPGTASKPASP
+                     IGGPTQEEKTRLLKERLDQIYLVNERRCSQAPVYGRDLLRICALPSHGRVQWRGSLDGR
+                     RGKEAGPAHSYTSSSESPSELMLTLCRCGESLQDVIDRVAFVIPPVVAAPPSLRVPRPP
+                     PLYSHRMRILRQGLREHAAPYFQQLRQTTAPRLLQFPELRLVQFDSGKLEALAILLQKL
+                     KSEGRRVLILSQMILMLDILEMFLNFHYLTYVRIDENASSEQRQELMRSFNRDRRIFCA
+                     ILSTHSRTTGINLVEADTVVFYDNDLNPVMDAKAQEWCDRIGRCKDIHIYRLVSGNSIE
+                     EKLLKNGTKDLIREVAAQGNDYSMAFLTQRTIQELFEVYSPMDDAGFPVKAEEFVVLSQ
+                     EPSVTETIAPKIARPFIEALKSIEYLEEDAQKSAQEGVLGPHTDALSSDSENMPCDEEP
+                     SQLEELADFMEQLTPIEKYALNYLELFHTSIEQEKERNSEDAVMTAVRAWEFWNLKTLQ
+                     EREARLRLEQEEAELLTYTREDAYSMEYVYEDVDGQTEVMPLWTPPTPPQDDSDIYLDS
+                     VMCLMYEATPIPEAKLPPVYVRKERKRHKTDPSAAGRKKKQRHGEAVVPPRSLFDRATP
+                     GLLKIRREGKEQKKNILLKQQVPFAKPLPTFAKPTAEPGQDNPEWLISEDWALLQAVKQ
+                     LLELPLNLTIVSPAHTPNWDLVSDVVNSCSRIYRSSKQCRNRYENVIIPREEGKSKNNR
+                     PLRTSQIYAQDENATHTQLYTSHFDLMKMTAGKRSPPIKPLLGMNPFQKNPKHASVLAE
+                     SGINYDKPLPPIQVASLRAERIAKEKKALADQQKAQQPAVAQPPPPQPQPPPPPQQPPP
+                     PLPQPQAAGSQPPAGPPAVQPQPQPQPQTQPQPVQAPAKAQPAITTGGSAAVLAGTIKT
+                     SVTGTSMPTGAVSGNVIVNTIAGVPAATFQSINKRLASPVAPGALTTPGGSAPAQVVHT
+                     QPPPRAVGSPATATPDLVSMATTQGVRAVTSVTASAVVTTNLTPVQTPARSLVPQVSQA
+                     TGVQLPGKTITPAHFQLLRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQTTTTSQVQVPQ
+                     IQGQAQSPAQIKAVGKLTPEHLIKMQKQKLQMPPQPPPPQAQSAPPQPTAQVQVQTSQP
+                     PQQQSPQLTTVTAPRPGALLTGTTVANLQVARLTRVPTSQLQAQGQMQTQAPQPAQVAL
+                     AKPPVVSVPAAVVSSPGVTTLPMNVAGISVAIGQPQKAAGQTVVAQPVHMQQLLKLKQQ
+                     AVQQQKAIQPQAAQGPAAVQQKITAQQITTPGAQQKVAYAAQPALKTQFLTTPISQAQK
+                     LAGAQQVQTQIQVAKLPQVVQQQTPVASIQQVASASQQASPQTVALTQATAAGQQVQMI
+                     PAVTATAQVVQQKLIQQQVVTTASAPLQTPGAPNPAQVPASSDSPSQQPKLQMRVPAVR
+                     LKTPTKPPCQ"
+     misc_feature    131..325
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    287..289
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    503..592
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    533..535
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    764..913
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    974..1207
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    1073..1075
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    1091..1093
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    1655..1804
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    1919..1996
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    2072..2332
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    2228..2230
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:20068231,
+                     ECO:0007744|PubMed:21406692, ECO:0007744|PubMed:23186163,
+                     ECO:0007744|PubMed:24275569; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    2285..2287
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    2765..2923
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    2804..2806
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    2843..2845
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:18669648; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    2855..2857
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphothreonine.
+                     /evidence=ECO:0007744|PubMed:18669648; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    2873..4117
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Interactions with RUVBL1 and RUVBL2"
+     misc_feature    3011..3094
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    3053..3055
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0000250|UniProtKB:Q8CHI8; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    3677..3688
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: DEAH box-like"
+     misc_feature    4421..4768
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    4436..4438
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="N6-acetyllysine.
+                     /evidence=ECO:0007744|PubMed:19608861; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); acetylation site"
+     misc_feature    4661..4663
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:23186163; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    5204..5206
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:18669648; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    5216..5218
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:18669648; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    5381..5443
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    6377..6454
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    6881..6955
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    7067..7069
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="N6-acetyllysine.
+                     /evidence=ECO:0007744|PubMed:19608861; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); acetylation site"
+     misc_feature    7088..7090
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="N6-acetyllysine.
+                     /evidence=ECO:0007744|PubMed:19608861; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); acetylation site"
+     misc_feature    7592..8389
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Interaction with ZNF42. /evidence=ECO:0000250"
+     misc_feature    7592..7828
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    8015..8086
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    8078..8080
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphoserine.
+                     /evidence=ECO:0007744|PubMed:23186163; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    8459..8461
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="Phosphothreonine.
+                     /evidence=ECO:0007744|PubMed:20068231,
+                     ECO:0007744|PubMed:23186163; propagated from
+                     UniProtKB/Swiss-Prot (Q96L91.4); phosphorylation site"
+     misc_feature    8483..8629
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     misc_feature    9365..9499
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q96L91.4);
+                     Region: Disordered. /evidence=ECO:0000256|SAM:MobiDB-lite"
+     exon            1466..1565
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            1566..1673
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            1674..2059
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2060..2353
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2354..2539
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2540..2680
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2681..2759
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2760..2809
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2810..2867
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2868..2957
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            2958..3065
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3066..3256
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3257..3434
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3435..3571
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3572..3741
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3742..3916
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            3917..4053
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4054..4240
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4241..4407
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4408..4577
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4578..4820
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4821..4985
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            4986..5144
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            5145..5239
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            5240..5511
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            5512..5714
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            5715..5884
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            5885..6081
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6082..6193
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6194..6337
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6338..6496
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6497..6580
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6581..6715
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6716..6760
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6761..6914
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            6915..7156
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7157..7330
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7331..7467
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7468..7524
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7525..7603
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7604..7858
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7859..7904
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            7905..8014
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            8015..8228
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            8229..8464
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            8465..8683
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            8684..8879
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            8880..9004
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            9005..9151
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            9152..9229
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     exon            9230..12289
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /inference="alignment:Splign:2.1.0"
+     regulatory      10718..10723
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="hexamer: AATAAA"
+     polyA_site      10739
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="major polyA site"
+     regulatory      12268..12273
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="hexamer: AATAAA"
+     polyA_site      12289
+                     /gene="EP400"
+                     /gene_synonym="CAGH32; P400; TNRC12"
+                     /note="major polyA site"
+ORIGIN
+        1 ctcccgccgg ggccccggat gcactgagcg gctgcggcgc ggcttccatc ctcccgccct
+       61 cctgacgcgg ccggagcgca gccctgaggc ccagggagaa cgacacattg gatacagaag
+      121 ggaggtgatc atgcaccatg gcactggccc ccagaacgtc cagcatcagc tgcagaggtc
+      181 cagggcctgc cctggcagcg agggtgagga gcagccggcc caccccaacc cacccccgtc
+      241 ccccgcagct cccttcgctc cctcagcaag cccgtcggca ccccagtctc ccagttatca
+      301 aatacagcag ctgatgaata ggagccctgc aaccgggcag aacgtgaaca tcaccctgca
+      361 gagcgtgggc cctgtcgtcg ggggaaacca gcagatcaca ctggccccac tgccgctccc
+      421 cagccccacc tctccaggct tccagttcag cgctcagcct cggcggtttg agcatgggtc
+      481 tccatcatac attcaggtca cgtccccctt gtcccagcag gtccagaccc agagtcccac
+      541 gcagcccagt ccggggccgg ggcaggcctt gcagaatgtg cgtgcaggtg cccctggccc
+      601 tgggctgggc ctctgcagca gcagccctac agggggcttc gtggatgcca gcgtgctggt
+      661 gaggcagatc agcttgagcc cctccagtgg tggacacttt gtgtttcagg atgggtcagg
+      721 gctcacccag atcgcccagg gagcccaggt tcagctccag cacccgggta cgcccatcac
+      781 agtccgagag cggagaccct cccagcccca cacacagtca gggggcacca tccaccacct
+      841 gggaccccag agccctgcag ccgcgggtgg ggccggcctg cagcccctgg ccagcccaag
+      901 ccacatcacc acggctaact tgccaccgca gatcagcagc atcatccagg gccagctggt
+      961 tcagcagcag caggtgctgc aggggccgcc gctgccccgg cccctgggct tcgagaggac
+     1021 acccggcgtg ctgctccccg gggctggggg cgcagcgggg tttgggatga cgtccccacc
+     1081 cccgcccacc agcccttcca ggactgccgt gcccccaggc ctttccagcc tcccactcac
+     1141 gtctgtgggg aacacgggaa tgaagaaggt tcccaagaag ttagaggaga ttcccccagc
+     1201 ctctccggag atggcacaga tgaggaagca gtgcctggac tatcattacc aggagatgca
+     1261 ggctctgaag gaggtcttca aggagtattt gattgaactg tttttcttgc aacactttca
+     1321 agggaacatg atggatttct tagctttcaa gaagaaacat tatgccccat tacaagcata
+     1381 tcttaggcag aatgatttgg acattgaaga agaggaggag gaggaggaag aggaggaaga
+     1441 aaaatctgag gttatcaatg acgagcagca agccctcgca gggagcctgg tagcaggggc
+     1501 cggaagcaca gtagagacgg acctgtttaa gaggcagcag gcgatgccct ccacaggtat
+     1561 ggcagagcag tctaagaggc ctcgccttga agtgggtcac caaggggtag ttttccagca
+     1621 cccaggggcg gacgcaggcg ttcctctcca gcaactaatg ccgaccgcac aaggaggaat
+     1681 gccccccacg ccgcaggccg cgcagctcgc tggacagagg cagagtcagc agcagtatga
+     1741 cccctccacg gggcctcccg tgcagaacgc tgccagcttg cacaccccac tgccgcagct
+     1801 gcccgggagg ctgcccccag ccggtgttcc cactgcagcc ctctcctctg cgctgcagtt
+     1861 tgcacagcag ccgcaagtgg tagaggccca gacacagctc caaatcccgg tgaagactca
+     1921 gcagcccaat gttcccatcc ctgcaccgcc cagcagccaa ctccccatcc ctccctcgca
+     1981 gcctgcacag ctggccctcc acgttcccac acctggaaag gtgcaggtgc aggcctctca
+     2041 gctttcctcc ctgccacaga tggtagcatc gacaaggctc cctgtggacc ctgccccgcc
+     2101 ctgcccacgg cctctgccca cctcttctac ctcgtccctc gcgcctgtga gtggctccgg
+     2161 cccaggaccc tcccctgctc gatcctctcc agtaaataga ccttcctcag ccaccaataa
+     2221 ggcactatct ccagtcactt cccggacccc aggggtggtg gcatctgccc ccaccaaacc
+     2281 acagagtcct gctcagaatg ccacctcgtc ccaagacagt tctcaggata cgctgacaga
+     2341 acaaataact ctggagaacc aggtgcatca gcgcattgcg gagctgagga aagcaggtct
+     2401 gtggtcccag aggcgtctgc caaagctgca ggaggcccca cgccccaagt cccactggga
+     2461 ctatctgctg gaggagatgc agtggatggc cacagacttt gcccaggaga ggaggtggaa
+     2521 ggtggctgct gcgaagaagc tcgttagaac tgtggtgcgc catcacgagg agaagcagct
+     2581 ccgtgaagaa agggggaaga aggaagagca gagcagactg aggcggatag ccgcctccac
+     2641 ggcccgggag atagagtgct tttggtcgaa tattgaacag gttgtggaaa taaaactacg
+     2701 agtagaatta gaagaaaaaa ggaagaaggc cttaaattta cagaaagttt ccaggagagg
+     2761 gaaagaattg agacctaaag gatttgacgc attacaggaa agttctctgg attcaggaat
+     2821 gtctggaaga aaaagaaaag ctagcatatc tttgactgat gacgaagtgg acgatgaaga
+     2881 ggaaacaatt gaagaggagg aagcaaatga aggcgttgtg gaccaccaaa cagaactttc
+     2941 taatttagcc aaggaagctg agctgcccct cctggacctg atgaagctgt acgaaggcgc
+     3001 cttcctgccg agttctcagt ggccccggcc gaagcctgat ggggaggaca caagcggaga
+     3061 ggaagatgca gatgactgtc caggcgacag ggagagtcgc aaggacttgg ttctcatcga
+     3121 ctcgcttttc atcatggatc agttcaaagc tgccgagagg atgaatatcg ggaagccaaa
+     3181 cgccaaggac attgcggacg tcactgcggt ggctgaagcc atcctgccga agggcagtgc
+     3241 tcgggtcaca acctcggtca agtttaatgc tccatctttg ttgtatgggg ctctcagaga
+     3301 ttatcagaag attggcctgg actggctggc caaactttac aggaagaatc tcaatggcat
+     3361 attggcagat gaagctgggc tgggtaaaac agtgcagatc attgcttttt ttgcccacct
+     3421 agcttgtaac gaaggtaatt ggggccccca tcttgttgtt gtgagaagtt gtaacatact
+     3481 caagtgggag cttgaattga aacgttggtg tcccggactc aaaatcctct catatattgg
+     3541 cagccacaga gaactcaaag caaagagaca ggagtgggcc gaacccaaca gcttccacgt
+     3601 ctgcatcacg tcctacactc agttcttccg gggcctcacc gccttcacac gagtgcgctg
+     3661 gaagtgcctg gtcattgatg agatgcagcg cgtgaagggc atgaccgaga ggcactggga
+     3721 agcggttttc accctgcaga gccaacaacg tctgcttctg atcgactcgc cgctgcacaa
+     3781 taccttcctg gagctctgga ccatggtgca cttcctggtc ccagggatct ccaggcccta
+     3841 cctgagctcc cctctgaggg cccccagtga agagagccag gattactacc ataaagtggt
+     3901 cataaggtta cacagggtga cacagccatt tattttgagg agaactaaga gagatgtgga
+     3961 aaagcaacta acaaagaaat atgagcatgt tttgaagtgt cgcctttcta accgacaaaa
+     4021 agccttatac gaggacgtta tcctgcaacc tggcactcag gaggccttga agagcgggca
+     4081 ctttgtcaac gtcctgagca tccttgtgcg gctgcagcgc atctgcaacc accctgggct
+     4141 cgtcgagccc cggcacccag gctcttccta cgtggcgggg ccactggagt atccgtccgc
+     4201 atctctaatc ctgaaggcac tggagagaga tttctggaag gaagcagatc tttctatgtt
+     4261 tgatctcatc ggcttagaaa ataaaatcac tcgtcacgag gcagagttgc tgtctaagaa
+     4321 aaagataccg cggaaactca tggaggaaat ctccacttca gcagccccag cagcccgacc
+     4381 agcagcagca aagctgaagg ccagcaggtt gtttcagcct gtgcagtatg gccagaagcc
+     4441 cgagggtcgc accgtggctt tccccagcac tcacccgccc cggacggcag cccccaccac
+     4501 ggcctctgct gctccacagg gcccgcttcg aggacggccg cccatcgcca cgttctctgc
+     4561 caatccggag gcaaaagcag cagcagcccc gtttcagacc tctcaggctt ccgccagtgc
+     4621 tccacgacac cagcccgcct cggcctccag cacagccgct agcccggccc atcctgcgaa
+     4681 actgcgggcc cagaccacag cacaggcctc caccccaggc cagcccccgc cccagcccca
+     4741 ggccccctcg cacgcggccg ggcagagcgc gctgcctcag aggctggtgc tcccctcgca
+     4801 ggcccaggcc cgcttgccca gtggagaggt agtgaaaata gctcagctgg catccatcac
+     4861 aggaccacag agccgcgtgg ctcagccaga gacgccggtg acactgcagt tccagggcag
+     4921 caagttcacc ctgtcacaca gccagctccg gcagctcaca gcgggccagc cgctgcagct
+     4981 gcaaggcagc gtcctccaga tcgtgtccgc ccccgggcag ccctaccttc gagcccctgg
+     5041 ccctgtggtg atgcagaccg tgtctcaggc gggcgctgtg cacggcgccc tgggaagcaa
+     5101 gcccccggcc ggcggtccca gccctgcacc cttgacccca caagttggcg ttccgggccg
+     5161 cgtggcggtg aatgccttgg ctgtaggaga acccggaacg gcctccaaac cagcttctcc
+     5221 cattggaggg ccgacccagg aggaaaagac cagactcttg aaagagcgcc tggatcagat
+     5281 ttatttagtc aacgagcggc gctgttctca agctccagtc tatggcagag acttgctaag
+     5341 gatttgtgcc ctgcctagcc atggaagggt acagtggcgt gggtccctgg atggccgtcg
+     5401 tgggaaggag gccgggccag cgcacagtta cacttcatcc tcagaaagtc caagtgagct
+     5461 gatgttgacg ctttgtcggt gtggagagtc tctgcaggat gttattgaca gggtggcctt
+     5521 tgtgattcct ccggtggtgg cagcaccccc gtccctacgg gtgccgcggc cgccacccct
+     5581 gtacagccac agaatgagga tcttgaggca gggcctgaga gagcacgctg cgccgtactt
+     5641 ccagcagctg cggcagacca cggctccacg cctgctgcag ttccctgagc tgaggctggt
+     5701 gcagttcgac tcagggaagt tggaagcttt agctatcttg cttcagaaat tgaaatctga
+     5761 aggacgtcgg gtgctgattt tatcacagat gattcttatg ttggacattt tagagatgtt
+     5821 cttgaacttc cattacctca cctatgtaag aatcgatgaa aatgccagca gtgagcaacg
+     5881 gcaggaactg atgaggagtt tcaacagaga caggcggatt ttttgtgcca ttctctccac
+     5941 tcacagccgt accacaggta taaaccttgt agaggcggac accgtcgtgt tttatgacaa
+     6001 tgacctgaat ccagtgatgg atgccaaagc tcaggagtgg tgcgatagga tcgggagatg
+     6061 caaagacatc cacatataca ggcttgtgag tggcaattcc attgaagaga aattgttgaa
+     6121 aaatggaact aaagatctga tccgagaagt ggctgctcag ggaaatgact actccatggc
+     6181 tttcttaact cagcgaacca tccaggagct gtttgaagtt tattctccca tggatgatgc
+     6241 tggcttcccg gtcaaagctg aggagtttgt ggtgctttct caggaacctt ctgtcacgga
+     6301 aaccattgca cccaaaattg caagaccttt catagaggcc ctcaagagta ttgagtatct
+     6361 ggaggaggat gcccagaagt ccgcacagga gggggtgctg ggaccacaca ctgatgctct
+     6421 gtcatcagac tctgagaaca tgccgtgtga tgaagaacca tcccaattag aggagctagc
+     6481 tgacttcatg gagcagctta caccaattga aaaatatgct ttaaattacc tggaattatt
+     6541 ccatacttct attgagcaag aaaaggagag aaacagtgag gacgcagtga tgactgcagt
+     6601 gagggcatgg gagttctgga acctgaagac cctgcaggag agggaggccc ggctgcggct
+     6661 ggagcaggag gaggcggagc tcctgaccta cacgcgagag gatgcctaca gcatggagta
+     6721 tgtctacgaa gatgtcgatg ggcagacaga agtcatgccg ctctggaccc cacccacccc
+     6781 gccgcaggac gacagcgaca tctacctcga ctcggtcatg tgtctcatgt atgaagccac
+     6841 tcccatccca gaggctaagc tgccccctgt gtacgtgagg aaggagcgga agcgacacaa
+     6901 aacagacccc tcagctgcag gcaggaagaa gaagcagcgt cacggggagg cggtcgtccc
+     6961 tcctcggtcc ctgtttgacc gcgcaacacc aggacttctg aaaattcgca gagagggcaa
+     7021 ggagcagaag aagaatattc tgctgaagca gcaggtgcca ttcgccaagc ccctgccaac
+     7081 ttttgccaaa cccacagctg agcctggtca agacaacccc gagtggctca tcagtgagga
+     7141 ctgggcgctg ctgcaggctg taaagcagtt actggagctg cctttgaacc tcacaatcgt
+     7201 gtcacctgct cacacaccta attgggatct tgtcagtgac gttgttaact cctgtagccg
+     7261 aatctaccgc tcttccaaac agtgccggaa tcgctacgag aatgtcatca ttccacgaga
+     7321 ggaggggaag agtaaaaaca accgtcctct ccgtacgagc cagatctatg cccaggatga
+     7381 gaatgccaca cacacccagc tgtacacgag ccactttgac ttaatgaaaa tgactgctgg
+     7441 caagaggagt cccccaatca aacctctgct tggcatgaat ccctttcaga agaaccccaa
+     7501 gcacgcgtct gtgttggcag aaagtggaat caactatgac aagccgctgc ctcccatcca
+     7561 ggtggcatct ctccgtgcag agcgaatcgc aaaagagaaa aaggctctgg ctgatcagca
+     7621 gaaggcacag cagccggccg tggcccagcc acccccgccc cagccgcagc ccccaccacc
+     7681 cccgcagcag ccaccgccac cgctgccaca accacaggca gcgggcagcc agccgccagc
+     7741 agggccacca gctgtccagc cccaacccca gccacagccc cagacccagc cacagcctgt
+     7801 gcaggcccca gcgaaggcgc agcccgcaat cacgacgggg ggcagtgcag ccgtactggc
+     7861 aggaaccatt aaaacatcag ttactgggac gagcatgccc actggtgccg tgagtggaaa
+     7921 tgtgatcgtg aacaccatcg caggggtccc agctgccacc ttccagtcca tcaacaagcg
+     7981 cctggcgtcg ccagtggctc ctggggcctt gactacgccg ggaggctctg ctcccgccca
+     8041 ggtggtgcac acccagcccc cgccacgggc agtcggctcc ccagccacgg cgacccctga
+     8101 cctggtgtcc atggcaacga ctcagggtgt tcgagcggtc acttctgtga cagcctcggc
+     8161 cgtggtcact accaacctga ccccagtgca gaccccggca cggtctttgg tgccccaagt
+     8221 gtcccaagcc acaggagttc agctccctgg aaaaaccatc acacctgcac atttccagct
+     8281 tctcaggcag cagcagcagc agcagcaaca acagcagcag cagcagcagc agcagcagca
+     8341 gcagcagcag cagcaacagc agcagcagca acagacgacg acgacctctc aggtgcaagt
+     8401 tccacagatc cagggccagg cccagtcccc agcacagatc aaagctgtgg gcaagctgac
+     8461 gccggaacac ctcatcaaaa tgcagaagca gaaactgcag atgcccccgc agcccccacc
+     8521 gccacaggcc cagtctgcgc ccccgcagcc aacagcccaa gtgcaagtgc agacctcgca
+     8581 gccgccgcag cagcagagcc cccagctcac gacggtcacg gccccaaggc ctggtgccct
+     8641 gctgacgggc accaccgtgg ccaacctcca ggtggcccgg ctcacccggg ttcccacttc
+     8701 tcagctgcag gcgcaagggc agatgcagac ccaggcaccc cagccagccc aggtggcctt
+     8761 ggcgaagcct ccggtggtgt ccgtcccggc agctgtggtc tcctcaccgg gagtcaccac
+     8821 cctgcccatg aacgtcgcgg ggatcagcgt ggcgatcggt cagccacaga aggcagcagg
+     8881 acagaccgtg gtggcccagc ccgtgcacat gcagcagctg ctgaagctga agcagcaggc
+     8941 cgtccagcag cagaaggcca tccagcccca ggctgcacag ggcccggcag ccgtccagca
+     9001 gaagatcacc gcacagcaga tcaccacccc tggcgcgcag cagaaggttg cctacgccgc
+     9061 gcagccggcc cttaagaccc agtttcttac cacacccatc tcccaggccc agaaactggc
+     9121 cggggcccag caagtgcaga cccagatcca ggttgcaaaa cttcctcaag ttgttcaaca
+     9181 gcaaacaccc gtggccagca tccagcaagt tgcctctgct tcccagcagg cttctccaca
+     9241 gactgtggcg ctcacgcagg cgacggcggc cgggcagcag gtgcagatga tccctgcagt
+     9301 gaccgcgact gcccaggtgg ttcagcagaa actcattcag cagcaggtgg tgaccacggc
+     9361 gtcggccccg ctccagactc caggcgctcc caacccagcc caggtgcccg ccagctccga
+     9421 cagcccaagc cagcagccca agttacagat gagggtccct gctgtcaggc taaagacacc
+     9481 tactaagcct ccgtgccagt agtcagggca gcagggctgc ctctcatcta aagcaaaact
+     9541 accttcctca cagaaaacgc tttattagtg aaccttggga ccatgtcacg caagagattc
+     9601 agcactggga aagatataat tgaaacaaaa tagtgtaatc attttattaa aatgcatccc
+     9661 acactgcagg acaaatggtc cttatggagt gccgcgttct ctgtactacg tggctcatgg
+     9721 aaaaagtgac aacatggctt cctctaaatc atttcacctt tcagtcccca cccgcacccg
+     9781 tcccctagag ccatagtact gtgttctgaa agccatttag aatttctttg tgagcatgta
+     9841 gtgctttgca cgccacagaa gccgtctgcc gtgtgtgagg agcatacaat ggactttcta
+     9901 aagataaggc gtgggcttcc acagtgtctg ccagagttta gttctttata ccttactgaa
+     9961 aaatgcctcg tggtcttcgc agaggggaag gcctgtctaa agtcaatcat ccgagatggg
+    10021 ttttccattc caaagaaagg caatatggtt ccttccttcc ctcctaaaat atgacttaac
+    10081 ttttaagaga aatgttctga cacccaccta aacacacaag gcacgttcct ggcctgtgtt
+    10141 caagggaaat gatcagtcat tgcattgtta ttccaaagag cagccaacag tggcctcccc
+    10201 caggccctac cctgcaatgg gattcgcttt catttaatgg aaacttctgg gactgatgcc
+    10261 caactcagtg cactcaagac gcatctccag ttttcggggg aagctggtat ttgacatagt
+    10321 gtgttaaaca gctcctgaga acctttggga cactctgcca tggctggcgt gaggcccaga
+    10381 ggaccacgca gaggcaatgg tagtacagat gtcacagctg agggtacgat gaggcctggg
+    10441 ctcagtgagc caggacgaat gtgacagaca ccccttgctg ccacagtcag ccctttgacg
+    10501 aaggtgggct ggtgattctg gaagtattgg ctatagcggt gggcccagtc aactcttcct
+    10561 tgtggactta cgacagcaga ttttctctag gataagcttg tgtggttctg ccagtgaagc
+    10621 agagaaccac ctgtgctgtt gtggaaggcg tgccgttgag ggggaaaacg aagcccagta
+    10681 tttgctactg tttttccttt ttttactatg acaggaaaat aaatgcaatt ttagtggaat
+    10741 tgattgacag tgtctcctta ctttgaagtt ttcaccaaag caaaaaggtc catatccaat
+    10801 agtatccttt gtgctgtggc ttgattttgg cctattttac attatttggt ccaggaaatt
+    10861 aggttatatt aggttttttg tatactaaaa atcagttatg gcacaataaa gattttctgt
+    10921 ttttaaattg tatttcatct gcttcctccc cattctctca ctttaagtga cattgaggaa
+    10981 ggtattctgt cccacaggtt tctgtggaca gcgatacagc aggagtcagt gaaatcaact
+    11041 ggggagctca cttgagctct tgataagaaa tgtggagaaa agtaaaaacc aagctttgaa
+    11101 gaaacagaag aaattaatct tttagttagt tgaacatacc aaagcagagg actggaatct
+    11161 gtttgttcta accaacccgt tctccctggc ttggcacgtg ccgtgagagc gcagcttgcc
+    11221 ggagggaggg ccgctgtgtg cgcctcacat ctggctccca gtggaaactt ttactcctcc
+    11281 tcatccgcag atgtgataga actgaagtat ctaggaattc tgcctttgtc atttgtttta
+    11341 atttgtgtgc cctgttcatt ttttttgtct ttcccaaatc ttggtagtct ccttatagtt
+    11401 gaagataaaa tgttgagtgc acttatttta gaatatccta gacataactg tctaagtaaa
+    11461 agcgctctat taatctaaaa cactacaaga gaatttaaca ccatctctca aatgcttttt
+    11521 tggagagctt aatgggattc tgaatatttg caatgtggag tttccgcccc gatctcacgt
+    11581 cagtgagggt ctcctgtctc tcaagtgtgt ttcctttggc tgttccctaa tacaaaacac
+    11641 ggacatattt ttactcgtag cactcaattt agtaacttct agatgctacc gttgacctga
+    11701 gttaaattca tttagtcgtg tacgtaaaaa ctctcctttt agtgtgttat tttcttggcc
+    11761 ttccctttta aaggttaaag tttctaacct aagaattaag tacgcgttca ggaagctgtt
+    11821 gtctaggcct tccccttgtg aatctgggtt cattccaata cggcaagtaa gagttggaaa
+    11881 ctttgagaac acagactata aaggcagcag cccgaacact gtcagactct aattggcgac
+    11941 cctgggaaac agttgccctg ctattcttta aagaaagacg tttattctga tgataaaaac
+    12001 agttagccag actgttttta aagcacctgg cgggaagcag aaggttggat ccaagccctt
+    12061 gttcagattt ggtgcctgat aagacagggg tttctctttt tgtgaccttt attattatta
+    12121 ttttgttaac tgttgtaacc agttagctgt tgtgttttaa gatagaaagg aacaagacta
+    12181 aaattgtaaa tactttgtaa acatcagcat ttgtacttga atagtaggat tttaaagggc
+    12241 attgatagca taccaaacaa aaggcaaaat aaagtgacct ttttatata
+//

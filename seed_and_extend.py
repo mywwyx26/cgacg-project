@@ -69,8 +69,8 @@ def seed_and_extend(p, t, kind):
             locs.sort()
     return matches
 
-def output_seed(p, t, kind, gene):
-    # writes {gene}/seed_{kind}.md, plot_{kind}.svg, histogram_{kind}.svg, coverage_{kind}.svg
+def output_seed(p, t, kind, folder):
+    # writes {folder}/plot_{kind}.svg, histogram_{kind}.svg, coverage_{kind}.svg
     matches, coverage = analyze_kmers(p, t, kind)
     offsets = [offset + 1 for positions in matches.values() for offset in positions]
 
@@ -83,7 +83,7 @@ def output_seed(p, t, kind, gene):
     ax.set_yticks([])
     ax.set_xlabel('position in 3\' UTR (nt)')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'plot_{kind}.svg'), dpi=150)
+    fig.savefig(os.path.join(folder, f'plot_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs with 0, 1, 2, ... matches
@@ -99,7 +99,7 @@ def output_seed(p, t, kind, gene):
     ax.set_xlabel(f'number of {kind} matches in 3\' UTR')
     ax.set_ylabel('number of miRNAs')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'histogram_{kind}.svg'), dpi=150)
+    fig.savefig(os.path.join(folder, f'histogram_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of miRNAs matching at each position
@@ -109,7 +109,7 @@ def output_seed(p, t, kind, gene):
     ax.set_xlabel('position in 3\' UTR (nt)')
     ax.set_ylabel(f'number of miRNAs with {kind} matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'coverage_{kind}.svg'), dpi=150)
+    fig.savefig(os.path.join(folder, f'coverage_{kind}.svg'), dpi=150)
     plt.close(fig)
 
 def longest_run(locs):
@@ -122,9 +122,9 @@ def longest_run(locs):
         prev = x
     return best
 
-def output_seed_and_extend(p, t, kind, gene):
+def output_seed_and_extend(p, t, kind, folder):
     # one count per seed match (a miRNA at one offset), only the nucleotides outside the seed are counted
-    # writes {gene}/matches_{kind}.svg and consecutive_{kind}.svg
+    # writes {folder}/matches_{kind}.svg and consecutive_{kind}.svg
     results = seed_and_extend(p, t, kind)
     num_matches = []   # number of nucleotides that matched outside the seed
     longest = []       # longest run of consecutive matched nucleotides outside the seed
@@ -145,7 +145,7 @@ def output_seed_and_extend(p, t, kind, gene):
     ax.set_xlabel(f'number of nucleotides that matched outside the {kind} seed')
     ax.set_ylabel('number of seed matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'matches_{kind}.svg'), dpi=150)
+    fig.savefig(os.path.join(folder, f'matches_{kind}.svg'), dpi=150)
     plt.close(fig)
 
     # number of seed matches by their longest run of consecutive matching nucleotides
@@ -161,14 +161,14 @@ def output_seed_and_extend(p, t, kind, gene):
     ax.set_xlabel(f'longest run of consecutive matching nucleotides outside the {kind} seed')
     ax.set_ylabel('number of seed matches')
     fig.tight_layout()
-    fig.savefig(os.path.join(gene, f'consecutive_{kind}.svg'), dpi=150)
+    fig.savefig(os.path.join(folder, f'consecutive_{kind}.svg'), dpi=150)
     plt.close(fig)
 
-def output_venn(p, t, gene):
+def output_venn(p, t, gene, folder):
     # counts seed matches by which seed types they are, nothing is drawn, only the numbers
     # a match is a miRNA at one position in t, so a miRNA that matches twice is counted twice
     # the same match found as 7mer-A1 and as 7mer-m8 is one match (it is the 8mer), so every match is counted once
-    # writes {gene}/venndiagram.txt
+    # writes {folder}/venndiagram.txt
     a1_matches = analyze_kmers(p, t, '7mer-A1')[0]
     m8_matches = analyze_kmers(p, t, '7mer-m8')[0]
     e8_matches = analyze_kmers(p, t, '8mer')[0]
@@ -189,7 +189,7 @@ def output_venn(p, t, gene):
         mirnas_none += not (a1 or m8)
     total = eight + both + only_a1 + only_m8
 
-    with open(os.path.join(gene, 'venndiagram.txt'), 'w') as file:
+    with open(os.path.join(folder, 'venndiagram.txt'), 'w') as file:
         file.write(f'{gene} seed matches, counted per match (a miRNA at one position in the 3\' UTR)\n')
         file.write('a miRNA that matches in more than one place is counted more than once\n\n')
         file.write('Venn diagram regions, every match is in exactly one\n')
@@ -208,10 +208,10 @@ def output_venn(p, t, gene):
         file.write(f'with at least one 8mer match: {mirnas_8}\n')
         file.write(f'with no seed match: {mirnas_none}\n')
 
-def output_example(p, t, gene, kind='7mer-m8', min_run=1):
+def output_example(p, t, folder, kind='7mer-m8', min_run=1):
     # picks one seed match to show on the slides, it needs at least min_run consecutive matching nucleotides
     # outside the seed and the whole miRNA has to be inside t, of those it takes the one with the longest run
-    # writes {gene}/example.txt
+    # writes {folder}/example.txt
     results = seed_and_extend(p, t, kind)
     best = None
     for name, offsets in results.items():
@@ -225,7 +225,7 @@ def output_example(p, t, gene, kind='7mer-m8', min_run=1):
             if best is None or (run, len(locs)) > best[0]:
                 best = ((run, len(locs)), name, offset, locs, start)
 
-    with open(os.path.join(gene, 'example.txt'), 'w') as file:
+    with open(os.path.join(folder, 'example.txt'), 'w') as file:
         if best is None:
             file.write(f'no {kind} match with at least {min_run} consecutive matching nucleotides outside the seed\n')
             return
@@ -269,20 +269,20 @@ def output_example(p, t, gene, kind='7mer-m8', min_run=1):
                 counts[3] += 1
         file.write(f'ACGU = {counts}\n')
 
-def output_8mer_extend(p, t, gene):
-    # writes {gene}/8mer_extend.txt, one line per 8mer match, most matches outside the seed first
+def output_8mer_extend(p, t, folder):
+    # writes {folder}/8mer_extend.txt, one line per 8mer match, most matches outside the seed first
     results = seed_and_extend(p, t, '8mer')
     rows = [(name, len(locs), offset + 1)
             for name, offsets in results.items()
             for offset, locs in offsets.items()]
     rows.sort(key=lambda r: (-r[1], r[0], r[2]))   # most matches, then name, then position
 
-    with open(os.path.join(gene, '8mer_extend.txt'), 'w') as file:
+    with open(os.path.join(folder, '8mer_extend.txt'), 'w') as file:
         file.write('miRNA\tmatches outside 8mer seed\t3\' UTR position\n')
         for name, num, pos in rows:
             file.write(f'{name}\t{num}\t{pos}\n')
 
-def output_targetscan(p, t, gene, families, targetscan):
+def output_targetscan(p, t, gene, families, targetscan, folder):
     # compares my seed only matches with all the sites that TargetScan found in the same 3' UTR,
     # the conserved and the poorly conserved ones, TargetScan 6mers are not compared
     # TargetScan puts every site in one type, so mine are split the same way: 8mer, 7mer-m8 without the A (7mer-m8),
@@ -291,7 +291,7 @@ def output_targetscan(p, t, gene, families, targetscan):
     # a type is matched when I found exactly as many sites as TargetScan has, conserved plus poorly conserved
     # families: {miRNA name: family} from read_families, targetscan: {family: {type: (conserved, poorly conserved)}} from read_targetscan
     # the names are made the same with family_key because TargetScan writes them a little differently
-    # writes {gene}/targetscan_comparison.txt
+    # writes {folder}/targetscan_comparison.txt
     a1_matches = analyze_kmers(p, t, '7mer-A1')[0]
     m8_matches = analyze_kmers(p, t, '7mer-m8')[0]
     e8_matches = analyze_kmers(p, t, '8mer')[0]
@@ -315,16 +315,33 @@ def output_targetscan(p, t, gene, families, targetscan):
             found = mine[key][kind] if key in mine else None   # None = the family is not in the miRNA file
             rows.append((family, kind, conserved, poorly, found, found == conserved + poorly))
 
-    with open(os.path.join(gene, 'targetscan_comparison.txt'), 'w') as file:
+    with open(os.path.join(folder, 'targetscan_comparison.txt'), 'w') as file:
         file.write(f'{gene} seed only matches compared with all the sites from TargetScan (conserved and poorly conserved)\n')
         file.write(f'families and site types: {len(rows)}, matched: {sum(row[5] for row in rows)}\n\n')
         file.write('miRNA family\tsite type\tTargetScan conserved\tTargetScan poorly conserved\tTargetScan total\tmy seed only matches\tmatched\n')
         for family, kind, conserved, poorly, found, matched in rows:
             file.write(f'{family}\t{kind}\t{conserved}\t{poorly}\t{conserved + poorly}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
 
+def run(p, t, gene, families=None, targetscan=None):
+    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_naive
+    # families and targetscan are only needed for the TargetScan comparison
+    folder = os.path.join(gene, f'{gene}_naive')
+    os.makedirs(folder, exist_ok=True)
+
+    for kind in SEED_TYPES:
+        output_seed(p, t, kind, folder)
+        output_seed_and_extend(p, t, kind, folder)
+
+    output_venn(p, t, gene, folder)
+    output_example(p, t, folder)
+    output_8mer_extend(p, t, folder)
+
+    if targetscan is not None:
+        output_targetscan(p, t, gene, families, targetscan, folder)
+
 if __name__ == '__main__':
     if len(sys.argv) not in (3, 4):
-        sys.exit('usage: python seed_and_extend.py [miRNAs file] [sequence file] [TargetScan results file (optional)]')
+        sys.exit('usage: python seed_and_extend.py [miRNAs file] [gene name, reads genes/{gene}.gb] [TargetScan results file (optional)]')
 
     try:
         p, t = read_files(sys.argv[1], sys.argv[2])
@@ -334,16 +351,4 @@ if __name__ == '__main__':
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
-    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0] # gene name = sequence file name without .gb
-    os.makedirs(gene, exist_ok=True)
-
-    for kind in SEED_TYPES:
-        output_seed(p, t, kind, gene)
-        output_seed_and_extend(p, t, kind, gene)
-
-    output_venn(p, t, gene)
-    output_example(p, t, gene)
-    output_8mer_extend(p, t, gene)
-
-    if len(sys.argv) == 4:
-        output_targetscan(p, t, gene, families, targetscan)
+    run(p, t, sys.argv[2], families if len(sys.argv) == 4 else None, targetscan if len(sys.argv) == 4 else None)

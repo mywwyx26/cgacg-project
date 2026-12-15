@@ -1,0 +1,151 @@
+LOCUS       NM_001004712            1245 bp    mRNA    linear   PRI 30-APR-2025
+DEFINITION  Homo sapiens olfactory receptor family 4 subfamily K member 14
+            (OR4K14), mRNA.
+ACCESSION   NM_001004712
+VERSION     NM_001004712.2
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 1245)
+  AUTHORS   Malnic,B., Godfrey,P.A. and Buck,L.B.
+  TITLE     The human olfactory receptor gene family
+  JOURNAL   Proc Natl Acad Sci U S A 101 (8), 2584-2589 (2004)
+   PUBMED   14983052
+  REMARK    Erratum:[Proc Natl Acad Sci U S A. 2004 May 4;101(18):7205]
+REFERENCE   2  (bases 1 to 1245)
+  AUTHORS   Fuchs,T., Malecova,B., Linhart,C., Sharan,R., Khen,M., Herwig,R.,
+            Shmulevich,D., Elkon,R., Steinfath,M., O'Brien,J.K., Radelof,U.,
+            Lehrach,H., Lancet,D. and Shamir,R.
+  TITLE     DEFOG: a practical scheme for deciphering families of genes
+  JOURNAL   Genomics 80 (3), 295-302 (2002)
+   PUBMED   12213199
+COMMENT     ##RefSeq-Attributes-START##
+            MANE Ensembl match     :: ENST00000641793.1/ ENSP00000493106.1
+            RefSeq Select criteria :: based on single protein-coding transcript
+            ##RefSeq-Attributes-END##
+            VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            AL359218.4.
+            On Aug 3, 2020 this sequence version replaced NM_001004712.1.
+            Summary: Olfactory receptors interact with odorant molecules in the
+            nose, to initiate a neuronal response that triggers the perception
+            of a smell. The olfactory receptor proteins are members of a large
+            family of G-protein-coupled receptors (GPCR) arising from single
+            coding-exon genes. Olfactory receptors share a 7-transmembrane
+            domain structure with many neurotransmitter and hormone receptors
+            and are responsible for the recognition and G protein-mediated
+            transduction of odorant signals. The olfactory receptor gene family
+            is the largest in the genome. [provided by RefSeq, Jul 2008].
+            Sequence Note: The RefSeq transcript and protein were derived from
+            genomic sequence to make the sequence consistent with the reference
+            genome assembly. The genomic coordinates used for the transcript
+            record were based on alignments.
+FEATURES             Location/Qualifiers
+     source          1..1245
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="14"
+                     /map="14q11.2"
+     gene            1..1245
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="olfactory receptor family 4 subfamily K member 14"
+                     /db_xref="GeneID:122740"
+                     /db_xref="HGNC:HGNC:15352"
+     exon            1..165
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /inference="alignment:Splign:2.1.0"
+     misc_feature    129..131
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="upstream in-frame stop codon"
+     exon            166..1245
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             195..1127
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="olfactory receptor OR14-22; olfactory receptor
+                     OR14-18 pseudogene"
+                     /codon_start=1
+                     /product="olfactory receptor 4K14"
+                     /protein_id="NP_001004712.1"
+                     /db_xref="CCDS:CCDS32027.1"
+                     /db_xref="GeneID:122740"
+                     /db_xref="HGNC:HGNC:15352"
+                     /translation="MDPQNYSLVSEFVLHGLCTSRHLQNFFFIFFFGVYVAIMLGNLLI
+                     LVTVISDPCLHSSPMYFLLGNLAFLDMWLASFATPKMIRDFLSDQKLISFGGCMAQIFF
+                     LHFTGGAEMVLLVSMAYDRYVAICKPLHYMTLMSWQTCIRLVLASWVVGFVHSISQVAF
+                     TVNLPYCGPNEVDSFFCDLPLVIKLACMDTYVLGIIMISDSGLLSLSCFLLLLISYTVI
+                     LLAIRQRAAGSTSKALSTCSAHIMVVTLFFGPCIFVYVRPFSRFSVDKLLSVFYTIFTP
+                     LLNPIIYTLRNEEMKAAMKKLQNRRVTFQ"
+     misc_feature    207..209
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="N-linked (GlcNAc...) asparagine.
+                     /evidence=ECO:0000255; propagated from UniProtKB/Swiss-Prot
+                     (Q8NGD5.1); glycosylation site"
+     misc_feature    270..341
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    369..434
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    498..557
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    615..671
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    783..854
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    903..971
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+     misc_feature    1005..1064
+                     /gene="OR4K14"
+                     /gene_synonym="OR14-18; OR14-22"
+                     /note="propagated from UniProtKB/Swiss-Prot (Q8NGD5.1);
+                     transmembrane region"
+ORIGIN
+        1 actttaaaat aatgcttttc ctgaattgtt tttaagatgc agaagaagat gattaaatca
+       61 tctctgggat aaaatatgtg ttttcaatag ctccattcaa gtataataga tgtaaaatat
+      121 aaattgggtg agctgcagta tcagcactga gcatcttaac tccagattac aaacaaagtc
+      181 tgaaacctga ggcaatggac ccacagaact attccttggt gtcagaattt gtgttgcatg
+      241 gactctgcac ttcacgacat cttcaaaatt ttttctttat atttttcttt ggggtctatg
+      301 tggccattat gctgggtaac cttctcattt tggtcactgt aatttctgat ccctgcctgc
+      361 actcctcccc tatgtacttc ctgctgggga acctagcttt cctggacatg tggctggcct
+      421 catttgccac tcccaagatg atcagggatt tccttagtga tcaaaaactc atctcctttg
+      481 gaggatgtat ggctcaaatc ttcttcttgc actttactgg tggggctgag atggtgctcc
+      541 tggtttccat ggcctatgac agatatgtgg ccatatgcaa acccttgcat tacatgactt
+      601 tgatgagttg gcagacttgc atcaggctgg tgctggcttc atgggtcgtt ggatttgtgc
+      661 actccatcag tcaagtggct ttcactgtaa atttgcctta ctgtggcccc aatgaggtag
+      721 acagcttctt ctgtgacctc cctctggtga tcaaacttgc ctgcatggac acctatgtct
+      781 tgggtataat tatgatctca gacagtgggt tgctttcctt gagctgtttt ctgctcctcc
+      841 tgatctccta caccgtgatc ctcctcgcta tcagacagcg tgctgccggt agcacatcca
+      901 aagcactctc cacttgctct gcacatatca tggtagtgac gctgttcttt ggcccttgca
+      961 tttttgttta tgtgcggcct ttcagtaggt tctctgtgga caagctgctg tctgtgtttt
+     1021 ataccatttt tactccactc ctgaacccca ttatctacac attgagaaat gaggagatga
+     1081 aagcagctat gaagaaactg caaaaccgac gggtgacttt tcaatgaaat ccagccttcc
+     1141 atagtgttag atgtttctat tcattcagca gatataattt ctttaatata attctgctca
+     1201 aagatttcat tctgacacta cattgatata atttgtaatg tgtta
+//

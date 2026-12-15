@@ -1,0 +1,216 @@
+LOCUS       NM_006799               1091 bp    mRNA    linear   PRI 07-SEP-2020
+DEFINITION  Homo sapiens serine protease 21 (PRSS21), transcript variant 1,
+            mRNA.
+ACCESSION   NM_006799
+VERSION     NM_006799.4
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+REFERENCE   1  (bases 1 to 1091)
+  AUTHORS   Driesbaugh KH, Buzza MS, Martin EW, Conway GD, Kao JP and Antalis
+            TM.
+  TITLE     Proteolytic activation of the protease-activated receptor (PAR)-2 by
+            the glycosylphosphatidylinositol-anchored serine protease testisin
+  JOURNAL   J. Biol. Chem. 290 (6), 3529-3541 (2015)
+   PUBMED   25519908
+  REMARK    GeneRIF: Testisin activates PAR-2, inducing PAR-2 loss from the cell
+            surface, internalization, and cellular signaling.
+REFERENCE   2  (bases 1 to 1091)
+  AUTHORS   Yeom SY, Jang HL, Lee SJ, Kim E, Son HJ, Kim BG and Park C.
+  TITLE     Interaction of testisin with maspin and its impact on invasion and
+            cell death resistance of cervical cancer cells
+  JOURNAL   FEBS Lett. 584 (8), 1469-1475 (2010)
+   PUBMED   20211623
+  REMARK    GeneRIF: Testisin may promote carcinogenesis by inhibiting tumor
+            suppressor activity of maspin.
+REFERENCE   3  (bases 1 to 1091)
+  AUTHORS   Netzel-Arnett S, Bugge TH, Hess RA, Carnes K, Stringer BW, Scarman
+            AL, Hooper JD, Tonks ID, Kay GF and Antalis TM.
+  TITLE     The glycosylphosphatidylinositol-anchored serine protease PRSS21
+            (testisin) imparts murine epididymal sperm cell maturation and
+            fertilizing ability
+  JOURNAL   Biol. Reprod. 81 (5), 921-932 (2009)
+   PUBMED   19571264
+  REMARK    GeneRIF: These data suggest that aberrant regulation of PRSS21 may
+            underlie certain secondary male infertility syndromes, such as
+            'easily decapitated' spermatozoa in humans.
+REFERENCE   4  (bases 1 to 1091)
+  AUTHORS   Kempkensteffen C, Christoph F, Weikert S, Krause H, Kollermann J,
+            Schostak M, Miller K and Schrader M.
+  TITLE     Epigenetic silencing of the putative tumor suppressor gene testisin
+            in testicular germ cell tumors
+  JOURNAL   J. Cancer Res. Clin. Oncol. 132 (12), 765-770 (2006)
+   PUBMED   16810501
+  REMARK    GeneRIF: The results demonstrate for the first time that aberrant
+            methylation of specific CpG sites near the transcription initiation
+            site is an important factor in testisin gene silencing in TGCT.
+REFERENCE   5  (bases 1 to 1091)
+  AUTHORS   Manton KJ, Douglas ML, Netzel-Arnett S, Fitzpatrick DR, Nicol DL,
+            Boyd AW, Clements JA and Antalis TM.
+  TITLE     Hypermethylation of the 5' CpG island of the gene encoding the
+            serine protease Testisin promotes its loss in testicular
+            tumorigenesis
+  JOURNAL   Br. J. Cancer 92 (4), 760-769 (2005)
+   PUBMED   15685234
+  REMARK    GeneRIF: Loss of Testisin is caused, at least in part, by DNA
+            hypermethylation and histone deacetylation, and suggest a tumour
+            suppressor role for Testisin in testicular tumorigenesis.
+            Erratum:[Br J Cancer. 2015 Dec 1;113(11):1640. PMID: 26625217]
+REFERENCE   6  (bases 1 to 1091)
+  AUTHORS   Hooper JD, Bowen N, Marshall H, Cullen LM, Sood R, Daniels R,
+            Stuttgen MA, Normyle JF, Higgs DR, Kastner DL, Ogbourne SM, Pera MF,
+            Jazwinska EC and Antalis TM.
+  TITLE     Localization, expression and genomic structure of the gene encoding
+            the human serine protease testisin
+  JOURNAL   Biochim. Biophys. Acta 1492 (1), 63-71 (2000)
+   PUBMED   11004480
+REFERENCE   7  (bases 1 to 1091)
+  AUTHORS   Inoue M, Isobe M, Itoyama T and Kido H.
+  TITLE     Structural analysis of esp-1 gene (PRSS 21)
+  JOURNAL   Biochem. Biophys. Res. Commun. 266 (2), 564-568 (1999)
+   PUBMED   10600542
+REFERENCE   8  (bases 1 to 1091)
+  AUTHORS   Hooper JD, Nicol DL, Dickinson JL, Eyre HJ, Scarman AL, Normyle JF,
+            Stuttgen MA, Douglas ML, Loveland KA, Sutherland GR and Antalis TM.
+  TITLE     Testisin, a new human serine proteinase expressed by premeiotic
+            testicular germ cells and lost in testicular germ cell tumors
+  JOURNAL   Cancer Res. 59 (13), 3199-3205 (1999)
+   PUBMED   10397266
+REFERENCE   9  (bases 1 to 1091)
+  AUTHORS   Inoue M, Kanbe N, Kurosawa M and Kido H.
+  TITLE     Cloning and tissue distribution of a novel serine protease esp-1
+            from human eosinophils
+  JOURNAL   Biochem. Biophys. Res. Commun. 252 (2), 307-312 (1998)
+   PUBMED   9826525
+COMMENT     ##Evidence-Data-START##
+            Transcript exon combination :: SRR1163657.192643.1,
+            SRR1163657.294881.1 [ECO:0000332]
+            RNAseq introns :: single sample supports all introns SAMEA1968540,
+            SAMEA1968832 [ECO:0000348]
+            ##Evidence-Data-END##
+            ##RefSeq-Attributes-START##
+            MANE Ensembl match          :: ENST00000005995.8/ ENSP00000005995.3
+            RefSeq Select criteria :: based on conservation, expression, longest
+            protein
+            ##RefSeq-Attributes-END##
+            REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence was derived from AB031331.1 and AF058300.1.
+            On Nov 22, 2018 this sequence version replaced NM_006799.3.
+            Summary: This gene encodes a cell-surface anchored serine protease,
+            which is a member of the trypsin family of serine proteases. The
+            encoded protein is predicted to be active on peptide linkages
+            involving the carboxyl group of lysine or arginine. The encoded
+            protein localizes to the cytoplasm and the plasma membrane of
+            premeiotic testicular germ cells and may be involved in progression
+            of testicular tumors of germ cell origin. Alternatively spliced
+            transcript variants encoding multiple isoforms have been observed
+            for this gene. [provided by RefSeq, Jul 2012].
+            Transcript Variant: This variant (1) represents the longest
+            transcript and encodes the longest isoform (1).
+            Sequence Note: This RefSeq record was created from transcript and
+            genomic sequence data to make the sequence consistent with the
+            reference genome assembly. The genomic coordinates used for the
+            transcript record were based on transcript alignments.
+            COMPLETENESS: full length.
+FEATURES             Location/Qualifiers
+     source          1..1091
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="16"
+                     /map="16p13.3"
+     gene            1..1091
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /note="serine protease 21"
+                     /db_xref="GeneID:10942"
+                     /db_xref="HGNC:HGNC:9485"
+                     /db_xref="MIM:608159"
+     exon            1..96
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     CDS             33..977
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /note="isoform 1 preproprotein is encoded by transcript
+                     variant 1; serine protease from eosinophils; eosinophil
+                     serine protease 1; protease, serine 21"
+                     /codon_start=1
+                     /product="testisin isoform 1 preproprotein"
+                     /protein_id="NP_006790.1"
+                     /db_xref="CCDS:CCDS10478.1"
+                     /db_xref="GeneID:10942"
+                     /db_xref="HGNC:HGNC:9485"
+                     /db_xref="MIM:608159"
+                     /translation="MGARGALLLALLLARAGLRKPESQEAAPLSGPCGRRVITSRIVGG
+                     EDAELGRWPWQGSLRLWDSHVCGVSLLSHRWALTAAHCFETYSDLSDPSGWMVQFGQLT
+                     SMPSFWSLQAYYTRYFVSNIYLSPRYLGNSPYDIALVKLSAPVTYTKHIQPICLQASTF
+                     EFENRTDCWVTGWGYIKEDEALPSPHTLQEVQVAIINNSMCNHLFLKYSFRKDIFGDMV
+                     CAGNAQGGKDACFGDSGGPLACNKNGLWYQIGVVSWGVGCGRPNRPGVYTNISHHFEWI
+                     QKLMAQSGMSQPDPSWPLLFFPLLWALPLLGPV"
+     sig_peptide     33..95
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="COORDINATES: ab initio prediction:SignalP:4.0"
+     proprotein      96..974
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /product="testisin isoform 1 proprotein"
+     mat_peptide     156..974
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /product="testisin isoform 1"
+     exon            97..123
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     exon            124..289
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     exon            290..582
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     exon            583..737
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     exon            738..1091
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /inference="alignment:Splign:2.1.0"
+     regulatory      1048..1053
+                     /regulatory_class="polyA_signal_sequence"
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /note="hexamer: AATAAA"
+     polyA_site      1091
+                     /gene="PRSS21"
+                     /gene_synonym="ESP-1; ESP1; TEST1; TESTISIN"
+                     /note="major polyA site"
+ORIGIN
+        1 agagggggcg tcaggccgcg ggagaggagg ccatgggcgc gcgcggggcg ctgctgctgg
+       61 cgctgctgct ggctcgggct ggactcagga agccggagtc gcaggaggcg gcgccgttat
+      121 caggaccatg cggccgacgg gtcatcacgt cgcgcatcgt gggtggagag gacgccgaac
+      181 tcgggcgttg gccgtggcag gggagcctgc gcctgtggga ttcccacgta tgcggagtga
+      241 gcctgctcag ccaccgctgg gcactcacgg cggcgcactg ctttgaaacc tatagtgacc
+      301 ttagtgatcc ctccgggtgg atggtccagt ttggccagct gacttccatg ccatccttct
+      361 ggagcctgca ggcctactac acccgttact tcgtatcgaa tatctatctg agccctcgct
+      421 acctggggaa ttcaccctat gacattgcct tggtgaagct gtctgcacct gtcacctaca
+      481 ctaaacacat ccagcccatc tgtctccagg cctccacatt tgagtttgag aaccggacag
+      541 actgctgggt gactggctgg gggtacatca aagaggatga ggcactgcca tctccccaca
+      601 ccctccagga agttcaggtc gccatcataa acaactctat gtgcaaccac ctcttcctca
+      661 agtacagttt ccgcaaggac atctttggag acatggtttg tgctggcaat gcccaaggcg
+      721 ggaaggatgc ctgcttcggt gactcaggtg gacccttggc ctgtaacaag aatggactgt
+      781 ggtatcagat tggagtcgtg agctggggag tgggctgtgg tcggcccaat cggcccggtg
+      841 tctacaccaa tatcagccac cactttgagt ggatccagaa gctgatggcc cagagtggca
+      901 tgtcccagcc agacccctcc tggccgctac tctttttccc tcttctctgg gctctcccac
+      961 tcctggggcc ggtctgagcc tacctgagcc catgcagcct ggggccactg ccaagtcagg
+     1021 ccctggttct cttctgtctt gtttggtaat aaacacattc cagttgatgc cttgcagggc
+     1081 attcttcaaa a
+//

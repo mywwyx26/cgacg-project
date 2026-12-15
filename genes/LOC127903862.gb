@@ -1,0 +1,42 @@
+LOCUS       NM_001414722              90 bp    mRNA    linear   PRI 25-SEP-2023
+DEFINITION  Homo sapiens uncharacterized LOC127903862 (LOC127903862), mRNA.
+ACCESSION   NM_001414722
+VERSION     NM_001414722.1
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     ##RefSeq-Attributes-START##
+            MANE Ensembl match     :: ENST00000683730.1/ ENSP00000506872.1
+            RefSeq Select criteria :: based on single protein-coding transcript
+            ##RefSeq-Attributes-END##
+            VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            AL009031.1.
+FEATURES             Location/Qualifiers
+     source          1..90
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="6"
+                     /map="6p22.3"
+     gene            1..90
+                     /gene="LOC127903862"
+                     /note="uncharacterized LOC127903862"
+                     /db_xref="GeneID:127903862"
+     CDS             1..90
+                     /gene="LOC127903862"
+                     /codon_start=1
+                     /product="uncharacterized LOC127903862"
+                     /protein_id="NP_001401651.1"
+                     /db_xref="GeneID:127903862"
+                     /translation="MIPHEEPGSPTEIKCDFPFIRLKSEPSRQ"
+     exon            1..90
+                     /gene="LOC127903862"
+                     /inference="alignment:Splign:2.1.0"
+ORIGIN
+        1 atgattcctc atgaagagcc tggatcccct acagaaatca aatgtgactt tccgtttatc
+       61 agactaaaat cagagccatc cagacagtga
+//

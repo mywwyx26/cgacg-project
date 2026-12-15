@@ -1,0 +1,42 @@
+LOCUS       NM_001414738              99 bp    mRNA    linear   PRI 25-SEP-2023
+DEFINITION  Homo sapiens uncharacterized LOC128031836 (LOC128031836), mRNA.
+ACCESSION   NM_001414738
+VERSION     NM_001414738.1
+KEYWORDS    RefSeq; MANE Select.
+SOURCE      Homo sapiens (human)
+  ORGANISM  Homo sapiens
+            Eukaryota; Metazoa; Chordata; Craniata; Vertebrata; Euteleostomi;
+            Mammalia; Eutheria; Euarchontoglires; Primates; Haplorrhini;
+            Catarrhini; Hominidae; Homo.
+COMMENT     ##RefSeq-Attributes-START##
+            MANE Ensembl match     :: ENST00000675181.1/ ENSP00000502499.1
+            RefSeq Select criteria :: based on single protein-coding transcript
+            ##RefSeq-Attributes-END##
+            VALIDATED REFSEQ: This record has undergone validation or
+            preliminary review. The reference sequence was derived from
+            AC114402.2.
+FEATURES             Location/Qualifiers
+     source          1..99
+                     /organism="Homo sapiens"
+                     /mol_type="mRNA"
+                     /db_xref="taxon:9606"
+                     /chromosome="1"
+                     /map="1q32.1"
+     gene            1..99
+                     /gene="LOC128031836"
+                     /note="uncharacterized LOC128031836"
+                     /db_xref="GeneID:128031836"
+     CDS             1..99
+                     /gene="LOC128031836"
+                     /codon_start=1
+                     /product="uncharacterized LOC128031836"
+                     /protein_id="NP_001401667.1"
+                     /db_xref="GeneID:128031836"
+                     /translation="MAIMLLCLLQLAAPLCSYSITIRFYLFWLNTP"
+     exon            1..99
+                     /gene="LOC128031836"
+                     /inference="alignment:Splign:2.1.0"
+ORIGIN
+        1 atggctataa tgctgctctg ccttctacag cttgctgcac cactctgtag ttactctatt
+       61 accatacgtt tctatctttt ttggttaaac actccctga
+//

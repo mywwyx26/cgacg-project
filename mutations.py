@@ -68,22 +68,14 @@ def output_scatter(ref_d, var_d, mode, kind, folder):
     fig.savefig(os.path.join(folder, f'scatter_{kind}.svg'))
     plt.close(fig)
 
-if __name__ == '__main__':
-    if len(sys.argv) != 4 or sys.argv[3] not in MODES:
-        sys.exit('usage: python mutations.py [miRNAs file] [sequence file] [SNP or indels]')
-
-    try:
-        p, t = read_files(sys.argv[1], sys.argv[2])
-    except (ValueError, OSError) as e:
-        sys.exit(f'Error: {e}')
-
-    mode = sys.argv[3]
-    folder = os.path.splitext(os.path.basename(sys.argv[2]))[0] + f'_mutated_{mode}'
+def run(p, t, gene, mode):
+    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_mutated_{mode}
+    folder = os.path.join(gene, f'{gene}_mutated_{mode}')
     os.makedirs(folder, exist_ok=True)
 
     random.seed(42)
     mutated, made = mutate(t, mode)
-    print(f'{made["S"]} substitutions, {made["D"]} deletions, {made["I"]} insertions in {len(t)} nt')
+    print(f'{gene} {mode}: {made["S"]} substitutions, {made["D"]} deletions, {made["I"]} insertions in {len(t)} nt')
 
     for kind in SEED_TYPES:
         output_seed(p, mutated, kind, folder)
@@ -97,3 +89,14 @@ if __name__ == '__main__':
             ref_results = gapped_results(analyze_indels(p, t, kind))
             var_results = gapped_results(rows)
         output_scatter(best_distances(p, ref_results, kind), best_distances(p, var_results, kind), mode, kind, folder)
+
+if __name__ == '__main__':
+    if len(sys.argv) != 4 or sys.argv[3] not in MODES:
+        sys.exit('usage: python mutations.py [miRNAs file] [gene name, reads genes/{gene}.gb] [SNP or indels]')
+
+    try:
+        p, t = read_files(sys.argv[1], sys.argv[2])
+    except (ValueError, OSError) as e:
+        sys.exit(f'Error: {e}')
+
+    run(p, t, sys.argv[2], sys.argv[3])

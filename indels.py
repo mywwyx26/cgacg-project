@@ -223,18 +223,9 @@ def output_matrix(rows_by_kind, p, t, folder, random_seed=None):
         file.write(f'edit distance outside the seed: {r["distance"]}\n')
         file.write(f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n')
 
-if __name__ == '__main__':
-    if len(sys.argv) not in (3, 4):
-        sys.exit('usage: python indels.py [miRNAs file] [sequence file] [random seed (optional)]')
-
-    try:
-        p, t = read_files(sys.argv[1], sys.argv[2])
-        random_seed = int(sys.argv[3]) if len(sys.argv) == 4 else None
-    except (ValueError, OSError) as e:
-        sys.exit(f'Error: {e}')
-
-    gene = os.path.splitext(os.path.basename(sys.argv[2]))[0]
-    folder = f'{gene}_indels'
+def run(p, t, gene, random_seed=None):
+    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_indels
+    folder = os.path.join(gene, f'{gene}_indels')
     os.makedirs(folder, exist_ok=True)
 
     rows_by_kind = {}
@@ -243,3 +234,15 @@ if __name__ == '__main__':
         output_indels(rows_by_kind[kind], kind, folder)
 
     output_matrix(rows_by_kind, p, t, folder, random_seed)
+
+if __name__ == '__main__':
+    if len(sys.argv) not in (3, 4):
+        sys.exit('usage: python indels.py [miRNAs file] [gene name, reads genes/{gene}.gb] [random seed (optional)]')
+
+    try:
+        p, t = read_files(sys.argv[1], sys.argv[2])
+        random_seed = int(sys.argv[3]) if len(sys.argv) == 4 else None
+    except (ValueError, OSError) as e:
+        sys.exit(f'Error: {e}')
+
+    run(p, t, sys.argv[2], random_seed)
