@@ -1,0 +1,20 @@
+SPICE1 seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 151
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 413
+only 7mer-m8: 360
+total matches: 924
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 564
+has 7mer-m8 match (includes 8mer): 511
+has 8mer match: 151
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 464
+with at least one 7mer-m8 match: 428
+with at least one 8mer match: 129
+with no seed match: 1901

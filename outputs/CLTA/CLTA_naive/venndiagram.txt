@@ -1,0 +1,20 @@
+CLTA seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 25
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 57
+only 7mer-m8: 41
+total matches: 123
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 82
+has 7mer-m8 match (includes 8mer): 66
+has 8mer match: 25
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 77
+with at least one 7mer-m8 match: 63
+with at least one 8mer match: 25
+with no seed match: 2493

@@ -1,0 +1,20 @@
+PASK seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 22
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 59
+only 7mer-m8: 75
+total matches: 156
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 81
+has 7mer-m8 match (includes 8mer): 97
+has 8mer match: 22
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 80
+with at least one 7mer-m8 match: 96
+with at least one 8mer match: 22
+with no seed match: 2455

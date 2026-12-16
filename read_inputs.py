@@ -5,6 +5,7 @@ import sys
 VALID = set('ACGU')
 COMP = str.maketrans('ACGU', 'UGCA')
 GENES_DIR = 'genes'   # the sequence files are genes/{gene}.gb, for example genes/TP53.gb
+OUTPUT_DIR = 'outputs'   # everything for a gene goes in outputs/{gene}, for example outputs/TP53
 
 def prepare_inputs(p, t):
     # p: {name: (seed, mature)}, t: 3' UTR. Normalizes, validates, and reverse complements each seed
@@ -53,7 +54,11 @@ def read_sequence(sequence):
             elif line.startswith('ORIGIN'):
                 in_origin = True
             elif line.strip().startswith('CDS '):
-                start = int(line.split('..')[1])
+                try:
+                    start = int(line.split('..')[1])
+                except IndexError as e:
+                    print(f'Error: {e}')
+                    continue
     return ''.join(seq)[start:]
 
 def family_key(family):

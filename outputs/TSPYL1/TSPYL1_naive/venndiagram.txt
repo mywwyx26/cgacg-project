@@ -1,0 +1,20 @@
+TSPYL1 seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 208
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 531
+only 7mer-m8: 558
+total matches: 1297
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 739
+has 7mer-m8 match (includes 8mer): 766
+has 8mer match: 208
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 587
+with at least one 7mer-m8 match: 608
+with at least one 8mer match: 183
+with no seed match: 1707

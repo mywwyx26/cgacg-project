@@ -1,7 +1,7 @@
 import os
 import sys
 import matplotlib.pyplot as plt
-from read_inputs import read_files, read_families, read_targetscan, family_key, COMP
+from read_inputs import read_files, read_families, read_targetscan, family_key, COMP, OUTPUT_DIR
 
 def build_index(t, k):
     index = {}
@@ -323,9 +323,9 @@ def output_targetscan(p, t, gene, families, targetscan, folder):
             file.write(f'{family}\t{kind}\t{conserved}\t{poorly}\t{conserved + poorly}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
 
 def run(p, t, gene, families=None, targetscan=None):
-    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_naive
+    # everything for one gene goes in outputs/{gene}, this part in outputs/{gene}/{gene}_naive
     # families and targetscan are only needed for the TargetScan comparison
-    folder = os.path.join(gene, f'{gene}_naive')
+    folder = os.path.join(OUTPUT_DIR, gene, f'{gene}_naive')
     os.makedirs(folder, exist_ok=True)
 
     for kind in SEED_TYPES:
@@ -338,6 +338,8 @@ def run(p, t, gene, families=None, targetscan=None):
 
     if targetscan is not None:
         output_targetscan(p, t, gene, families, targetscan, folder)
+
+    return {kind: seed_and_extend(p, t, kind) for kind in SEED_TYPES}   # {kind: {name: {offset: matched positions}}}
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3, 4):

@@ -1,0 +1,3 @@
+miRNA	3' UTR seed position	matches outside seed (no bulges)	matches outside seed (bulges)	longest run	edit distance	skipped miRNA nt	skipped UTR nt	matched miRNA positions
+hsa-miR-325-3p	34	1	6	3	20	0	12	[11, 12, 13, 14, 19, 22]
+hsa-miR-1287-5p	7	2	4	2	10	2	0	[9, 12, 15, 16]

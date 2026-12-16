@@ -2,7 +2,7 @@ import os
 import sys
 import random
 import matplotlib.pyplot as plt
-from read_inputs import read_files, COMP
+from read_inputs import read_files, COMP, OUTPUT_DIR
 from seed_and_extend import SEED_TYPES, seed_len, analyze_kmers, seed_and_extend, longest_run
 
 MAX_DEL = 2    # miRNA bulge: up to 2 miRNA nucleotides in a row are skipped
@@ -224,8 +224,8 @@ def output_matrix(rows_by_kind, p, t, folder, random_seed=None):
         file.write(f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n')
 
 def run(p, t, gene, random_seed=None):
-    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_indels
-    folder = os.path.join(gene, f'{gene}_indels')
+    # everything for one gene goes in outputs/{gene}, this part in outputs/{gene}/{gene}_indels
+    folder = os.path.join(OUTPUT_DIR, gene, f'{gene}_indels')
     os.makedirs(folder, exist_ok=True)
 
     rows_by_kind = {}
@@ -234,6 +234,8 @@ def run(p, t, gene, random_seed=None):
         output_indels(rows_by_kind[kind], kind, folder)
 
     output_matrix(rows_by_kind, p, t, folder, random_seed)
+
+    return rows_by_kind
 
 if __name__ == '__main__':
     if len(sys.argv) not in (3, 4):

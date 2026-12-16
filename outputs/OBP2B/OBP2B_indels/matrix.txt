@@ -1,0 +1,30 @@
+miRNA: hsa-miR-3652
+mature sequence (5' to 3'): CGGCUGGAGGUGUGAGGA
+seed type: 7mer-m8, seed starts at 3' UTR position 74
+rules outside the seed: at most 2 miRNA bulges and 2 UTR bulges, up to 2 miRNA nt or 7 UTR nt skipped in each
+
+rows: miRNA (reverse complement) with miRNA position, columns: 3' UTR, both go away from the seed
+number = most matches possible at that cell, * = chosen path, . = not allowed
+down and right = compare two nucleotides, down = skip miRNA, right = skip UTR
+
+           -   C   C   C   A   U   C   C   A   G   G   U   C   C   A   C   C   A   G   G   U   C   C   G   A
+-         0*   0   0   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+C  9       0  1*   1   1   1   1   1   1   1   1   1   1   1   1   1   0   .   .   .   .   .   .   .   .   .
+C 10       0   1  2*   2   2   2   2   2   2   2   2   2   2   2   2   2   1   .   .   .   .   .   .   .   .
+A 11       .   1  2*   2   3   3   3   3   3   3   3   3   3   3   3   3   2   2   .   .   .   .   .   .   .
+C 12       .   1   2  3*   3   3   4   4   3   3   3   3   4   4   3   4   4   2   2   .   .   .   .   .   .
+A 13       .   0   2   3  4*   4   4   4   5   4   4   4   4   4   5   4   4   5   3   2   .   .   .   .   .
+C 14       .   .   2   3  4*   4   5   5   5   5   5   5   5   5   5   6   5   5   5   5   3   .   .   .   .
+U 15       .   .   .   2   4  5*   5   5   5   5   5   6   5   5   5   6   6   5   5   5   6   3   .   .   .
+C 16       .   .   .   .   2   4  6*   6   6   6   6   6   7   6   6   6   7   6   6   6   6   7   4   .   .
+C 17       .   .   .   .   .   3   5  7*  7*  7*  7*   7   7   8   7   7   7   7   7   7   7   7   8   5   .
+U 18       .   .   .   .   .   .   4   5   7   7   7  8*   8   8   8   8   8   8   8   7   8   7   8   8   5
+
+reverse complement  5' U---CCUCACACCUCCAGCCG 3'
+                       |   ||| || ||======= 
+3' UTR              5' UGGACCU-AC-CCUCCAGCCA 3'
+
+= seed, | matched outside the seed, space = mismatch or skipped
+matches outside the seed: 8 (without bulges: 3)
+edit distance outside the seed: 6
+skipped miRNA nt: 2, skipped UTR nt: 3

@@ -1,0 +1,19 @@
+miRNA: hsa-miR-1908-5p
+Seed+m8 (miRNA positions 2-8, 5' to 3'): GGCGGGG
+seed type: 7mer-m8
+mature sequence (5' to 3'): CGGCGGGGACGGCGAUUGGUC
+reverse complement of the mature sequence (5' to 3'): GACCAAUCGCCGUCCCCGCCG
+
+3' UTR positions 65 to 85 (1 is the first nucleotide of the 3' UTR)
+seed matches at positions 78 to 84
+
+reverse complement  5' GACCAAUCGCCGUCCCCGCCG 3'
+                       ||||   | ||  ======= 
+3' UTR              5' GACCGGACACCUGCCCCGCCC 3'
+
+= seed, | matched outside the seed, space = mismatch
+matched miRNA positions outside the seed: [11, 12, 14, 18, 19, 20, 21]
+matches outside the seed: 7 of 14, hamming distance 7
+longest run of consecutive matches: 4
+
+ACGU = [38, 71, 53, 34]

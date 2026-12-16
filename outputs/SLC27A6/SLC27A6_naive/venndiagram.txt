@@ -1,0 +1,20 @@
+SLC27A6 seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 18
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 47
+only 7mer-m8: 34
+total matches: 99
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 65
+has 7mer-m8 match (includes 8mer): 52
+has 8mer match: 18
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 63
+with at least one 7mer-m8 match: 47
+with at least one 8mer match: 17
+with no seed match: 2513

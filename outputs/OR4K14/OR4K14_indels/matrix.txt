@@ -1,0 +1,30 @@
+miRNA: hsa-miR-3652
+mature sequence (5' to 3'): CGGCUGGAGGUGUGAGGA
+seed type: 7mer-m8, seed starts at 3' UTR position 3
+rules outside the seed: at most 2 miRNA bulges and 2 UTR bulges, up to 2 miRNA nt or 7 UTR nt skipped in each
+
+rows: miRNA (reverse complement) with miRNA position, columns: 3' UTR, both go away from the seed
+number = most matches possible at that cell, * = chosen path, . = not allowed
+down and right = compare two nucleotides, down = skip miRNA, right = skip UTR
+
+           -   A   A
+-         0*   0   0
+C  9      0*   0   0
+C 10      0*   0   0
+A 11       .  1*   1
+C 12       .  1*   1
+A 13       .   1  2*
+C 14       .   .   1
+U 15       .   .   .
+C 16       .   .   .
+C 17       .   .   .
+U 18       .   .   .
+
+reverse complement  5' UCCUCACACCUCCAGCCG 3'
+                            | |  ======= 
+3' UTR              5'      A-A--UCCAGCCU 3'
+
+= seed, | matched outside the seed, space = mismatch or skipped
+matches outside the seed: 2 (without bulges: 0)
+edit distance outside the seed: 9
+skipped miRNA nt: 3, skipped UTR nt: 0

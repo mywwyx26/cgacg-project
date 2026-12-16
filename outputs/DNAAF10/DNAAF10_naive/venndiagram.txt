@@ -1,0 +1,20 @@
+DNAAF10 seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 76
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 219
+only 7mer-m8: 258
+total matches: 553
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 295
+has 7mer-m8 match (includes 8mer): 334
+has 8mer match: 76
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 247
+with at least one 7mer-m8 match: 256
+with at least one 8mer match: 63
+with no seed match: 2172

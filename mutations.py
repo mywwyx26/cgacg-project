@@ -3,7 +3,7 @@ import sys
 import random
 from collections import Counter
 import matplotlib.pyplot as plt
-from read_inputs import read_files
+from read_inputs import read_files, OUTPUT_DIR
 from seed_and_extend import SEED_TYPES, seed_len, seed_and_extend, output_seed, output_seed_and_extend
 from indels import analyze_indels, output_indels
 
@@ -68,27 +68,41 @@ def output_scatter(ref_d, var_d, mode, kind, folder):
     fig.savefig(os.path.join(folder, f'scatter_{kind}.svg'))
     plt.close(fig)
 
-def run(p, t, gene, mode):
-    # everything for one gene goes in the {gene} folder, this part in {gene}/{gene}_mutated_{mode}
-    folder = os.path.join(gene, f'{gene}_mutated_{mode}')
+def best_edit_distances(rows):
+    # {name: smallest edit distance outside the seed over that miRNA's seed matches}
+    best = {}
+    for r in rows:
+        best[r['name']] = min(r['distance'], best.get(r['name'], r['distance']))
+    return best
+
+def run(p, t, gene, mode, ref_rows_by_kind=None):
+    # everything for one gene goes in outputs/{gene}, this part in outputs/{gene}/{gene}_mutated_{mode}
+    # ref_rows_by_kind = the result of indels.run for the same p and t, if it is there the reference is not aligned again
+    # returns {kind: (reference, mutated)}, each {name: best distance}: the hamming distance in SNP mode,
+    # the edit distance in indels mode
+    folder = os.path.join(OUTPUT_DIR, gene, f'{gene}_mutated_{mode}')
     os.makedirs(folder, exist_ok=True)
 
     random.seed(42)
     mutated, made = mutate(t, mode)
-    print(f'{gene} {mode}: {made["S"]} substitutions, {made["D"]} deletions, {made["I"]} insertions in {len(t)} nt')
 
+    distances = {}
     for kind in SEED_TYPES:
         output_seed(p, mutated, kind, folder)
         if mode == 'SNP':
             output_seed_and_extend(p, mutated, kind, folder)
-            ref_results = ungapped_results(p, t, kind)
-            var_results = ungapped_results(p, mutated, kind)
+            ref_d = best_distances(p, ungapped_results(p, t, kind), kind)
+            var_d = best_distances(p, ungapped_results(p, mutated, kind), kind)
+            output_scatter(ref_d, var_d, mode, kind, folder)
+            distances[kind] = (ref_d, var_d)
         else:
             rows = analyze_indels(p, mutated, kind)
             output_indels(rows, kind, folder)
-            ref_results = gapped_results(analyze_indels(p, t, kind))
-            var_results = gapped_results(rows)
-        output_scatter(best_distances(p, ref_results, kind), best_distances(p, var_results, kind), mode, kind, folder)
+            ref_rows = ref_rows_by_kind[kind] if ref_rows_by_kind else analyze_indels(p, t, kind)
+            output_scatter(best_distances(p, gapped_results(ref_rows), kind),
+                           best_distances(p, gapped_results(rows), kind), mode, kind, folder)
+            distances[kind] = (best_edit_distances(ref_rows), best_edit_distances(rows))
+    return distances
 
 if __name__ == '__main__':
     if len(sys.argv) != 4 or sys.argv[3] not in MODES:

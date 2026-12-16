@@ -1,0 +1,20 @@
+ITGB5 seed matches, counted per match (a miRNA at one position in the 3' UTR)
+a miRNA that matches in more than one place is counted more than once
+
+Venn diagram regions, every match is in exactly one
+8mer (also has 7mer-A1 and 7mer-m8): 81
+7mer-A1 and 7mer-m8 but not 8mer: 0
+only 7mer-A1: 251
+only 7mer-m8: 289
+total matches: 621
+
+Venn diagram circles
+has 7mer-A1 match (includes 8mer): 332
+has 7mer-m8 match (includes 8mer): 370
+has 8mer match: 81
+
+miRNAs, out of 2606 human miRNAs (these do not add up to 2606 because a miRNA can have several types)
+with at least one 7mer-A1 match: 295
+with at least one 7mer-m8 match: 319
+with at least one 8mer match: 76
+with no seed match: 2089
