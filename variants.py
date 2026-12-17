@@ -16,6 +16,9 @@ import indels
 VARIANT_OUTPUT_DIR = 'variant_outputs'   # everything goes in variant_outputs/{name}/, apart from the normal outputs/
 SITES_ONLY = '_H1'                       # the sites plot only uses the sequences whose name ends with this (haplotype 1)
 BAR_SIZE = 30                            # the comparison plots show this many sequences or miRNAs
+KIND_ORDER = ('8mer', '7mer-m8', '7mer-A1')   # the examples try the seed types in this order
+MAX_TRIED = 300                          # an example search looks at this many miRNAs at most
+PAIR = str.maketrans('ACGU-', 'UGCA-')   # the nucleotide that pairs with a nucleotide (the miRNA under the 3' UTR)
 
 def mean(values):
     return sum(values) / len(values) if values else None
@@ -154,7 +157,8 @@ def seed_sites(p, t, name, kind):
 def corresponding(a, b, position):
     # the position in b that is the same place as a position in a, the two sequences only differ by a few variants
     low, high = max(0, position - 200), min(len(a), position + 200)
-    b_low, b_high = max(0, low - 40), min(len(b), high + 40)
+    margin = abs(len(a) - len(b)) + 40                   # b can have more nucleotides before or after
+    b_low, b_high = max(0, low - margin), min(len(b), high + margin)
     matcher = difflib.SequenceMatcher(None, a[low:high], b[b_low:b_high], autojunk=False)
     i = position - low
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
@@ -183,9 +187,20 @@ def difference_text(a, b, position, length, a_name, b_name, in_b=False):
     return (f'{a_name:<20}5\' {top} 3\'\n{"":<23}{middle}\n{b_name:<20}5\' {bottom} 3\'\n'
             f'(3\' UTR positions {a_low + 1} to {a_high} of {a_name}, {b_low + 1} to {b_high} of {b_name})\n')
 
+UTR_LABEL, MIRNA_LABEL = "3' UTR", 'miRNA'
+
+def duplex(utr, marks, mirna):
+    # the 3' UTR written 5' to 3' with the miRNA under it written 3' to 5', so every miRNA nucleotide is under the nucleotide it pairs with
+    return (f'{UTR_LABEL:<12}5\' {utr} 3\'\n{"":<15}{marks}\n{MIRNA_LABEL:<12}3\' {mirna} 5\'\n')
+
+def seed_wanted(rc, i, kind):
+    # the nucleotide that the seed needs in the 3' UTR where the reverse complement of the miRNA has rc[i]
+    # (the 7mer-A1 and the 8mer ask for an A opposite miRNA position 1, which is the last nucleotide of rc)
+    return 'A' if (kind != '7mer-m8' and i == len(rc) - 1) else rc[i]
+
 def ungapped_text(rc, t, offset, kind):
-    # the miRNA (reverse complement) against t where its seed starts at offset, no bulges
-    # = a seed nucleotide that matches, x = a seed nucleotide that does not match, | a match outside the seed, a space a mismatch,
+    # the miRNA against t where its seed starts at offset, no bulges, the 3' UTR on top and the miRNA under it
+    # = a seed nucleotide that pairs, x = a seed nucleotide that does not pair, | pairs outside the seed, a space does not pair,
     # - = not there, t has already ended
     n = len(rc)
     s = indels.seed_start(n, kind)
@@ -193,37 +208,66 @@ def ungapped_text(rc, t, offset, kind):
     segment = ''.join(t[start + i] if 0 <= start + i < len(t) else '-' for i in range(n))
     marks = ''
     for i in range(n):
-        in_seed = s <= i < s + seed_len(kind)
-        wanted = 'A' if (kind != '7mer-m8' and i == n - 1) else rc[i]       # the seed asks for an A opposite miRNA position 1
         if segment[i] == '-':
             marks += '-'
-        elif in_seed:
-            marks += '=' if segment[i] == wanted else 'x'
+        elif s <= i < s + seed_len(kind):
+            marks += '=' if segment[i] == seed_wanted(rc, i, kind) else 'x'
         else:
             marks += '|' if segment[i] == rc[i] else ' '
-    return (f'{"reverse complement":<20}5\' {rc} 3\'\n{"":<23}{marks}\n{"3\' UTR":<20}5\' {segment} 3\'\n'
-            f'(3\' UTR positions {start + 1} to {start + n}, {len(t)} nt long)\n')
+    return (duplex(segment, marks, rc.translate(PAIR)) +
+            f'(3\' UTR positions {start + 1} to {start + n} of {len(t)} nt, the seed is at {offset + 1} to {offset + seed_len(kind)})\n')
+
+def gapped_text(r, t, offset, kind):
+    # the same with bulges allowed, r = indels.align_match for the seed that starts at offset, - = skipped on the other strand
+    rc, s, q, x = r['rc'], r['s'], r['q'], r['x']
+    columns = []                                         # (reverse complement of the miRNA, mark, 3' UTR) from the seed outward
+    i = j = 0
+    for move, pi, pj in r['path']:
+        if move == 'M':
+            columns.append((q[pi], '|' if q[pi] == x[pj] else ' ', x[pj]))
+            i, j = pi + 1, pj + 1
+        elif move == 'D':
+            columns.append((q[pi], ' ', '-'))
+            i = pi + 1
+        else:
+            columns.append(('-', ' ', x[pj]))
+            j = pj + 1
+    while i < len(q):                                    # what is left of the miRNA does not pair with anything
+        columns.append((q[i], ' ', x[j] if j < len(x) else '-'))
+        i += 1
+        j += 1
+    columns.reverse()
+    for m in range(len(rc) - s):                         # the seed and what is after it
+        pos = offset + m
+        utr = t[pos] if pos < len(t) else '-'
+        if m < seed_len(kind):
+            mark = '=' if utr == seed_wanted(rc, s + m, kind) else 'x'
+        else:
+            mark = '|' if utr == rc[s + m] else ' '
+        columns.append((rc[s + m], mark, utr))
+    rcs, marks, utrs = (''.join(column) for column in zip(*columns))
+    return duplex(utrs, marks, rcs.translate(PAIR))
+
+def seed_mismatches(rc, t, offset, kind):
+    # how many nucleotides of the seed (starting at offset) are not what the seed needs, None if t ends before the end of the seed
+    s = indels.seed_start(len(rc), kind)
+    start = offset - s
+    if offset < 0 or offset + seed_len(kind) > len(t):
+        return None
+    return sum(t[start + i] != seed_wanted(rc, i, kind) for i in range(s, s + seed_len(kind)))
 
 def why_text(rc, t, offset, kind, name):
     # in words, why the seed of the miRNA does not match in t at offset (the place of the seed in the other sequence)
-    n = len(rc)
-    s = indels.seed_start(n, kind)
+    s = indels.seed_start(len(rc), kind)
     k = seed_len(kind)
     start = offset - s
     first, last = offset + 1, offset + k                                    # the seed, 3' UTR positions, first nucleotide = 1
-    gone = [i for i in range(s, s + k) if not 0 <= start + i < len(t)]
-    if gone:
-        covered = k - len(gone)
-        where = (f'only the first {covered} of the {k} seed nucleotides are in the sequence' if covered
-                 else f'none of the {k} seed nucleotides is in the sequence')
-        return (f'the 3\' UTR of {name} is {len(t)} nt long and ends before the seed would be (positions {first} to {last}), '
-                f'{where}')
     wrong = []
     for i in range(s, s + k):
-        wanted = 'A' if (kind != '7mer-m8' and i == n - 1) else rc[i]
+        wanted = seed_wanted(rc, i, kind)
         if t[start + i] != wanted:
             wrong.append(f'position {start + i + 1} is {t[start + i]} and the seed needs {wanted}')
-    return f'in {name} the seed (positions {first} to {last}) has {len(wrong)} nucleotide(s) that do not match: ' + ', '.join(wrong)
+    return f'in {name} the seed (positions {first} to {last}) has {len(wrong)} nucleotide(s) that do not pair: ' + ', '.join(wrong)
 
 def best_alignment(p, t, name, kind):
     # (seed offset, alignment with bulges) of the seed match of this miRNA with the smallest edit distance
@@ -234,74 +278,106 @@ def best_alignment(p, t, name, kind):
             best = (offset, r)
     return best
 
-def output_examples(p, sequences, summaries, baseline):
-    # writes variant_outputs/examples.txt: one miRNA where a variant changes the seed match (gained or lost) and one where the
-    # seed matches in both and only the edit distance is different, with the sequences, the first one that is found
-    # (8mer first, then 7mer-m8, then 7mer-A1) in the first variant that has one
+def find_seed_example(p, sequences, summaries, baseline):
+    # a miRNA with a seed match in only one of the sequences (the baseline and a variant) where the other sequence has the whole place of
+    # the seed and some nucleotides of it are different: a real variant in the seed, and not a sequence that just ends before the seed
+    # the one with the fewest different seed nucleotides (so the easiest to read) is taken, then the strongest seed type
     base = summaries[baseline]
-    seed_example = edit_example = None
+    best, tried = None, 0
     for name, summary in summaries.items():
         if name == baseline:
             continue
-        for kind in ('8mer', '7mer-m8', '7mer-A1'):
+        for order, kind in enumerate(KIND_ORDER):
             now, before = summary[kind], base[kind]
-            if seed_example is None:
-                different = sorted(set(now['matches']) ^ set(before['matches']))
-                if different:
-                    seed_example = (name, kind, different[0])
-            if edit_example is None:
-                same_seed = sorted(m for m in set(now['matches']) & set(before['matches'])
-                                   if now['matches'][m] == before['matches'][m] and now['best_edit'][m] != before['best_edit'][m])
-                if same_seed:
-                    edit_example = (name, kind, same_seed[0])
+            for mirna in sorted(set(now['matches']) ^ set(before['matches'])):
+                gained = mirna in now['matches']                    # the variant has the seed match, the baseline does not
+                has, lacks = (name, baseline) if gained else (baseline, name)
+                rc = p[mirna][1].translate(COMP)[::-1]
+                offset = seed_sites(p, sequences[has], mirna, kind)[0]
+                other = corresponding(sequences[has], sequences[lacks], offset)
+                wrong = seed_mismatches(rc, sequences[lacks], other, kind)
+                if not wrong:                                       # None = the sequence ends before the seed, 0 = it matches
+                    continue
+                tried += 1
+                if best is None or (wrong, order) < best[0]:
+                    best = ((wrong, order), name, kind, mirna, gained, has, lacks, offset, other)
+                if best[0] == (1, 0) or tried >= MAX_TRIED:
+                    return best[1:]
+    return best[1:] if best else None
 
+def find_edit_example(p, sequences, summaries, baseline):
+    # a miRNA with the same number of seed matches in the baseline and a variant and a different smallest edit distance,
+    # the places of the miRNA are completely inside both sequences and the sequences are different there
+    base = summaries[baseline]
+    tried = 0
+    for name, summary in summaries.items():
+        if name == baseline:
+            continue
+        for kind in KIND_ORDER:
+            now, before = summary[kind], base[kind]
+            for mirna in sorted(m for m in set(now['matches']) & set(before['matches'])
+                                if now['matches'][m] == before['matches'][m] and now['best_edit'][m] != before['best_edit'][m]):
+                tried += 1
+                if tried > MAX_TRIED:
+                    return None
+                n = len(p[mirna][1])
+                s = indels.seed_start(n, kind)
+                offset_base, r_base = best_alignment(p, sequences[baseline], mirna, kind)
+                offset_var, r_var = best_alignment(p, sequences[name], mirna, kind)
+                start_base, start_var = offset_base - s, offset_var - s
+                if min(start_base, start_var) < 20 or offset_base + n > len(sequences[baseline]) or offset_var + n > len(sequences[name]):
+                    continue                                        # too close to the end of a sequence
+                region_base = sequences[baseline][start_base - 20:start_base + n + 20]
+                region_var = sequences[name][start_var - 20:start_var + n + 20]
+                if region_base != region_var:                       # there is a variant where the miRNA pairs
+                    return name, kind, mirna, offset_base, r_base, offset_var, r_var
+    return None
+
+def output_examples(p, sequences, summaries, baseline):
+    # writes variant_outputs/examples.txt: one miRNA where a variant changes the seed match (gained or lost) and one where the
+    # seed matches in both and only the edit distance is different, with the sequences
     def header(variant, kind, mirna):
-        site = p[mirna][0]
         return (f'miRNA: {mirna}\nmature sequence (5\' to 3\'): {p[mirna][1]}\n'
-                f'reverse complement (what it pairs with in the 3\' UTR, 5\' to 3\'): {p[mirna][1].translate(COMP)[::-1]}\n'
-                f'seed type: {kind}, the seed needs {kmer_of(site, kind)} in the 3\' UTR\n'
+                f'seed type: {kind}, the seed needs {kmer_of(p[mirna][0], kind)} in the 3\' UTR (5\' to 3\')\n'
                 f'compared: {baseline} (baseline) and {variant}\n')
 
     with open(os.path.join(VARIANT_OUTPUT_DIR, 'examples.txt'), 'w') as file:
-        file.write('= seed nucleotide that matches, x = seed nucleotide that does not match, | matched outside the seed,\n')
-        file.write('space = mismatch or skipped, - = not there (the 3\' UTR has ended, or only to line the sequences up), * = where the sequences are different\n\n')
+        file.write('3\' UTR = the sequence of the 3\' UTR, 5\' to 3\'. miRNA = the miRNA, 3\' to 5\', every miRNA nucleotide is under\n')
+        file.write('the 3\' UTR nucleotide it pairs with (A-U, G-C). The marks between them are\n')
+        file.write('  = seed nucleotide that pairs, x = seed nucleotide that does not pair, | pairs outside the seed, space = does not pair,\n')
+        file.write('  - = not there (the sequence has ended, or only to line things up), * = where the two 3\' UTR sequences are different\n\n')
 
         file.write('EXAMPLE 1: a variant changes the seed match\n\n')
-        if seed_example is None:
-            file.write('no miRNA has a different seed match in any variant\n\n')
+        example = find_seed_example(p, sequences, summaries, baseline)
+        if example is None:
+            file.write('no miRNA has a seed match in only one sequence with a variant in the seed\n\n')
         else:
-            variant, kind, mirna = seed_example
-            gained = mirna in summaries[variant][kind]['matches']       # the variant has the seed match, the baseline does not
-            has, lacks = (variant, baseline) if gained else (baseline, variant)
+            variant, kind, mirna, gained, has, lacks, offset, other = example
             rc = p[mirna][1].translate(COMP)[::-1]
-            offset = seed_sites(p, sequences[has], mirna, kind)[0]
-            other = corresponding(sequences[has], sequences[lacks], offset)
             file.write(header(variant, kind, mirna))
-            file.write(f'result: the seed matches in {has} and not in {lacks} ({"gained" if gained else "lost"} in {variant})\n')
+            file.write(f'result: the seed pairs in {has} and not in {lacks} ({"gained" if gained else "lost"} in {variant})\n')
             file.write(f'why: {why_text(rc, sequences[lacks], other, kind, lacks)}\n\n')
-            file.write('the sequences around the seed\n')
+            file.write('the two 3\' UTR sequences around the seed\n')
             file.write(difference_text(sequences[baseline], sequences[variant], offset, seed_len(kind), baseline, variant,
                                        in_b=gained) + '\n')
-            file.write(f'{has}, the seed matches\n' + ungapped_text(rc, sequences[has], offset, kind) + '\n')
-            file.write(f'{lacks}, the seed does not match\n' + ungapped_text(rc, sequences[lacks], other, kind) + '\n')
+            file.write(f'{has}: the seed pairs\n' + ungapped_text(rc, sequences[has], offset, kind) + '\n')
+            file.write(f'{lacks}: the seed does not pair, the same place\n' + ungapped_text(rc, sequences[lacks], other, kind) + '\n')
 
-        file.write('EXAMPLE 2: the seed matches in both, the edit distance is different\n\n')
-        if edit_example is None:
-            file.write('no miRNA has the same seed match in a variant and a different edit distance\n')
+        file.write('EXAMPLE 2: the seed pairs in both, the edit distance is different\n\n')
+        example = find_edit_example(p, sequences, summaries, baseline)
+        if example is None:
+            file.write('no miRNA has the same seed match in a variant and a different edit distance with a variant where it pairs\n')
         else:
-            variant, kind, mirna = edit_example
+            variant, kind, mirna, offset_base, r_base, offset_var, r_var = example
             file.write(header(variant, kind, mirna))
-            offset_base, r_base = best_alignment(p, sequences[baseline], mirna, kind)
-            offset_var, r_var = best_alignment(p, sequences[variant], mirna, kind)
             file.write(f'result: edit distance outside the seed {r_base["distance"]} in {baseline} and {r_var["distance"]} in {variant}\n\n')
-            file.write('the sequences around the seed\n')
+            file.write('the two 3\' UTR sequences around the seed\n')
             file.write(difference_text(sequences[baseline], sequences[variant], offset_base, seed_len(kind), baseline, variant) + '\n')
-            for name, t, offset, r in ((baseline, sequences[baseline], offset_base, r_base), (variant, sequences[variant], offset_var, r_var)):
-                r['offset'] = offset
-                file.write(f'{name}, seed at 3\' UTR positions {offset + 1} to {offset + seed_len(kind)}, with bulges allowed\n')
-                file.write(indels.alignment_text(r, t, kind))
-                file.write(f'matches outside the seed: {len(r["locs"])}, edit distance: {r["distance"]}, '
-                           f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n\n')
+            for name, offset, r in ((baseline, offset_base, r_base), (variant, offset_var, r_var)):
+                file.write(f'{name}: seed at 3\' UTR positions {offset + 1} to {offset + seed_len(kind)}, with bulges allowed\n')
+                file.write(gapped_text(r, sequences[name], offset, kind))
+                file.write(f'pairs outside the seed: {len(r["locs"])}, edit distance: {r["distance"]}, '
+                           f'skipped miRNA nt: {r["bulged_mirna"]}, skipped 3\' UTR nt: {r["bulged_utr"]}\n\n')
     print('examples.txt')
 
 def read_fasta(path):
@@ -359,7 +435,7 @@ def read_all_fasta(paths):
 if __name__ == '__main__':
     start = time.perf_counter()
 
-    # python variants.py miR_Family_Info.txt ref_tp53_3utr.fa HG00096_H1.fa HG00096_H2.fa --reference TP53 --minus-strand
+    # python variants.py miR_Family_Info.txt ref_tp53_3utr.fa HG00096_H1.fa HG00096_H2.fa --reference TP53 --minus-strand --trim-to-reference
     parser = argparse.ArgumentParser(description='the seed and extend and indels analyses for every sequence in the FASTA files, '
                                                  f'in {VARIANT_OUTPUT_DIR}/')
     parser.add_argument('mirnas', help='miRNAs file')
@@ -367,6 +443,9 @@ if __name__ == '__main__':
                                                  'in the direction of the mRNA, each is named after its file (HG00096_H1.fa -> HG00096_H1)')
     parser.add_argument('--reference', help=f'gene name, also runs the normal {GENES_DIR}/{{gene}}.gb here, so it can be compared with the variants')
     parser.add_argument('--minus-strand', action='store_true', help='the sequences are from the genome of a minus strand gene (like TP53), reverse complement them first')
+    parser.add_argument('--trim-to-reference', action='store_true',
+                        help='cut the ends of the sequences that are not in the reference (needs --reference), for FASTA files that '
+                             'were taken from the genome a little longer than the 3\' UTR of the mRNA')
     parser.add_argument('--limit', type=int, help='only the first N sequences')
     args = parser.parse_args()
 
@@ -389,6 +468,24 @@ if __name__ == '__main__':
                 sequences[name] = prepare_inputs({}, sequence)[1]   # only makes it upper case, U instead of T and checks it
             if args.minus_strand:
                 sequences[name] = sequences[name][::-1].translate(COMP)
+        if args.trim_to_reference and not args.reference:
+            raise ValueError('--trim-to-reference needs --reference')
+        if args.reference:
+            # the sequences from the genome can have nucleotides before and after the 3' UTR of the reference (the mRNA),
+            # a seed that only matches there is not a variant
+            reference = sequences[args.reference]
+            for name in sequences:
+                if name == args.reference:
+                    continue
+                t = sequences[name]
+                low, high = corresponding(reference, t, 0), corresponding(reference, t, len(reference) - 1) + 1
+                if args.trim_to_reference:
+                    sequences[name] = t[low:high]
+                    if (low, high) != (0, len(t)):
+                        print(f'{name}: trimmed to the reference, {low} nt at the start and {len(t) - high} nt at the end removed')
+                elif low > 2 or len(t) - high > 2:
+                    print(f'warning: {name} has {low} nt before and {len(t) - high} nt after the 3\' UTR of {args.reference}, '
+                          'seed matches there are not in the mRNA, use --trim-to-reference')
     except (ValueError, OSError) as e:
         sys.exit(f'Error: {e}')
 
