@@ -1,5 +1,5 @@
 = seed nucleotide that matches, x = seed nucleotide that does not match, | matched outside the seed,
-space = mismatch or skipped, - = not there (only to line the sequences up), * = where the sequences are different
+space = mismatch or skipped, - = not there (the 3' UTR has ended, or only to line the sequences up), * = where the sequences are different
 
 EXAMPLE 1: a variant changes the seed match
 
@@ -9,24 +9,25 @@ reverse complement (what it pairs with in the 3' UTR, 5' to 3'): CAGGGCCCCGCUUUU
 seed type: 7mer-m8, the seed needs CCUGUGU in the 3' UTR
 compared: TP53 (baseline) and ref_tp53_3utr
 result: the seed matches in ref_tp53_3utr and not in TP53 (gained in ref_tp53_3utr)
+why: the 3' UTR of TP53 is 1188 nt long and ends before the seed would be (positions 1189 to 1195), none of the 7 seed nucleotides is in the sequence
 
 the sequences around the seed
-TP53                5' CUCUUAUUUUACAAUAAAACUUUGCUGCCA 3'
-                       ||||||||||||||||||||||||||||||
-ref_tp53_3utr       5' CUCUUAUUUUACAAUAAAACUUUGCUGCCA 3'
-(3' UTR positions 1159 to 1188 of TP53, 1159 to 1188 of ref_tp53_3utr)
+TP53                5' CUCUUAUUUUACAAUAAAACUUUGCUGCCA------------------- 3'
+                       ||||||||||||||||||||||||||||||*******************
+ref_tp53_3utr       5' CUCUUAUUUUACAAUAAAACUUUGCUGCCACCUGUGUGUCUGAGGGGUG 3'
+(3' UTR positions 1159 to 1188 of TP53, 1159 to 1207 of ref_tp53_3utr)
 
 ref_tp53_3utr, the seed matches
 reverse complement  5' CAGGGCCCCGCUUUUCCUGUGUG 3'
                         |             =======|
 3' UTR              5' AAAACUUUGCUGCCACCUGUGUG 3'
-(3' UTR positions 1174 to 1196)
+(3' UTR positions 1174 to 1196, 1207 nt long)
 
 TP53, the seed does not match
 reverse complement  5' CAGGGCCCCGCUUUUCCUGUGUG 3'
-                        |             xxxxxxx 
-3' UTR              5' AAAACUUUGCUGCCA         3'
-(3' UTR positions 1174 to 1196)
+                        |             --------
+3' UTR              5' AAAACUUUGCUGCCA-------- 3'
+(3' UTR positions 1174 to 1196, 1188 nt long)
 
 EXAMPLE 2: the seed matches in both, the edit distance is different
 
