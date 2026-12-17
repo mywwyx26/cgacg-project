@@ -1,12 +1,15 @@
 import argparse
 import csv
+import difflib
+from collections import Counter
 import os
 import re
 import sys
 import time
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 from read_inputs import GENES_DIR, COMP, read_files, read_mirnas, prepare_inputs
-from seed_and_extend import SEED_TYPES, seed_len
+from seed_and_extend import SEED_TYPES, seed_len, kmer_of, analyze_kmers
 import seed_and_extend
 import indels
 
@@ -50,10 +53,12 @@ def output_comparison(summaries, baseline):
     #   comparison_summary.csv       a row for every sequence and seed type
     #   comparison_by_sequence.svg   the BAR_SIZE sequences with the most differences, how many miRNAs are gained, lost and changed
     #   comparison_by_mirna.svg      the BAR_SIZE miRNAs that are different in the most sequences, in how many sequences
+    #   comparison_sites.svg         for every miRNA the number of seed matches (sites) in the baseline against the variant
     base = summaries[baseline]
     summary_rows = []
     per_sequence = {}   # {sequence: {seed type: (gained, lost, changed)}}
     per_mirna = {}      # {seed type: {miRNA: [gained, lost, changed]}}, in how many sequences
+    sites = {kind: Counter() for kind in SEED_TYPES}   # {seed type: {(sites in the baseline, sites in the variant): number of miRNAs}}
     for name, summary in summaries.items():
         for kind in SEED_TYPES:
             now, before = summary[kind], base[kind]
@@ -67,6 +72,8 @@ def output_comparison(summaries, baseline):
                                  None if name == baseline else len(changed)])
             if name != baseline:
                 per_sequence.setdefault(name, {})[kind] = (len(gained), len(lost), len(changed))
+                for mirna in set(now['matches']) | set(before['matches']):   # a miRNA with no site in both is left out
+                    sites[kind][(before['matches'].get(mirna, 0), now['matches'].get(mirna, 0))] += 1
                 counts = per_mirna.setdefault(kind, {})
                 for column, mirnas in enumerate((gained, lost, changed)):
                     for mirna in mirnas:
@@ -110,6 +117,160 @@ def output_comparison(summaries, baseline):
     fig.tight_layout()
     fig.savefig(os.path.join(VARIANT_OUTPUT_DIR, 'comparison_by_mirna.svg'))
     plt.close(fig)
+
+    # sites of a miRNA in the baseline against the variant, all the variants together, a point on the line = the same number of sites
+    # the number next to a point is how many miRNAs (of every variant) it is, gained is on the left edge and lost on the bottom
+    fig, axes = plt.subplots(1, len(SEED_TYPES), figsize=(15, 6))
+    for ax, kind in zip(axes, SEED_TYPES):
+        points = sites[kind]
+        if points:
+            x, y = zip(*points)
+            most = max(points.values())
+            ax.scatter(x, y, s=[20 + 400 * (c / most) ** 0.5 for c in points.values()], color='tab:blue', alpha=0.6)
+            for point, c in points.items():
+                ax.annotate(str(c), point, xytext=(7, 7), textcoords='offset points', fontsize=8)
+            top = max(x + y) + 0.5
+            ax.plot([-0.5, top], [-0.5, top], '--', color='gray', linewidth=1)   # on this line = unchanged
+            ax.set_xlim(-0.5, top)
+            ax.set_ylim(-0.5, top)
+            ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+            ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+        ax.set_box_aspect(1)                             # square, the same scale on both axes (the limits are the same)
+        ax.set_title(kind)
+        ax.set_xlabel(f'number of sites in {baseline}')
+        ax.set_ylabel('number of sites in the variant')
+    fig.suptitle(f'sites of each miRNA, {baseline} against {len(per_sequence)} variants (miRNAs without a site in both are left out)')
+    fig.tight_layout()
+    fig.savefig(os.path.join(VARIANT_OUTPUT_DIR, 'comparison_sites.svg'))
+    plt.close(fig)
+
+def seed_sites(p, t, name, kind):
+    # where the seed of one miRNA matches in t (offsets, first nucleotide = 0)
+    return sorted(analyze_kmers({name: p[name]}, t, kind)[0][name])
+
+def corresponding(a, b, position):
+    # the position in b that is the same place as a position in a, the two sequences only differ by a few variants
+    low, high = max(0, position - 200), min(len(a), position + 200)
+    b_low, b_high = max(0, low - 40), min(len(b), high + 40)
+    matcher = difflib.SequenceMatcher(None, a[low:high], b[b_low:b_high], autojunk=False)
+    i = position - low
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if i1 <= i < i2:
+            if tag == 'equal':
+                return b_low + j1 + (i - i1)
+            return b_low + j1 + min(i - i1, max(j2 - j1 - 1, 0))
+    return position
+
+def difference_text(a, b, position, length, a_name, b_name):
+    # the two sequences around position (30 nucleotides on both sides), the variants are marked with *, - = not there
+    a_low, a_high = max(0, position - 30), min(len(a), position + length + 30)
+    b_low, b_high = corresponding(a, b, a_low), corresponding(a, b, a_high - 1) + 1
+    top = middle = bottom = ''
+    matcher = difflib.SequenceMatcher(None, a[a_low:a_high], b[b_low:b_high], autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        x, y = a[a_low:a_high][i1:i2], b[b_low:b_high][j1:j2]
+        width = max(len(x), len(y))
+        top, bottom = top + x.ljust(width, '-'), bottom + y.ljust(width, '-')
+        middle += ('|' if tag == 'equal' else '*') * width
+    return (f'{a_name:<20}5\' {top} 3\'\n{"":<23}{middle}\n{b_name:<20}5\' {bottom} 3\'\n'
+            f'(3\' UTR positions {a_low + 1} to {a_high} of {a_name}, {b_low + 1} to {b_high} of {b_name})\n')
+
+def ungapped_text(rc, t, offset, kind):
+    # the miRNA (reverse complement) against t where its seed starts at offset, no bulges
+    # = a seed nucleotide that matches, x = a seed nucleotide that does not match, | a match outside the seed, a space a mismatch
+    n = len(rc)
+    s = indels.seed_start(n, kind)
+    start = offset - s
+    segment = ''.join(t[start + i] if 0 <= start + i < len(t) else ' ' for i in range(n))
+    marks = ''
+    for i in range(n):
+        in_seed = s <= i < s + seed_len(kind)
+        wanted = 'A' if (kind != '7mer-m8' and i == n - 1) else rc[i]       # the seed asks for an A opposite miRNA position 1
+        if in_seed:
+            marks += '=' if segment[i] == wanted else 'x'
+        else:
+            marks += '|' if segment[i] == rc[i] else ' '
+    return (f'{"reverse complement":<20}5\' {rc} 3\'\n{"":<23}{marks}\n{"3\' UTR":<20}5\' {segment} 3\'\n'
+            f'(3\' UTR positions {start + 1} to {start + n})\n')
+
+def best_alignment(p, t, name, kind):
+    # (seed offset, alignment with bulges) of the seed match of this miRNA with the smallest edit distance
+    best = None
+    for offset in seed_sites(p, t, name, kind):
+        r = indels.align_match(p[name][1], t, offset, kind)
+        if best is None or r['distance'] < best[1]['distance']:
+            best = (offset, r)
+    return best
+
+def output_examples(p, sequences, summaries, baseline):
+    # writes variant_outputs/examples.txt: one miRNA where a variant changes the seed match (gained or lost) and one where the
+    # seed matches in both and only the edit distance is different, with the sequences, the first one that is found
+    # (8mer first, then 7mer-m8, then 7mer-A1) in the first variant that has one
+    base = summaries[baseline]
+    seed_example = edit_example = None
+    for name, summary in summaries.items():
+        if name == baseline:
+            continue
+        for kind in ('8mer', '7mer-m8', '7mer-A1'):
+            now, before = summary[kind], base[kind]
+            if seed_example is None:
+                different = sorted(set(now['matches']) ^ set(before['matches']))
+                if different:
+                    seed_example = (name, kind, different[0])
+            if edit_example is None:
+                same_seed = sorted(m for m in set(now['matches']) & set(before['matches'])
+                                   if now['matches'][m] == before['matches'][m] and now['best_edit'][m] != before['best_edit'][m])
+                if same_seed:
+                    edit_example = (name, kind, same_seed[0])
+
+    def header(variant, kind, mirna):
+        site = p[mirna][0]
+        return (f'miRNA: {mirna}\nmature sequence (5\' to 3\'): {p[mirna][1]}\n'
+                f'reverse complement (what it pairs with in the 3\' UTR, 5\' to 3\'): {p[mirna][1].translate(COMP)[::-1]}\n'
+                f'seed type: {kind}, the seed needs {kmer_of(site, kind)} in the 3\' UTR\n'
+                f'compared: {baseline} (baseline) and {variant}\n')
+
+    with open(os.path.join(VARIANT_OUTPUT_DIR, 'examples.txt'), 'w') as file:
+        file.write('= seed nucleotide that matches, x = seed nucleotide that does not match, | matched outside the seed,\n')
+        file.write('space = mismatch or skipped, - = not there (only to line the sequences up), * = where the sequences are different\n\n')
+
+        file.write('EXAMPLE 1: a variant changes the seed match\n\n')
+        if seed_example is None:
+            file.write('no miRNA has a different seed match in any variant\n\n')
+        else:
+            variant, kind, mirna = seed_example
+            gained = mirna in summaries[variant][kind]['matches']       # the variant has the seed match, the baseline does not
+            has, lacks = (variant, baseline) if gained else (baseline, variant)
+            rc = p[mirna][1].translate(COMP)[::-1]
+            offset = seed_sites(p, sequences[has], mirna, kind)[0]
+            other = corresponding(sequences[has], sequences[lacks], offset)
+            file.write(header(variant, kind, mirna))
+            file.write(f'result: the seed matches in {has} and not in {lacks} (gained in {variant})\n\n' if gained else
+                       f'result: the seed matches in {has} and not in {lacks} (lost in {variant})\n\n')
+            file.write('the sequences around the seed\n')
+            file.write(difference_text(sequences[baseline], sequences[variant], offset if not gained else other, seed_len(kind),
+                                       baseline, variant) + '\n')
+            file.write(f'{has}, the seed matches\n' + ungapped_text(rc, sequences[has], offset, kind) + '\n')
+            file.write(f'{lacks}, the seed does not match\n' + ungapped_text(rc, sequences[lacks], other, kind) + '\n')
+
+        file.write('EXAMPLE 2: the seed matches in both, the edit distance is different\n\n')
+        if edit_example is None:
+            file.write('no miRNA has the same seed match in a variant and a different edit distance\n')
+        else:
+            variant, kind, mirna = edit_example
+            file.write(header(variant, kind, mirna))
+            offset_base, r_base = best_alignment(p, sequences[baseline], mirna, kind)
+            offset_var, r_var = best_alignment(p, sequences[variant], mirna, kind)
+            file.write(f'result: edit distance outside the seed {r_base["distance"]} in {baseline} and {r_var["distance"]} in {variant}\n\n')
+            file.write('the sequences around the seed\n')
+            file.write(difference_text(sequences[baseline], sequences[variant], offset_base, seed_len(kind), baseline, variant) + '\n')
+            for name, t, offset, r in ((baseline, sequences[baseline], offset_base, r_base), (variant, sequences[variant], offset_var, r_var)):
+                r['offset'] = offset
+                file.write(f'{name}, seed at 3\' UTR positions {offset + 1} to {offset + seed_len(kind)}, with bulges allowed\n')
+                file.write(indels.alignment_text(r, t, kind))
+                file.write(f'matches outside the seed: {len(r["locs"])}, edit distance: {r["distance"]}, '
+                           f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n\n')
+    print('examples.txt')
 
 def read_fasta(path):
     # {name: sequence}, the name is the first word of the > line, made safe for a folder name
@@ -214,6 +375,7 @@ if __name__ == '__main__':
     baseline = next(iter(sequences))                  # the reference if there is one, else the first sequence
     if baseline in summaries:
         output_comparison(summaries, baseline)
+        output_examples(p, sequences, summaries, baseline)
     else:
         print(f'no comparison: {baseline} failed')
 

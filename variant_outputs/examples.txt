@@ -1,0 +1,57 @@
+= seed nucleotide that matches, x = seed nucleotide that does not match, | matched outside the seed,
+space = mismatch or skipped, - = not there (only to line the sequences up), * = where the sequences are different
+
+EXAMPLE 1: a variant changes the seed match
+
+miRNA: hsa-miR-6768-5p
+mature sequence (5' to 3'): CACACAGGAAAAGCGGGGCCCUG
+reverse complement (what it pairs with in the 3' UTR, 5' to 3'): CAGGGCCCCGCUUUUCCUGUGUG
+seed type: 7mer-m8, the seed needs CCUGUGU in the 3' UTR
+compared: TP53 (baseline) and ref_tp53_3utr
+result: the seed matches in ref_tp53_3utr and not in TP53 (gained in ref_tp53_3utr)
+
+the sequences around the seed
+TP53                5' CUCUUAUUUUACAAUAAAACUUUGCUGCCA 3'
+                       ||||||||||||||||||||||||||||||
+ref_tp53_3utr       5' CUCUUAUUUUACAAUAAAACUUUGCUGCCA 3'
+(3' UTR positions 1159 to 1188 of TP53, 1159 to 1188 of ref_tp53_3utr)
+
+ref_tp53_3utr, the seed matches
+reverse complement  5' CAGGGCCCCGCUUUUCCUGUGUG 3'
+                        |             =======|
+3' UTR              5' AAAACUUUGCUGCCACCUGUGUG 3'
+(3' UTR positions 1174 to 1196)
+
+TP53, the seed does not match
+reverse complement  5' CAGGGCCCCGCUUUUCCUGUGUG 3'
+                        |             xxxxxxx 
+3' UTR              5' AAAACUUUGCUGCCA         3'
+(3' UTR positions 1174 to 1196)
+
+EXAMPLE 2: the seed matches in both, the edit distance is different
+
+miRNA: hsa-miR-3130-5p
+mature sequence (5' to 3'): UACCCAGUCUCCGGUGCAGCC
+reverse complement (what it pairs with in the 3' UTR, 5' to 3'): GGCUGCACCGGAGACUGGGUA
+seed type: 7mer-m8, the seed needs ACUGGGU in the 3' UTR
+compared: TP53 (baseline) and HG00096_H1
+result: edit distance outside the seed 10 in TP53 and 9 in HG00096_H1
+
+the sequences around the seed
+TP53                5' UUUUUUUUUUUUUUUUUCUUUUUCUUUGAGACUGGGUCUCGCUUUGUUGCCCAGGCUGGAGUGGAGU 3'
+                       |||||||||||||||||*|||||||||||||||||||||||||||||||||||||||||||||||||
+HG00096_H1          5' UUUUUUUUUUUUUUUUUUUUUUUCUUUGAGACUGGGUCUCGCUUUGUUGCCCAGGCUGGAGUGGAGU 3'
+(3' UTR positions 756 to 822 of TP53, 756 to 822 of HG00096_H1)
+
+TP53, seed at 3' UTR positions 786 to 792, with bulges allowed
+reverse complement  5' GGCUGCACCG--GAGACUGGGUA 3'
+                         ||    |   |||======= 
+3' UTR              5' UUCUUUUUCUUUGAGACUGGGUC 3'
+matches outside the seed: 6, edit distance: 10, skipped miRNA nt: 0, skipped UTR nt: 2
+
+HG00096_H1, seed at 3' UTR positions 786 to 792, with bulges allowed
+reverse complement  5' GGCUGCACCGGAGACUGGGUA 3'
+                          | |   | ||======= 
+3' UTR              5' UUUUUCUUUG-AGACUGGGUC 3'
+matches outside the seed: 5, edit distance: 9, skipped miRNA nt: 1, skipped UTR nt: 0
+
