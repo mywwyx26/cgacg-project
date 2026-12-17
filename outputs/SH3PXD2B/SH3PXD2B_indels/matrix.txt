@@ -1,34 +1,34 @@
-miRNA: hsa-miR-146a-3p
-mature sequence (5' to 3'): CCUCUGAAAUUCAGUUCUUCAG
-seed type: 7mer-m8, seed starts at 3' UTR position 4116
+miRNA: hsa-miR-6824-3p
+mature sequence (5' to 3'): UCUCUGGUCUUGCCACCCCAG
+seed type: 7mer-A1, seed starts at 3' UTR position 1687
 rules outside the seed: at most 2 miRNA bulges and 2 UTR bulges, up to 2 miRNA nt or 7 UTR nt skipped in each
 
 rows: miRNA (reverse complement) with miRNA position, columns: 3' UTR, both go away from the seed
 number = most matches possible at that cell, * = chosen path, . = not allowed
 down and right = compare two nucleotides, down = skip miRNA, right = skip UTR
 
-           -   C   C   U   C   C   A   G   G   U   A   C   U   C   G   U   C   C   G   U   U   C   C   U   G   A   C   A   C
--         0*  0*  0*   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
-U  9       0   0   0  1*  1*  1*   1   1   1   1   1   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .
-A 10       0   0   0   1   1   1  2*   1   1   1   2   1   1   1   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .
-A 11       .   0   0   1   1   1   2  2*   1   1   2   2   1   1   1   1   1   1   .   .   .   .   .   .   .   .   .   .   .
-G 12       .   0   0   0   1   1   2   3  3*   2   2   2   2   2   2   2   1   1   2   .   .   .   .   .   .   .   .   .   .
-U 13       .   0   0   1   1   1   2   3   3  4*   3   3   3   3   3   3   3   2   2   3   .   .   .   .   .   .   .   .   .
-C 14       .   .   1   1   2   2   2   3   3  4*   4   4   3   4   3   3   4   4   3   3   3   .   .   .   .   .   .   .   .
-A 15       .   .   .   1   2   2   3   3   3  4*   5   4   4   4   4   4   4   4   4   3   3   3   .   .   .   .   .   .   .
-A 16       .   .   .   .   2   2   3   3   3   3  5*   5   4   4   4   4   4   4   4   4   3   3   3   .   .   .   .   .   .
-G 17       .   .   .   .   .   2   3   4   4   4   5  5*   5   4   5   4   4   4   5   4   4   4   3   3   .   .   .   .   .
-A 18       .   .   .   .   .   .   3   4   4   4   5   5  5*   5   5   5   5   5   5   5   4   4   4   3   3   .   .   .   .
-A 19       .   .   .   .   .   .   .   4   4   4   5   5   5  5*   5   5   5   5   5   5   5   4   4   4   3   4   .   .   .
-G 20       .   .   .   .   .   .   .   .   5   5   5   5   5   5  6*   5   5   5   6   5   5   5   5   5   5   5   4   .   .
-U 21       .   .   .   .   .   .   .   .   .   6   6   6   6   6   6  7*   6   6   6   7   6   6   6   6   6   6   6   4   .
-C 22       .   .   .   .   .   .   .   .   .   .   6   7   7   7   7   7  8*   7   7   7   7   7   7   7   7   6   7   6   5
+           -   C   C   G   U   C   C   C   G   U   C   C   C   A   C   C   C   C   U   C   C   C   C   G   C   C   C   C   G
+-         0*  0*   0   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+A  8       0   0  0*   0   0   0   0   0   0   0   0   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .
+G  9       0   0   0  1*   1   1   1   1   1   1   1   1   1   1   1   1   0   .   .   .   .   .   .   .   .   .   .   .   .
+A 10       .   0   0   1  1*   1   1   1   1   1   1   1   1   2   1   1   1   0   .   .   .   .   .   .   .   .   .   .   .
+A 11       .   0   0   1   1  1*   1   1   1   1   1   1   1   2   2   1   1   1   0   .   .   .   .   .   .   .   .   .   .
+C 12       .   0   1   1   1   2  2*   2   2   2   2   2   2   2   3   3   2   2   2   1   .   .   .   .   .   .   .   .   .
+G 13       .   .   0   2   2   2   2  2*   3   2   2   2   2   2   3   3   3   2   2   2   1   .   .   .   .   .   .   .   .
+G 14       .   .   .   1   2   2   2   2  3*   3   3   3   3   3   3   3   3   3   2   2   2   1   .   .   .   .   .   .   .
+U 15       .   .   .   .   2   2   2   2   3  4*  4*  4*  4*  4*   4   4   4   3   4   2   2   2   1   .   .   .   .   .   .
+G 16       .   .   .   .   .   2   2   2   3   4   4   4   4   4  4*   4   4   4   4   4   2   2   2   2   .   .   .   .   .
+G 17       .   .   .   .   .   .   2   2   3   4   4   4   4   4   4  4*   4   4   4   4   4   2   2   3   2   .   .   .   .
+G 18       .   .   .   .   .   .   .   2   3   3   4   4   4   4   4   4  4*   4   4   4   4   4   2   3   3   2   .   .   .
+G 19       .   .   .   .   .   .   .   .   3   3   4   4   4   4   4   4   4  4*   4   4   4   4   4   3   3   3   2   .   .
+U 20       .   .   .   .   .   .   .   .   .   4   4   4   4   4   4   4   4   4  5*   4   4   4   4   4   3   3   3   2   .
+C 21       .   .   .   .   .   .   .   .   .   .   5   5   5   5   5   5   5   5   5  6*   5   5   5   5   5   4   4   4   2
 
-reverse complement  5' CUGAAGAACUGAA--U--UUCAGAGG 3'
-                       |||   |  || |  |  ======= 
-3' UTR              5' CUGCUCA--UGGACCUCCUUCAGAGC 3'
+reverse complement  5' CUGGGG----UGGCAAGA-CCAGAGA 3'
+                       ||        || |  |  =======
+3' UTR              5' CUCCCCACCCUGCCCUGCCCCAGAGA 3'
 
 = seed, | matched outside the seed, space = mismatch or skipped
-matches outside the seed: 8 (without bulges: 1)
-edit distance outside the seed: 11
-skipped miRNA nt: 2, skipped UTR nt: 4
+matches outside the seed: 6 (without bulges: 2)
+edit distance outside the seed: 13
+skipped miRNA nt: 0, skipped UTR nt: 5

@@ -322,10 +322,10 @@ def output_targetscan(p, t, gene, families, targetscan, folder):
         for family, kind, conserved, poorly, found, matched in rows:
             file.write(f'{family}\t{kind}\t{conserved}\t{poorly}\t{conserved + poorly}\t{"not in the miRNA file" if found is None else found}\t{"yes" if matched else "no"}\n')
 
-def run(p, t, gene, families=None, targetscan=None):
-    # everything for one gene goes in outputs/{gene}, this part in outputs/{gene}/{gene}_naive
+def run(p, t, gene, families=None, targetscan=None, output_dir=OUTPUT_DIR):
+    # everything for one gene goes in {output_dir}/{gene}, this part in {output_dir}/{gene}/{gene}_naive
     # families and targetscan are only needed for the TargetScan comparison
-    folder = os.path.join(OUTPUT_DIR, gene, f'{gene}_naive')
+    folder = os.path.join(output_dir, gene, f'{gene}_naive')
     os.makedirs(folder, exist_ok=True)
 
     for kind in SEED_TYPES:

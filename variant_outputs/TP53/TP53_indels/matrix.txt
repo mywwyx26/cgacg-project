@@ -1,0 +1,35 @@
+miRNA: hsa-miR-92b-3p
+mature sequence (5' to 3'): UAUUGCACUCGUCCCGGCCUCC
+seed type: 7mer-A1, seed starts at 3' UTR position 92
+rules outside the seed: at most 2 miRNA bulges and 2 UTR bulges, up to 2 miRNA nt or 7 UTR nt skipped in each
+
+rows: miRNA (reverse complement) with miRNA position, columns: 3' UTR, both go away from the seed
+number = most matches possible at that cell, * = chosen path, . = not allowed
+down and right = compare two nucleotides, down = skip miRNA, right = skip UTR
+
+           -   U   C   G   U   U   C   C   C   A   A   G   U   U   U   C   U   G   G   G   U   U   U   U   G   G   G   U   U   U
+-         0*   0   0   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+G  8       0  0*   0   1   1   1   1   1   1   1   1   0   0   0   0   0   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+A  9       0   0  0*   1   1   1   1   1   1   2   2   1   1   1   1   1   1   .   .   .   .   .   .   .   .   .   .   .   .   .
+G 10       .   0   0  1*  1*  1*  1*  1*   1   2   2   3   1   1   1   1   1   2   .   .   .   .   .   .   .   .   .   .   .   .
+C 11       .   0   1   1   1   1   2   2  2*   2   2   3   3   2   2   2   1   2   2   .   .   .   .   .   .   .   .   .   .   .
+A 12       .   0   1   1   1   1   2   2   2  3*  3*  3*  3*  3*  3*  3*  3*   2   2   2   .   .   .   .   .   .   .   .   .   .
+G 13       .   .   1   2   2   2   2   2   2   3   3   4   3   3   3   3   3  4*   3   3   2   .   .   .   .   .   .   .   .   .
+G 14       .   .   .   2   2   2   2   2   2   3   3   4   4   4   4   4   4   4  5*   4   3   2   .   .   .   .   .   .   .   .
+G 15       .   .   .   .   2   2   2   2   2   2   3   4   4   4   4   4   4   5   5  6*   4   3   2   .   .   .   .   .   .   .
+C 16       .   .   .   .   .   2   3   3   3   3   3   4   4   4   4   5   4   5   5   6  6*   4   3   2   .   .   .   .   .   .
+C 17       .   .   .   .   .   .   3   4   4   4   4   4   4   4   4   5   5   5   5   6   6  6*   4   3   2   .   .   .   .   .
+G 18       .   .   .   .   .   .   .   3   4   4   4   5   5   5   5   5   5   6   6   6   6   6  6*   4   4   3   .   .   .   .
+G 19       .   .   .   .   .   .   .   .   3   4   4   5   5   5   5   5   5   6   7   7   6   6   6  6*   5   5   4   .   .   .
+A 20       .   .   .   .   .   .   .   .   .   4   5   5   5   5   5   5   5   6   7   7   7   6   6   6  6*   5   5   4   .   .
+G 21       .   .   .   .   .   .   .   .   .   .   4   6   6   6   6   6   6   6   7   8   7   7   6   6   7  7*   6   5   4   .
+G 22       .   .   .   .   .   .   .   .   .   .   .   5   6   6   6   6   6   7   7   8   8   7   7   7   7   8  8*   6   5   4
+
+reverse complement  5' GGAGGCCGGG-------AC----GAGUGCAAUA 3'
+                       ||     |||       ||    |  =======
+3' UTR              5' GGGUUUUGGGUCUUUGAACCCUUGCUUGCAAUA 3'
+
+= seed, | matched outside the seed, space = mismatch or skipped
+matches outside the seed: 8 (without bulges: 2)
+edit distance outside the seed: 18
+skipped miRNA nt: 0, skipped UTR nt: 11

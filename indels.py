@@ -223,9 +223,9 @@ def output_matrix(rows_by_kind, p, t, folder, random_seed=None):
         file.write(f'edit distance outside the seed: {r["distance"]}\n')
         file.write(f'skipped miRNA nt: {r["bulged_mirna"]}, skipped UTR nt: {r["bulged_utr"]}\n')
 
-def run(p, t, gene, random_seed=None):
-    # everything for one gene goes in outputs/{gene}, this part in outputs/{gene}/{gene}_indels
-    folder = os.path.join(OUTPUT_DIR, gene, f'{gene}_indels')
+def run(p, t, gene, random_seed=None, output_dir=OUTPUT_DIR):
+    # everything for one gene goes in {output_dir}/{gene}, this part in {output_dir}/{gene}/{gene}_indels
+    folder = os.path.join(output_dir, gene, f'{gene}_indels')
     os.makedirs(folder, exist_ok=True)
 
     rows_by_kind = {}
